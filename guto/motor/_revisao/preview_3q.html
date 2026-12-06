@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #EFE3D2; }
+  .linha { display: flex; gap: 24px; padding: 24px; align-items: flex-end; }
+  .box { width: 320px; height: 400px; background: #F4EFE6; border: 2px solid #140F0C; position: relative; overflow: hidden; }
+  .box .char { position: absolute; left: 0; bottom: 0; width: 320px; height: 400px; }
+  .box .char svg { display: block; }
+  .nome { font: 700 18px sans-serif; color: #140F0C; text-align: center; padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="linha" id="raiz"></div>
+<script src="../personagens.js"></script>
+<script>
+  const itens = [
+    ["guto", "frontal", false],
+    ["guto3q", "3/4", false],
+    ["guto3q", "3/4 espelhado", true],
+  ];
+  for (const [rig, nome, flip] of itens) {
+    const box = document.createElement("div");
+    box.className = "box";
+    const ch = document.createElement("div");
+    ch.className = "char";
+    ch.style.transform = flip ? "scaleX(-1)" : "";
+    ch.innerHTML = window.PERSONAGENS[rig];
+    box.appendChild(ch);
+    const rot = document.createElement("div");
+    rot.className = "nome";
+    rot.textContent = nome;
+    const col = document.createElement("div");
+    col.append(box, rot);
+    document.getElementById("raiz").appendChild(col);
+  }
+</script>
+</body>
+</html>

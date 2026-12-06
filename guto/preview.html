@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guto — teste de rig</title>
+<style>
+  html,body { margin:0; height:100%; background:#F4EFE6; overflow:hidden; }
+  .palco { position:relative; width:600px; height:900px; margin:0 auto;
+           transform-origin: center center; }
+  .palco svg { width:600px; height:900px; display:block; }
+  #guto { animation: idle 3.2s ease-in-out infinite; }
+  @keyframes idle {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+  }
+  #olho-esq, #olho-dir {
+    transform-box: fill-box; transform-origin: center;
+    animation: piscar 4.4s infinite;
+  }
+  @keyframes piscar {
+    0%,92%,100% { scale: 1 1; }
+    94%,97% { scale: 1 0.08; }
+  }
+  #boca {
+    transform-box: fill-box; transform-origin: center;
+    animation: falar .30s ease-in-out infinite;
+  }
+  @keyframes falar {
+    0%,100% { scale: 1 .62; }
+    50% { scale: 1 1.08; }
+  }
+  #braco-dir {
+    transform-box: fill-box; transform-origin: 50% 8%;
+    animation: acenar 3.4s ease-in-out infinite;
+  }
+  @keyframes acenar {
+    0%,58%,100% { rotate: 0deg; }
+    68%,88% { rotate: -24deg; }
+  }
+  #cabeca {
+    transform-box: fill-box; transform-origin: 50% 96%;
+    animation: inclinar 5.5s ease-in-out infinite;
+  }
+  @keyframes inclinar {
+    0%,100% { rotate: -1.6deg; }
+    50% { rotate: 1.6deg; }
+  }
+  #estrela {
+    transform-box: fill-box; transform-origin: center;
+    animation: estrela 3.2s ease-in-out infinite;
+  }
+  @keyframes estrela {
+    0%,100% { scale: 1; opacity: 1; }
+    45% { scale: 1.10; opacity: .82; }
+    55% { scale: 1.10; opacity: .82; }
+  }
+  .legenda {
+    position:absolute; left:0; right:0; bottom:120px; text-align:center;
+    font-family:"Arial Rounded MT Bold","Nunito",system-ui,sans-serif;
+    font-weight:900; font-size:58px; line-height:1.02; color:#F5CD55;
+    -webkit-text-stroke:8px #140F0C; paint-order:stroke fill;
+    text-shadow:0 4px 0 #140F0C; letter-spacing:-1px;
+  }
+  .legenda span { display:block; }
+  .tag { position:absolute; top:24px; left:0; right:0; text-align:center;
+    font:600 13px/1.2 system-ui; color:#8a7a6a; letter-spacing:.08em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900"><g transform="translate(300 760) scale(1) rotate(0)" id="guto"><g transform="translate(-88 -172) rotate(16)" id="braco-esq"><path d="M -18 0 C -34 55 -36 118 -22 168 L 16 168 C 18 110 20 55 18 0 Z" fill="#226874" stroke="#140F0C" stroke-width="5.5" stroke-linejoin="round" /><circle cx="-3" cy="172" r="21" fill="#C79674" stroke="#140F0C" stroke-width="5" /></g><g transform="translate(0 0)" id="corpo"><path d="M -88 -196 Q 0 -222 88 -196 C 110 -184 114 -120 116 40 Q 0 62 -116 40 C -114 -120 -110 -184 -88 -196 Z" fill="#2A7B88" stroke="#140F0C" stroke-width="6" stroke-linejoin="round" /><path d="M -104 -105 Q 0 -92 104 -105 L 107 -75 Q 0 -62 -107 -75 Z" fill="#F4EFE6" stroke="#140F0C" stroke-width="4" /><path d="M -109 -46 Q 0 -33 109 -46 L 112 -16 Q 0 -3 -112 -16 Z" fill="#F4EFE6" stroke="#140F0C" stroke-width="4" /><path d="M -38 -198 Q 0 -174 38 -198" fill="none" stroke="#140F0C" stroke-width="5" stroke-linecap="round" /><g id="estrela"><path d="M 0.00,-186.00 L 8.82,-162.14 L 34.24,-161.12 L 14.27,-145.36 L 21.16,-120.88 L 0.00,-135.00 L -21.16,-120.88 L -14.27,-145.36 L -34.24,-161.12 L -8.82,-162.14 Z" fill="#F4C95D" opacity="0.18" stroke="none" /><path d="M 0.00,-174.00 L 5.88,-158.09 L 22.83,-157.42 L 9.51,-146.91 L 14.11,-130.58 L 0.00,-140.00 L -14.11,-130.58 L -9.51,-146.91 L -22.83,-157.42 L -5.88,-158.09 Z" fill="#F4C95D" stroke="#140F0C" stroke-width="4" stroke-linejoin="round" /></g></g><path d="M -24 -255 L 24 -255 L 28 -185 Q 0 -170 -28 -185 Z" fill="#C79674" stroke="#140F0C" stroke-width="5.5" id="pescoco" /><g transform="translate(0 -365)" id="cabeca"><ellipse cx="-136" cy="16" rx="22" ry="34" fill="#BD8B69" stroke="#140F0C" stroke-width="5.5" id="orelha-esq" /><ellipse cx="136" cy="16" rx="22" ry="34" fill="#BD8B69" stroke="#140F0C" stroke-width="5.5" id="orelha-dir" /><rect x="-128" y="-118" width="256" height="240" rx="94" fill="#C79674" stroke="#140F0C" stroke-width="6" id="rosto" /><g pointer-events="none" id="brilho"><defs><radialGradient id="sg--R14-" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255, 214, 118, 0.2)" /><stop offset="50%" stop-color="rgba(255, 214, 118, 0.07600000000000001)" /><stop offset="100%" stop-color="rgba(255, 214, 118, 0)" /></radialGradient></defs><circle cx="40" cy="40" r="120" fill="url(#sg--R14-)" /></g><ellipse cx="-78" cy="44" rx="24" ry="13" fill="#D97A6C" opacity="0.45" id="blush-esq" /><ellipse cx="78" cy="44" rx="24" ry="13" fill="#D97A6C" opacity="0.45" id="blush-dir" /><g transform="translate(0 -8)" id="olhos"><g transform="scale(1)" id="olhos-internos"><g transform="translate(-52 0) scale(1)" id="olho-esq"><ellipse cx="0" cy="0" rx="35" ry="39" fill="#FFFDF8" stroke="#140F0C" stroke-width="5" /><g transform="translate(0 0)"><circle cx="0" cy="2" r="20" fill="#3A251B" /><circle cx="0" cy="2" r="11" fill="#140F0C" /><circle cx="-7" cy="-7" r="6.5" fill="#FFFFFF" /><circle cx="7" cy="8" r="3.5" fill="#FFFFFF" opacity="0.9" /></g></g><g transform="translate(52 0) scale(1)" id="olho-dir"><ellipse cx="0" cy="0" rx="35" ry="39" fill="#FFFDF8" stroke="#140F0C" stroke-width="5" /><g transform="translate(0 0)"><circle cx="0" cy="2" r="20" fill="#3A251B" /><circle cx="0" cy="2" r="11" fill="#140F0C" /><circle cx="-7" cy="-7" r="6.5" fill="#FFFFFF" /><circle cx="7" cy="8" r="3.5" fill="#FFFFFF" opacity="0.9" /></g></g></g><path d="M -84 -56 Q -54 -66 -24 -52" fill="none" stroke="#140F0C" stroke-width="7.5" stroke-linecap="round" id="sobrancelha-esq" /><path d="M 24 -52 Q 54 -66 84 -56" fill="none" stroke="#140F0C" stroke-width="7.5" stroke-linecap="round" id="sobrancelha-dir" /></g><ellipse cx="0" cy="34" rx="11" ry="7" fill="#B07D5B" stroke="#140F0C" stroke-width="3" id="nariz" /><g transform="translate(0 72)" id="boca"><g id="boca-forma"><path d="M -34 -6 Q 0 36 34 -6 Z" fill="#59221F" stroke="#140F0C" stroke-width="4.5" stroke-linejoin="round" id="boca-interior" /><path d="M -18 14 Q 0 4 18 14 Q 0 22 -18 14 Z" fill="#E07A7A" id="lingua" /></g></g><g transform="translate(0 0)" id="cabelo"><path d="M -132 -28 C -144 -96 -112 -142 -78 -154 L -56 -196 L -12 -164 L 34 -202 L 66 -156 C 118 -144 144 -92 132 -28 L 106 -52 L 74 -34 L 38 -56 L 0 -30 L -44 -54 L -84 -32 L -108 -50 Z" fill="#1E1512" stroke="#140F0C" stroke-width="6" stroke-linejoin="round" /><path d="M -38 -154 L 22 -174 L 54 -138 Q 6 -144 -38 -154 Z" fill="#32241F" /></g></g><g transform="translate(88 -174) rotate(-18)" id="braco-dir"><circle cx="0" cy="10" r="20" fill="#2A7B88" /><path d="M -18 0 C -20 48 -18 109.19999999999999 -14 156 L 18 156 C 20 101.4 20 42 18 0 Z" fill="#2A7B88" stroke="#140F0C" stroke-width="5.5" stroke-linejoin="round" /><g transform="translate(2 164)"><circle cx="0" cy="0" r="22" fill="#C79674" stroke="#140F0C" stroke-width="5" /></g></g></g></svg>
+  <div class="tag">teste de rig · guto v5</div>
+  <div class="legenda"><span>Na casa do Guto,</span><span>toda promessa</span><span>acende a estrela.</span></div>
+</div>
+<script>
+  const palco = document.querySelector('.palco');
+  function ajustar() {
+    const s = Math.min(innerWidth / 600, innerHeight / 900) * 0.94;
+    palco.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', ajustar);
+  ajustar();
+</script>
+</body>
+</html>

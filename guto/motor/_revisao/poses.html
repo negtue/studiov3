@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin:0; background:#EFE3D2; }
+  .linha { display:flex; gap:18px; padding:20px; align-items:flex-end; flex-wrap:wrap; }
+  .box { width:260px; height:340px; background:#F4EFE6; border:2px solid #140F0C; position:relative; overflow:hidden; }
+  .box .char { position:absolute; left:0; bottom:0; width:260px; height:340px; }
+  .box .char svg { display:block; width:100%; height:100%; }
+  .nome { font:700 15px sans-serif; text-align:center; padding-top:4px; color:#140F0C; }
+</style>
+</head>
+<body>
+<div class="linha" id="raiz"></div>
+<script src="../personagens.js"></script>
+<script src="../rig.js"></script>
+<script>
+  const itens = [
+    ["frontal idle", "guto", "idle"],
+    ["3q idle", "guto3q", "idle"],
+    ["3q andaA", "guto3q", "andaA"],
+    ["3q andaB", "guto3q", "andaB"],
+    ["3q andaC", "guto3q", "andaC"],
+    ["3q andaD", "guto3q", "andaD"],
+    ["3q senta", "guto3q", "senta"],
+    ["3q levanta", "guto3q", "levanta"],
+  ];
+  for (const [nome, rig, pose] of itens) {
+    const box = document.createElement("div"); box.className = "box";
+    const ch = document.createElement("div"); ch.className = "char";
+    ch.innerHTML = window.PERSONAGENS[rig];
+    box.appendChild(ch);
+    const o = { anim: ch, c: {}, rigOk:false, rig:{} };
+    window.RIG.init(o);
+    // aplica pose estatica: mistura idle->pose
+    const P = window.RIG.POSES[pose] || window.RIG.POSES.idle;
+    // usa update com um c.atuacao de duas chaves para assentar em P
+    const c = { atuacao: { poses: [{t:0,p:pose},{t:1,p:pose}] } };
+    window.RIG.update(o, 0, 0.5, c);
+    const rot = document.createElement("div"); rot.className="nome"; rot.textContent = nome;
+    const col = document.createElement("div"); col.append(box, rot);
+    document.getElementById("raiz").appendChild(col);
+  }
+</script>
+</body>
+</html>

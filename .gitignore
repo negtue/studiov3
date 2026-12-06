@@ -1,0 +1,17 @@
+# Ambientes virtuais e cache Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Vídeos pesados e frames temporários (mantidos localmente)
+TikTok/
+*.mp4
+guto/motor/_frames/
+guto/motor/_preview/
+guto/motor/_check/
+guto/motor/_teste/
+guto/piloto/build/frames/
+guto/piloto/build/clipes/
+estudo-tiktok/tmp_aberturas/
+estudo-tiktok/tmp_finais/

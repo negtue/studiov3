@@ -1,0 +1,853 @@
+[
+ {
+  "id": 1,
+  "beat": "premissa",
+  "voz": "guto",
+  "fala": "Nesta casa, toda promessa quebrada apaga a estrela. É assim desde que eu me lembro.",
+  "cap": "apaga a estrela",
+  "cena": [
+   "estrela",
+   {
+    "estado": "acesa"
+   }
+  ],
+  "chars": [],
+  "img": "close da estrela acesa no peito, tecido teal",
+  "dur": 6.018
+ },
+ {
+  "id": 2,
+  "beat": "premissa",
+  "voz": "guto",
+  "fala": "A minha acende desde que eu tinha cinco anos.",
+  "cap": "desde os cinco anos",
+  "cena": [
+   "sala",
+   {
+    "hora": "dia"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    1980,
+    1400,
+    false,
+    "acesa"
+   ]
+  ],
+  "img": "Guto de busto na sala, dia",
+  "dur": 3.282
+ },
+ {
+  "id": 3,
+  "beat": "premissa",
+  "voz": "guto",
+  "fala": "A minha mãe diz que ela nasceu comigo, no mesmo dia.",
+  "cap": "nasceu comigo",
+  "cena": [
+   "sala",
+   {
+    "hora": "dia"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "acesa"
+   ]
+  ],
+  "img": "close do rosto do Guto",
+  "dur": 3.858
+ },
+ {
+  "id": 4,
+  "beat": "exemplos",
+  "voz": "guto",
+  "fala": "Quando o meu pai prometeu o bolo, ela brilhou a tarde inteira, sem piscar.",
+  "cap": "o bolo",
+  "cena": [
+   "cozinha",
+   {
+    "hora": "dia"
+   }
+  ],
+  "chars": [
+   [
+    "pai",
+    300,
+    1900,
+    980,
+    false,
+    null
+   ],
+   [
+    "guto",
+    800,
+    1900,
+    980,
+    true,
+    "acesa"
+   ]
+  ],
+  "img": "pai e Guto na cozinha, bolo na bancada",
+  "dur": 4.962
+ },
+ {
+  "id": 5,
+  "beat": "exemplos",
+  "voz": "guto",
+  "fala": "Quando a minha mãe prometeu que o bolo não ia queimar, a estrela apagou antes do primeiro pedaço.",
+  "cap": "antes do primeiro pedaço",
+  "cena": [
+   "cozinha",
+   {
+    "hora": "dia",
+    "fumaca": true
+   }
+  ],
+  "chars": [
+   [
+    "mae",
+    300,
+    1900,
+    980,
+    false,
+    null
+   ],
+   [
+    "guto",
+    810,
+    1900,
+    960,
+    true,
+    "apagada"
+   ]
+  ],
+  "img": "mãe e Guto na cozinha; bolo queimado solta fumaça",
+  "dur": 5.994
+ },
+ {
+  "id": 6,
+  "beat": "exemplos",
+  "voz": "guto",
+  "fala": "Quando a minha mãe prometeu que a chuva passava, ela brilhou até a última gota.",
+  "cap": "a chuva",
+  "cena": [
+   "sala",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "mae",
+    310,
+    1900,
+    980,
+    false,
+    null
+   ],
+   [
+    "guto",
+    810,
+    1900,
+    960,
+    true,
+    "acesa"
+   ]
+  ],
+  "img": "mãe e Guto na sala, chuva na janela, noite",
+  "dur": 4.818
+ },
+ {
+  "id": 7,
+  "beat": "exemplos",
+  "voz": "guto",
+  "fala": "Promessa é promessa. Era simples assim. Ninguém precisava explicar.",
+  "cap": "promessa é promessa",
+  "cena": [
+   "sala",
+   {
+    "hora": "tarde"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    360,
+    1900,
+    1050,
+    false,
+    "acesa"
+   ],
+   [
+    "irma",
+    800,
+    1900,
+    880,
+    true,
+    null
+   ]
+  ],
+  "img": "Guto e irmã na sala, tarde",
+  "dur": 5.514
+ },
+ {
+  "id": 8,
+  "beat": "custo",
+  "voz": "guto",
+  "fala": "Naquela noite, a minha irmã me pediu uma. Só uma.",
+  "cap": "naquela noite",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    330,
+    1850,
+    1000,
+    false,
+    null
+   ]
+  ],
+  "img": "quarto à noite, irmã na cama, chuva",
+  "dur": 4.314
+ },
+ {
+  "id": 9,
+  "beat": "custo",
+  "voz": "irma",
+  "fala": "Guto, você fica comigo até eu dormir?",
+  "cap": "fica comigo?",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    540,
+    2050,
+    1600,
+    false,
+    null
+   ]
+  ],
+  "img": "close da irmã na cama",
+  "dur": 3.738
+ },
+ {
+  "id": 10,
+  "beat": "custo",
+  "voz": "guto",
+  "fala": "Ela me pediu baixinho, com medo do trovão, agarrada no meu braço.",
+  "cap": "medo do trovão",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    540,
+    2050,
+    1600,
+    false,
+    null
+   ]
+  ],
+  "img": "mesmo close, irmã encolhida",
+  "dur": 5.034
+ },
+ {
+  "id": 11,
+  "beat": "custo",
+  "voz": "guto",
+  "fala": "Eu fiquei. E prometi. A estrela ficou acesa como nunca.",
+  "cap": "eu prometi",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "acesa"
+   ]
+  ],
+  "img": "close do Guto; estrela acesa",
+  "dur": 5.202
+ },
+ {
+  "id": 12,
+  "beat": "incidente",
+  "voz": "guto",
+  "fala": "O trovão veio de novo. E com ele, o chamado dos meus amigos na rua.",
+  "cap": "o chamado",
+  "cena": [
+   "rua",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [],
+  "img": "rua à noite, chuva, amigos na janela",
+  "dur": 5.298
+ },
+ {
+  "id": 13,
+  "beat": "incidente",
+  "voz": "guto",
+  "fala": "Eu olhei para ela. Ela já estava quase dormindo, com a mão na minha.",
+  "cap": "quase dormindo",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "chuva": true
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    320,
+    1900,
+    1050,
+    false,
+    "acesa"
+   ],
+   [
+    "irma",
+    800,
+    1870,
+    880,
+    false,
+    null
+   ]
+  ],
+  "img": "quarto; Guto olha a irmã quase dormindo",
+  "dur": 5.154
+ },
+ {
+  "id": 14,
+  "beat": "incidente",
+  "voz": "guto",
+  "fala": "Eu tirei a minha mão. E saí.",
+  "cap": "eu saí",
+  "cena": [
+   "corredor",
+   {}
+  ],
+  "chars": [],
+  "img": "corredor escuro, porta entreaberta",
+  "dur": 2.994
+ },
+ {
+  "id": 15,
+  "beat": "incidente",
+  "voz": "guto",
+  "fala": "A estrela não apagou de uma vez. Ela piscou, como quem não queria acreditar.",
+  "cap": "ela piscou",
+  "cena": [
+   "estrela",
+   {
+    "estado": "piscando"
+   }
+  ],
+  "chars": [],
+  "img": "close da estrela piscando",
+  "dur": 5.682
+ },
+ {
+  "id": 16,
+  "beat": "tentativas",
+  "voz": "guto",
+  "fala": "Quando eu voltei, ela estava acordada. E não olhou para mim.",
+  "cap": "ela não olhou",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    330,
+    1900,
+    1100,
+    false,
+    null
+   ]
+  ],
+  "img": "irmã acordada na cama, de costas",
+  "dur": 4.41
+ },
+ {
+  "id": 17,
+  "beat": "tentativas",
+  "voz": "guto",
+  "fala": "Eu pedi desculpa. A estrela continuou apagada.",
+  "cap": "desculpa",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "Guto pede desculpa, estrela cinza",
+  "dur": 4.338
+ },
+ {
+  "id": 18,
+  "beat": "tentativas",
+  "voz": "guto",
+  "fala": "Eu trouxe o cobertor dela, o preferido. Nada.",
+  "cap": "o cobertor",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    330,
+    1900,
+    1050,
+    false,
+    null
+   ]
+  ],
+  "img": "cobertor sobre a cama, estrela cinza",
+  "dur": 4.002
+ },
+ {
+  "id": 19,
+  "beat": "tentativas",
+  "voz": "guto",
+  "fala": "Eu desenhei um cartaz pedindo desculpa e colei na parede. Nada.",
+  "cap": "o cartaz",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite",
+    "cartaz": true
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "cartaz de desculpa na parede, estrela cinza",
+  "dur": 4.986
+ },
+ {
+  "id": 20,
+  "beat": "tentativas",
+  "voz": "guto",
+  "fala": "Eu prometi que nunca mais. Ela ficou ainda mais cinza.",
+  "cap": "mais cinza",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "Guto promete de novo; estrela mais cinza",
+  "dur": 4.458
+ },
+ {
+  "id": 21,
+  "beat": "revelacao",
+  "voz": "guto",
+  "fala": "Foi a vó Dalva quem explicou, sem pressa.",
+  "cap": "a vó Dalva",
+  "cena": [
+   "sala",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "vo",
+    540,
+    1900,
+    1050,
+    false,
+    null
+   ]
+  ],
+  "img": "vó Dalva na sala, noite",
+  "dur": 3.426
+ },
+ {
+  "id": 22,
+  "beat": "revelacao",
+  "voz": "vo",
+  "fala": "A estrela não guarda promessas, Guto. Ela guarda quem acredita em você.",
+  "cap": "quem acredita",
+  "cena": [
+   "sala",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "vo",
+    540,
+    2100,
+    1750,
+    false,
+    null
+   ]
+  ],
+  "img": "close da vó Dalva",
+  "dur": 6.138
+ },
+ {
+  "id": 23,
+  "beat": "revelacao",
+  "voz": "vo",
+  "fala": "Quem acredita em você não vê a promessa. Vê você.",
+  "cap": "vê você",
+  "cena": [
+   "sala",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "vo",
+    540,
+    2100,
+    1750,
+    false,
+    null
+   ]
+  ],
+  "img": "close da vó Dalva (revelação)",
+  "dur": 4.794
+ },
+ {
+  "id": 24,
+  "beat": "revelacao",
+  "voz": "guto",
+  "fala": "A minha irmã não estava com raiva. Ela tinha parado de acreditar.",
+  "cap": "parou de acreditar",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    540,
+    2050,
+    1500,
+    false,
+    null
+   ]
+  ],
+  "img": "close da irmã",
+  "dur": 4.842
+ },
+ {
+  "id": 25,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "Eu voltei para o quarto. Não prometi nada. Não sabia o que dizer.",
+  "cap": "sem prometer",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    1900,
+    1150,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "Guto volta ao quarto",
+  "dur": 5.202
+ },
+ {
+  "id": 26,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "Eu ia prometer de novo. Era o que eu sabia fazer. Mas lembrei.",
+  "cap": "mas lembrei",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "Guto senta na beira da cama",
+  "dur": 5.13
+ },
+ {
+  "id": 27,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "Eu só fiquei. Sentei na beira da cama e fiquei.",
+  "cap": "eu só fiquei",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "close do Guto",
+  "dur": 4.026
+ },
+ {
+  "id": 28,
+  "beat": "climax",
+  "voz": "irma",
+  "fala": "Guto? Você vai ficar?",
+  "cap": "você vai ficar?",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "irma",
+    540,
+    2050,
+    1500,
+    false,
+    null
+   ]
+  ],
+  "img": "close da irmã perguntando",
+  "dur": 2.898
+ },
+ {
+  "id": 29,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "Não prometo.",
+  "cap": "não prometo",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "apagada"
+   ]
+  ],
+  "img": "close do Guto",
+  "dur": 2.322
+ },
+ {
+  "id": 30,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "Eu fico.",
+  "cap": "eu fico",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    2050,
+    1600,
+    false,
+    "acesa"
+   ]
+  ],
+  "img": "close do Guto, estrela acesa",
+  "dur": 2.322
+ },
+ {
+  "id": 31,
+  "beat": "climax",
+  "voz": "guto",
+  "fala": "A estrela acendeu de novo. Mais forte do que antes. Muito mais.",
+  "cap": "mais forte",
+  "cena": [
+   "estrela",
+   {
+    "estado": "forte"
+   }
+  ],
+  "chars": [],
+  "img": "close da estrela forte",
+  "dur": 5.778
+ },
+ {
+  "id": 32,
+  "beat": "moral",
+  "voz": "guto",
+  "fala": "Porque promessa não é o que a gente diz.",
+  "cap": "não é o que se diz",
+  "cena": [
+   "sala",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    540,
+    1980,
+    1400,
+    false,
+    "acesa"
+   ]
+  ],
+  "img": "Guto na sala, moral",
+  "dur": 3.042
+ },
+ {
+  "id": 33,
+  "beat": "moral",
+  "voz": "guto",
+  "fala": "É o que o outro pode esperar da gente. Todos os dias.",
+  "cap": "é o que se espera",
+  "cena": [
+   "quarto",
+   {
+    "hora": "noite"
+   }
+  ],
+  "chars": [
+   [
+    "guto",
+    340,
+    1900,
+    1000,
+    false,
+    "acesa"
+   ],
+   [
+    "irma",
+    790,
+    1880,
+    840,
+    false,
+    null
+   ]
+  ],
+  "img": "quarto, os dois",
+  "dur": 4.218
+ },
+ {
+  "id": 34,
+  "beat": "botao",
+  "voz": "irma",
+  "fala": "Boa noite, Guto.",
+  "cap": "boa noite",
+  "cena": [
+   "estrela",
+   {
+    "estado": "acesa"
+   }
+  ],
+  "chars": [],
+  "img": "close da estrela acesa (loop)",
+  "dur": 2.538
+ }
+]
