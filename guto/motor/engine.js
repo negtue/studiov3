@@ -542,7 +542,10 @@
     const u = s && s.dur ? clamp(lt / s.dur, 0, 1) : 0;
     const acaoNome = (s && s.acao) || (falando ? "fala" : null);
     const A = acaoAt(acaoNome, u, t, ch.fase);
-    if (window.RIG) window.RIG.update(ch, t, lt, ch.c);
+    // [P1] RIG.update movido para depois de atuarCorpo: o lean do corpo (V.lean)
+    // precisa existir antes, para dobrar o tronco na cintura em vez de inclinar
+    // o container inteiro. RIG.update nao le A nem V; a reordenacao nao muda
+    // nenhum outro calculo.
     // direção de olhar: olhos lideram, cabeça acompanha
     if (ch.c.olhar === "esq") { A.olhoX -= 10; A.headRot -= 7; A.headY += 3; }
     else if (ch.c.olhar === "dir") { A.olhoX += 10; A.headRot += 7; A.headY += 3; }
@@ -550,12 +553,18 @@
     else if (ch.c.olhar === "cima") { A.olhoY -= 6; A.headRot -= 1.5; }
     // vida de corpo inteiro: peso, passos, coluna, ombros, cabeça
     const V = atuarCorpo(ch, t, lt, s, falando, A);
+    // [P1] um dono por junta: com rig articulado, o lean do corpo vai para o
+    // tronco (RIG.update, via ch.leanExtra) e o container fica so com o
+    // translate (respiracao, balanco, bounce). Sem rig, o rotate do container
+    // continua como antes — comportamento original preservado.
+    ch.leanExtra = ch.rigOk ? V.lean : 0;
+    if (window.RIG) window.RIG.update(ch, t, lt, ch.c);
     const br = Math.sin(t * 1.85 + ch.fase);
     const falaBounce = falando ? Math.abs(Math.sin(t * 6.4 + ch.fase)) * -2.2 : 0;
     const falaSquash = falando ? Math.sin(t * 6.4 + ch.fase) * 0.010 : 0;
     ch.anim.style.transform =
       `translate(${V.hipX.toFixed(2)}px, ${(V.hipY + br * 2.0 + falaBounce).toFixed(2)}px) ` +
-      `rotate(${V.lean.toFixed(3)}deg)`;
+      (ch.rigOk ? `` : `rotate(${V.lean.toFixed(3)}deg)`);
 
     // pernas e pés: quando o rig articulado está ativo, ele é o dono das
     // juntas (quadril/joelho/tornozelo). O bloco legado só vale para rigs

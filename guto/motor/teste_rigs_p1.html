@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste rigs passo 1 — mae/pai articulados</title>
+<style>
+  html, body { margin:0; padding:0; background:#223; }
+  body { font-family: system-ui, sans-serif; color:#fff; }
+  h1 { font-size:22px; margin:14px 0 4px 16px; }
+  p { margin:0 0 10px 16px; font-size:14px; color:#cdd; }
+  .grid { display:flex; flex-wrap:wrap; gap:12px; padding:0 16px 16px; }
+  .painel { width:330px; background:#fff; border-radius:8px; overflow:hidden; }
+  .painel h2 { margin:0; padding:8px 10px; font-size:15px; color:#223; background:#e8e4da; }
+  .palco { position:relative; height:412px; }
+  .palco svg { width:100%; height:100%; display:block; }
+  .chao { position:absolute; left:0; right:0; bottom:14px; height:3px; background:#8a7; }
+  .legenda { padding:6px 10px; font-size:12px; color:#445; background:#f4f1ea; }
+</style>
+</head>
+<body>
+<h1>Passo 1 — rigs mae/pai: articulacao isolada (RIG.update direto)</h1>
+<p>Cada painel injeta o SVG do rig e aplica uma pose via RIG.update. O chao (linha verde) marca o nivel dos pes em idle.</p>
+<div class="grid" id="grid"></div>
+<script src="personagens_p1.js"></script>
+<script src="rig_p1.js"></script>
+<script>
+  const CASOS = [
+    { nome: 'mae', titulo: 'mae — idle', atuacao: null, t: 0 },
+    { nome: 'mae', titulo: 'mae — anda (meio do passo)', atuacao: { anda: [0, 10], fase: 0 }, t: 0.32 },
+    { nome: 'mae', titulo: 'mae — senta', atuacao: { poses: [{ t: 0, p: 'senta' }] }, t: 0 },
+    { nome: 'pai', titulo: 'pai — idle', atuacao: null, t: 0 },
+    { nome: 'pai', titulo: 'pai — anda (meio do passo)', atuacao: { anda: [0, 10], fase: 0 }, t: 0.32 },
+    { nome: 'pai', titulo: 'pai — senta', atuacao: { poses: [{ t: 0, p: 'senta' }] }, t: 0 },
+  ];
+  const grid = document.getElementById('grid');
+  for (const cs of CASOS) {
+    const painel = document.createElement('div');
+    painel.className = 'painel';
+    painel.innerHTML = `<h2>${cs.titulo}</h2><div class="palco"><div class="chao"></div></div>
+      <div class="legenda">rigOk + tronco + pernas articuladas via RIG.update</div>`;
+    grid.appendChild(painel);
+    const palco = painel.querySelector('.palco');
+    const anim = document.createElement('div');
+    anim.style.cssText = 'position:absolute;inset:0;line-height:0';
+    anim.innerHTML = window.PERSONAGENS[cs.nome];
+    palco.appendChild(anim);
+    const ch = { anim, c: { atuacao: cs.atuacao } };
+    window.RIG.init(ch);
+    window.RIG.update(ch, cs.t, 0, ch.c);
+    painel.querySelector('.legenda').textContent =
+      `rigOk=${!!ch.rigOk} | tronco=${ch.troncoEl ? ch.troncoEl.getAttribute('transform') : 'null'} | ` +
+      `pernaE=${ch.pernaE.getAttribute('transform')} | canelaE=${ch.canelaE.getAttribute('transform')} | peE=${ch.peE.getAttribute('transform')}`;
+  }
+</script>
+</body>
+</html>

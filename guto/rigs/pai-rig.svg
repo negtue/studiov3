@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 190 600 750" width="100%" height="100%">
+ <g transform="translate(300 760) scale(1) rotate(0)" id="pai">
+  <g id="quadril">
+   <g id="perna-esq" data-pivo="-33 -24" transform="translate(-33 -24) rotate(0)">
+    <path d="M -23 0 L 23 0 L 19.7 110 L -21.9 110 Z" fill="#23395B" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+    <g id="canela-esq" data-pivo="0 110" transform="translate(0 110)">
+     <path d="M -22 -10 L -21 90 L 17 90 L 20 -10" fill="#23395B" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+     <g id="pe-esq" data-pivo="0 90" transform="translate(0 90)">
+      <rect x="-24" y="-14" width="44" height="15" rx="6" fill="#314E7A" stroke="#261E18" stroke-width="4" />
+      <g transform="translate(-5 6)">
+       <path d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z" fill="#5C4033" stroke="#261E18" stroke-width="4.8" stroke-linejoin="round" />
+       <path d="M 10 -12 C 22 -10 28 -2 28 8 L 12 8 C 12 0 10 -6 10 -12 Z" fill="#FFFDF8" opacity="0.9" />
+       <path d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z" fill="#FFFDF8" stroke="#261E18" stroke-width="3.8" stroke-linejoin="round" />
+       <path d="M -6 -10 L 4 -10 M -4 -4 L 6 -4" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="perna-dir" data-pivo="33 -24" transform="translate(33 -24) rotate(0)">
+    <path d="M -23 0 L 23 0 L 21.9 110 L -19.7 110 Z" fill="#23395B" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+    <g id="canela-dir" data-pivo="0 110" transform="translate(0 110)">
+     <path d="M -20 -10 L -17 90 L 21 90 L 22 -10" fill="#23395B" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+     <g id="pe-dir" data-pivo="0 90" transform="translate(0 90)">
+      <rect x="-20" y="-14" width="44" height="15" rx="6" fill="#314E7A" stroke="#261E18" stroke-width="4" />
+      <g transform="translate(5 6)">
+       <path d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z" fill="#5C4033" stroke="#261E18" stroke-width="4.8" stroke-linejoin="round" />
+       <path d="M 10 -12 C 22 -10 28 -2 28 8 L 12 8 C 12 0 10 -6 10 -12 Z" fill="#FFFDF8" opacity="0.9" />
+       <path d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z" fill="#FFFDF8" stroke="#261E18" stroke-width="3.8" stroke-linejoin="round" />
+       <path d="M -6 -10 L 4 -10 M -4 -4 L 6 -4" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="tronco" data-pivo="0 0">
+   <g transform="translate(-84 -204) rotate(14)" id="braco-esq" data-ombro="-84 -204">
+    <path d="M -18 0 C -30 48 -28 106 -18 148 L 16 148 C 20 100 18 48 14 0 Z" fill="#3D5A80" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="-20" y="136" width="38" height="16" rx="7" fill="#293E59" stroke="#261E18" stroke-width="4.5" />
+    <g transform="translate(-1 164)">
+     <g>
+      <path d="M -15 -9 C -20 2 -17 17 -6 21 C 2 23 11 21 17 13 C 22 5 20 -8 13 -13 C 5 -18 -10 -17 -15 -9 Z" fill="#BF8B67" stroke="#261E18" stroke-width="4.6" stroke-linejoin="round" />
+      <path d="M -13 -4 C -22 -7 -24 4 -15 9" fill="#BF8B67" stroke="#261E18" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0 17 Q 2 8 2 4 M 8 15 Q 10 7 9 2" fill="none" stroke="#261E18" stroke-width="2.8" stroke-linecap="round" opacity="0.62" />
+     </g>
+    </g>
+   </g>
+   <g transform="translate(0 0)" id="corpo">
+    <path d="M -82 -232 Q 0 -254 82 -232 C 104 -216 102 -136 92 -20 Q 0 0 -92 -20 C -102 -136 -104 -216 -82 -232 Z" fill="#3D5A80" stroke="#261E18" stroke-width="6" stroke-linejoin="round" />
+    <path d="M -30 -234 L 30 -234 L 24 -22 L -24 -22 Z" fill="#F4EFE6" stroke="#261E18" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M -98 -160 C -100 -84 -96 -34 -92 -20 L -64 -14 C -68 -80 -68 -166 -66 -224 C -84 -214 -94 -188 -98 -160 Z" fill="#293E59" opacity="0.42" />
+    <path d="M -42 -234 L -24 -192 L -16 -234 M 42 -234 L 24 -192 L 16 -234" fill="#293E59" stroke="#261E18" stroke-width="4" stroke-linejoin="round" />
+   </g>
+   <g id="pescoco">
+    <path d="M -24 -296 L 24 -296 L 28 -224 Q 0 -208 -28 -224 Z" fill="#BF8B67" stroke="#261E18" stroke-width="5.5" />
+    <path d="M -24 -288 Q 0 -264 24 -288 L 25 -264 Q 0 -248 -25 -264 Z" fill="#8F5E42" opacity="0.45" />
+   </g>
+   <g transform="translate(0 -408)" id="cabeca">
+    <ellipse cx="-136" cy="14" rx="22" ry="34" fill="#B5805D" stroke="#261E18" stroke-width="5.5" />
+    <path d="M -134 2 Q -144 14 -132 26" fill="none" stroke="#8F5E42" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="136" cy="14" rx="22" ry="34" fill="#B5805D" stroke="#261E18" stroke-width="5.5" />
+    <path d="M 134 2 Q 144 14 132 26" fill="none" stroke="#8F5E42" stroke-width="4" stroke-linecap="round" />
+    <path d="M -126 -24 C -130 -96 -74 -128 0 -128 C 74 -128 130 -96 126 -24 C 134 28 122 86 72 114 C 36 132 -36 132 -72 114 C -122 86 -134 28 -126 -24 Z" fill="#BF8B67" stroke="#261E18" stroke-width="6" stroke-linejoin="round" />
+    <path d="M -78 64 C -68 106 -36 122 0 122 C 36 122 68 106 78 64 C 66 86 38 96 0 96 C -38 96 -66 86 -78 64 Z" fill="#3A2820" opacity="0.22" />
+    <g transform="translate(0 -10)">
+     <g>
+      <g>
+       <g transform="translate(-52 0) scale(1)" id="olho-esq">
+        <ellipse cx="0" cy="0" rx="36" ry="40" fill="#FFFDF8" stroke="#140F0C" stroke-width="5.2" />
+        <g transform="translate(0 0)">
+         <circle cx="0" cy="2" r="20" fill="#3A251B" />
+         <circle cx="0" cy="2" r="11" fill="#140F0C" />
+         <circle cx="-7" cy="-7" r="6.5" fill="#FFFFFF" />
+         <circle cx="7" cy="8" r="3.5" fill="#FFFFFF" opacity="0.9" />
+        </g>
+       </g>
+      </g>
+      <g>
+       <g transform="translate(52 0) scale(1)" id="olho-dir">
+        <ellipse cx="0" cy="0" rx="36" ry="40" fill="#FFFDF8" stroke="#140F0C" stroke-width="5.2" />
+        <g transform="translate(0 0)">
+         <circle cx="0" cy="2" r="20" fill="#3A251B" />
+         <circle cx="0" cy="2" r="11" fill="#140F0C" />
+         <circle cx="-7" cy="-7" r="6.5" fill="#FFFFFF" />
+         <circle cx="7" cy="8" r="3.5" fill="#FFFFFF" opacity="0.9" />
+        </g>
+       </g>
+      </g>
+     </g>
+     <path d="M -86 -58 Q -54 -72 -22 -56" fill="none" stroke="#261E18" stroke-width="8.5" stroke-linecap="round" />
+     <path d="M 22 -56 Q 54 -72 86 -58" fill="none" stroke="#261E18" stroke-width="8.5" stroke-linecap="round" />
+    </g>
+    <ellipse cx="0" cy="34" rx="12" ry="8" fill="#A67250" stroke="#261E18" stroke-width="3" />
+    <g transform="translate(0 72)" id="boca">
+     <g id="boca-forma">
+      <path d="M -34 -6 Q 0 36 34 -6 Z" fill="#59221F" stroke="#140F0C" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M -18 14 Q 0 4 18 14 Q 0 22 -18 14 Z" fill="#E07A7A" />
+     </g>
+    </g>
+    <path d="M -130 -18 C -138 -98 -84 -152 0 -154 C 46 -156 84 -176 96 -142 C 126 -124 142 -76 130 -18 C 122 -44 102 -64 72 -62 C 34 -60 0 -76 -40 -64 C -84 -52 -114 -56 -130 -18 Z" fill="#2B1E19" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M -42 -124 Q 10 -142 54 -126" fill="none" stroke="#523E36" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+   </g>
+   <g transform="translate(84 -204) rotate(-14)" id="braco-dir" data-ombro="84 -204">
+    <path d="M -16 8 C -20 52 -18 104 -14 140 L 16 140 C 20 98 20 46 16 8" fill="#3D5A80" stroke="#261E18" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="-18" y="132" width="38" height="16" rx="7" fill="#293E59" stroke="#261E18" stroke-width="4.5" />
+    <g transform="translate(2 162)">
+     <g transform="scale(-1 1)">
+      <path d="M -15 -9 C -20 2 -17 17 -6 21 C 2 23 11 21 17 13 C 22 5 20 -8 13 -13 C 5 -18 -10 -17 -15 -9 Z" fill="#BF8B67" stroke="#261E18" stroke-width="4.6" stroke-linejoin="round" />
+      <path d="M -13 -4 C -22 -7 -24 4 -15 9" fill="#BF8B67" stroke="#261E18" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0 17 Q 2 8 2 4 M 8 15 Q 10 7 9 2" fill="none" stroke="#261E18" stroke-width="2.8" stroke-linecap="round" opacity="0.62" />
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>

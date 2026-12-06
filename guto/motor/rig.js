@@ -55,7 +55,11 @@
     setRot(ch.pernaD, ch.pernaD0[0], ch.pernaD0[1], P.qD);
     setRot(ch.canelaD, ch.canelaD0[0], ch.canelaD0[1], P.jD);
     setRot(ch.peD, ch.peD0[0], ch.peD0[1], P.pD);
-    if (ch.troncoEl) setRot(ch.troncoEl, ch.tronco0[0], ch.tronco0[1], P.tronco);
+    // [P1] um dono por junta: o lean do corpo (atuarCorpo) dobra o tronco na
+    // cintura, somado a rotacao da pose. O angulo total do torso
+    // (pose.tronco + lean) e o mesmo de antes; so muda o ponto de dobra
+    // (pes -> cintura). Sem leanExtra, comportamento identico ao original.
+    if (ch.troncoEl) setRot(ch.troncoEl, ch.tronco0[0], ch.tronco0[1], P.tronco + (ch.leanExtra || 0));
     ch.rig.dy = P.dy || 0;
     if (ch.raizSvg) {
       const m = /translate\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)/.exec(ch.raizBase);
