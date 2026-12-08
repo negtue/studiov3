@@ -1,0 +1,620 @@
+{
+  "audio": {
+    "text": "Nesta casa, toda promessa cumprida faz a estrela brilhar. Mas cuidado, Guto: promessa quebrada apaga a luz na hora. Eu aprendi do jeito difícil, mas hoje ela brilha de novo.",
+    "voice": "mixed(pt-BR-Thalita + pt-BR-Francisca)",
+    "audioFile": "master.wav",
+    "durationSec": 12.408,
+    "sampleRate": 48000,
+    "channels": 1,
+    "words": [
+      {
+        "text": "Nesta",
+        "start": 0.05,
+        "end": 0.45
+      },
+      {
+        "text": "casa",
+        "start": 0.45,
+        "end": 0.9
+      },
+      {
+        "text": "toda",
+        "start": 1.1125,
+        "end": 1.375
+      },
+      {
+        "text": "promessa",
+        "start": 1.375,
+        "end": 1.775
+      },
+      {
+        "text": "cumprida",
+        "start": 1.775,
+        "end": 2.3625
+      },
+      {
+        "text": "faz",
+        "start": 2.3625,
+        "end": 2.6125
+      },
+      {
+        "text": "a",
+        "start": 2.6125,
+        "end": 2.725
+      },
+      {
+        "text": "estrela",
+        "start": 2.725,
+        "end": 3.2125
+      },
+      {
+        "text": "brilhar",
+        "start": 3.2125,
+        "end": 3.7625
+      },
+      {
+        "text": "Mas",
+        "start": 4.204,
+        "end": 4.404
+      },
+      {
+        "text": "cuidado",
+        "start": 4.4165,
+        "end": 4.9665
+      },
+      {
+        "text": "Guto",
+        "start": 4.9915,
+        "end": 5.4165
+      },
+      {
+        "text": "promessa",
+        "start": 5.5415,
+        "end": 5.9915
+      },
+      {
+        "text": "quebrada",
+        "start": 6.004,
+        "end": 6.479
+      },
+      {
+        "text": "apaga",
+        "start": 6.4915,
+        "end": 6.854
+      },
+      {
+        "text": "a",
+        "start": 6.8665,
+        "end": 6.8915
+      },
+      {
+        "text": "luz",
+        "start": 6.904,
+        "end": 7.1415
+      },
+      {
+        "text": "na",
+        "start": 7.154,
+        "end": 7.3165
+      },
+      {
+        "text": "hora",
+        "start": 7.329,
+        "end": 7.6415
+      },
+      {
+        "text": "Eu",
+        "start": 8.57,
+        "end": 8.72
+      },
+      {
+        "text": "aprendi",
+        "start": 8.72,
+        "end": 9.295
+      },
+      {
+        "text": "do",
+        "start": 9.295,
+        "end": 9.395
+      },
+      {
+        "text": "jeito",
+        "start": 9.395,
+        "end": 9.7325
+      },
+      {
+        "text": "difícil",
+        "start": 9.7325,
+        "end": 10.2825
+      },
+      {
+        "text": "mas",
+        "start": 10.5075,
+        "end": 10.6575
+      },
+      {
+        "text": "hoje",
+        "start": 10.6575,
+        "end": 11.07
+      },
+      {
+        "text": "ela",
+        "start": 11.07,
+        "end": 11.22
+      },
+      {
+        "text": "brilha",
+        "start": 11.22,
+        "end": 11.6075
+      },
+      {
+        "text": "de",
+        "start": 11.6075,
+        "end": 11.7075
+      },
+      {
+        "text": "novo",
+        "start": 11.7075,
+        "end": 12.07
+      }
+    ],
+    "visemes": [
+      {
+        "start": 0.0,
+        "end": 0.03,
+        "value": "X"
+      },
+      {
+        "start": 0.03,
+        "end": 0.11,
+        "value": "B"
+      },
+      {
+        "start": 0.11,
+        "end": 0.19,
+        "value": "A"
+      },
+      {
+        "start": 0.19,
+        "end": 0.31,
+        "value": "C"
+      },
+      {
+        "start": 0.31,
+        "end": 0.38,
+        "value": "B"
+      },
+      {
+        "start": 0.38,
+        "end": 0.45,
+        "value": "C"
+      },
+      {
+        "start": 0.45,
+        "end": 0.53,
+        "value": "A"
+      },
+      {
+        "start": 0.53,
+        "end": 0.7,
+        "value": "C"
+      },
+      {
+        "start": 0.7,
+        "end": 0.77,
+        "value": "E"
+      },
+      {
+        "start": 0.77,
+        "end": 0.98,
+        "value": "B"
+      },
+      {
+        "start": 0.98,
+        "end": 1.14,
+        "value": "X"
+      },
+      {
+        "start": 1.14,
+        "end": 1.2,
+        "value": "B"
+      },
+      {
+        "start": 1.2,
+        "end": 1.25,
+        "value": "F"
+      },
+      {
+        "start": 1.25,
+        "end": 1.53,
+        "value": "B"
+      },
+      {
+        "start": 1.53,
+        "end": 1.61,
+        "value": "A"
+      },
+      {
+        "start": 1.61,
+        "end": 1.69,
+        "value": "C"
+      },
+      {
+        "start": 1.69,
+        "end": 1.97,
+        "value": "F"
+      },
+      {
+        "start": 1.97,
+        "end": 2.05,
+        "value": "A"
+      },
+      {
+        "start": 2.05,
+        "end": 2.42,
+        "value": "B"
+      },
+      {
+        "start": 2.42,
+        "end": 2.56,
+        "value": "G"
+      },
+      {
+        "start": 2.56,
+        "end": 2.63,
+        "value": "C"
+      },
+      {
+        "start": 2.63,
+        "end": 2.7,
+        "value": "B"
+      },
+      {
+        "start": 2.7,
+        "end": 2.77,
+        "value": "C"
+      },
+      {
+        "start": 2.77,
+        "end": 2.98,
+        "value": "B"
+      },
+      {
+        "start": 2.98,
+        "end": 3.12,
+        "value": "C"
+      },
+      {
+        "start": 3.12,
+        "end": 3.19,
+        "value": "H"
+      },
+      {
+        "start": 3.19,
+        "end": 3.27,
+        "value": "A"
+      },
+      {
+        "start": 3.27,
+        "end": 3.48,
+        "value": "B"
+      },
+      {
+        "start": 3.48,
+        "end": 3.69,
+        "value": "C"
+      },
+      {
+        "start": 3.69,
+        "end": 3.83,
+        "value": "E"
+      },
+      {
+        "start": 3.83,
+        "end": 3.9,
+        "value": "B"
+      },
+      {
+        "start": 3.9,
+        "end": 4.1,
+        "value": "X"
+      },
+      {
+        "start": 4.104,
+        "end": 4.174,
+        "value": "X"
+      },
+      {
+        "start": 4.174,
+        "end": 4.244,
+        "value": "B"
+      },
+      {
+        "start": 4.244,
+        "end": 4.314,
+        "value": "A"
+      },
+      {
+        "start": 4.314,
+        "end": 4.384,
+        "value": "C"
+      },
+      {
+        "start": 4.384,
+        "end": 4.444,
+        "value": "B"
+      },
+      {
+        "start": 4.444,
+        "end": 4.584,
+        "value": "E"
+      },
+      {
+        "start": 4.584,
+        "end": 4.794,
+        "value": "C"
+      },
+      {
+        "start": 4.794,
+        "end": 4.884,
+        "value": "A"
+      },
+      {
+        "start": 4.884,
+        "end": 4.944,
+        "value": "C"
+      },
+      {
+        "start": 4.944,
+        "end": 5.004,
+        "value": "B"
+      },
+      {
+        "start": 5.004,
+        "end": 5.214,
+        "value": "E"
+      },
+      {
+        "start": 5.214,
+        "end": 5.594,
+        "value": "F"
+      },
+      {
+        "start": 5.594,
+        "end": 5.664,
+        "value": "B"
+      },
+      {
+        "start": 5.664,
+        "end": 5.724,
+        "value": "E"
+      },
+      {
+        "start": 5.724,
+        "end": 5.804,
+        "value": "A"
+      },
+      {
+        "start": 5.804,
+        "end": 5.874,
+        "value": "C"
+      },
+      {
+        "start": 5.874,
+        "end": 6.284,
+        "value": "B"
+      },
+      {
+        "start": 6.284,
+        "end": 6.354,
+        "value": "C"
+      },
+      {
+        "start": 6.354,
+        "end": 6.444,
+        "value": "A"
+      },
+      {
+        "start": 6.444,
+        "end": 6.484,
+        "value": "C"
+      },
+      {
+        "start": 6.484,
+        "end": 6.564,
+        "value": "A"
+      },
+      {
+        "start": 6.564,
+        "end": 6.724,
+        "value": "C"
+      },
+      {
+        "start": 6.724,
+        "end": 6.804,
+        "value": "A"
+      },
+      {
+        "start": 6.804,
+        "end": 6.944,
+        "value": "C"
+      },
+      {
+        "start": 6.944,
+        "end": 7.044,
+        "value": "A"
+      },
+      {
+        "start": 7.044,
+        "end": 7.204,
+        "value": "B"
+      },
+      {
+        "start": 7.204,
+        "end": 7.344,
+        "value": "C"
+      },
+      {
+        "start": 7.344,
+        "end": 7.484,
+        "value": "E"
+      },
+      {
+        "start": 7.484,
+        "end": 7.694,
+        "value": "B"
+      },
+      {
+        "start": 7.694,
+        "end": 8.514,
+        "value": "X"
+      },
+      {
+        "start": 8.52,
+        "end": 8.6,
+        "value": "X"
+      },
+      {
+        "start": 8.6,
+        "end": 8.64,
+        "value": "B"
+      },
+      {
+        "start": 8.64,
+        "end": 8.68,
+        "value": "C"
+      },
+      {
+        "start": 8.68,
+        "end": 8.75,
+        "value": "H"
+      },
+      {
+        "start": 8.75,
+        "end": 8.83,
+        "value": "A"
+      },
+      {
+        "start": 8.83,
+        "end": 9.59,
+        "value": "B"
+      },
+      {
+        "start": 9.59,
+        "end": 9.66,
+        "value": "C"
+      },
+      {
+        "start": 9.66,
+        "end": 9.73,
+        "value": "B"
+      },
+      {
+        "start": 9.73,
+        "end": 9.87,
+        "value": "F"
+      },
+      {
+        "start": 9.87,
+        "end": 10.01,
+        "value": "G"
+      },
+      {
+        "start": 10.01,
+        "end": 10.15,
+        "value": "B"
+      },
+      {
+        "start": 10.15,
+        "end": 10.44,
+        "value": "F"
+      },
+      {
+        "start": 10.44,
+        "end": 10.51,
+        "value": "B"
+      },
+      {
+        "start": 10.51,
+        "end": 10.57,
+        "value": "A"
+      },
+      {
+        "start": 10.57,
+        "end": 10.64,
+        "value": "C"
+      },
+      {
+        "start": 10.64,
+        "end": 10.92,
+        "value": "B"
+      },
+      {
+        "start": 10.92,
+        "end": 10.99,
+        "value": "E"
+      },
+      {
+        "start": 10.99,
+        "end": 11.13,
+        "value": "B"
+      },
+      {
+        "start": 11.13,
+        "end": 11.2,
+        "value": "C"
+      },
+      {
+        "start": 11.2,
+        "end": 11.28,
+        "value": "A"
+      },
+      {
+        "start": 11.28,
+        "end": 11.6,
+        "value": "B"
+      },
+      {
+        "start": 11.6,
+        "end": 12.02,
+        "value": "F"
+      },
+      {
+        "start": 12.02,
+        "end": 12.09,
+        "value": "G"
+      },
+      {
+        "start": 12.09,
+        "end": 12.4,
+        "value": "X"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "01",
+      "speaker": "guto",
+      "start": 0.0,
+      "end": 4.104,
+      "durationSec": 4.104,
+      "text": "Nesta casa, toda promessa cumprida faz a estrela brilhar."
+    },
+    {
+      "id": "02",
+      "speaker": "mae",
+      "start": 4.104,
+      "end": 8.52,
+      "durationSec": 4.416,
+      "text": "Mas cuidado, Guto: promessa quebrada apaga a luz na hora."
+    },
+    {
+      "id": "03",
+      "speaker": "guto",
+      "start": 8.52,
+      "end": 12.408,
+      "durationSec": 3.888,
+      "text": "Eu aprendi do jeito difícil, mas hoje ela brilha de novo."
+    }
+  ]
+}

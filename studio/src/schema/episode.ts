@@ -41,6 +41,7 @@ export interface CharacterRigProps {
   gesture?:
     | "none"
     | "aponta"
+    | "abre"
     | "segura"
     | "maos-rosto"
     | "ombros-caidos"
