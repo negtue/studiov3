@@ -124,17 +124,17 @@ export const ProvaFase2: React.FC<ProvaFase2Props> = ({ audio, segments }) => {
           })
       : 1;
 
-  // Coordenadas no plano principal (midLayer): Mãe 1020 px de altura, Guto ~81% (830 px)
-  // Pés de ambos alinhados à mesma linha do chão (top + height*0.90 ≈ 1580 px).
+  // Coordenadas no plano principal (midLayer): Mãe 1060 px, Guto ~78% (820 px)
+  // Pés de ambos alinhados exatamente na mesma linha do chão (y ≈ 1525 px).
   const charsNode = (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <div
         style={{
           position: "absolute",
           left: 110,
-          top: 560,
+          top: 525,
           width: 560,
-          height: 1020,
+          height: 1060,
         }}
       >
         <MaeRig
@@ -152,10 +152,10 @@ export const ProvaFase2: React.FC<ProvaFase2Props> = ({ audio, segments }) => {
       <div
         style={{
           position: "absolute",
-          left: 485,
-          top: 750,
-          width: 490,
-          height: 830,
+          left: 495,
+          top: 760,
+          width: 470,
+          height: 820,
           transform: `scale(${starPop.toFixed(3)})`,
           transformOrigin: "50% 65%",
         }}
