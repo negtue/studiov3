@@ -7,6 +7,7 @@
     "studio": "npx remotion studio src/index.ts",
     "build:smoke": "npx remotion render src/index.ts TechSmokeTest out/tech-smoke-test.mp4",
     "build:prova": "npx remotion render src/index.ts ProvaFase2 out/prova-fase2.mp4",
+    "build:piloto": "npx remotion render src/index.ts PilotoV3 out/piloto-v3.mp4",
     "typecheck": "npx tsc --noEmit",
     "qa": "node packages/qa/run_qa.mjs"
   },

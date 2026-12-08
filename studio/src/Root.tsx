@@ -1,8 +1,10 @@
 import React from "react";
 import { Composition } from "remotion";
+import pilotoManifest from "../public/piloto/piloto-manifest.json";
 import provaManifest from "../public/prova/prova-manifest.json";
 import smokeManifest from "../public/smoke/audio-manifest.json";
 import { KitShowcase } from "./compositions/KitShowcase";
+import { PilotoV3, type PilotoCut } from "./compositions/PilotoV3";
 import { ProvaFase2, type ProvaSegment } from "./compositions/ProvaFase2";
 import { TechSmokeTest } from "./compositions/TechSmokeTest";
 import { AudioManifestSchema } from "./schema/episode";
@@ -10,6 +12,8 @@ import { AudioManifestSchema } from "./schema/episode";
 const parsedSmoke = AudioManifestSchema.parse(smokeManifest);
 const parsedProvaAudio = AudioManifestSchema.parse(provaManifest.audio);
 const provaSegments = provaManifest.segments as ProvaSegment[];
+const parsedPilotoAudio = AudioManifestSchema.parse(pilotoManifest.audio);
+const pilotoCuts = pilotoManifest.cuts as PilotoCut[];
 
 const FPS = 30;
 const smokeDurationFrames = Math.max(
@@ -19,6 +23,10 @@ const smokeDurationFrames = Math.max(
 const provaDurationFrames = Math.max(
   30,
   Math.ceil(parsedProvaAudio.durationSec * FPS),
+);
+const pilotoDurationFrames = Math.max(
+  30,
+  Math.ceil(parsedPilotoAudio.durationSec * FPS),
 );
 
 export const RemotionRoot: React.FC = () => {
@@ -54,6 +62,18 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="PilotoV3"
+        component={PilotoV3}
+        durationInFrames={pilotoDurationFrames}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          audio: parsedPilotoAudio,
+          cuts: pilotoCuts,
+        }}
       />
     </>
   );

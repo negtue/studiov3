@@ -1,0 +1,7391 @@
+{
+  "audio": {
+    "text": "Nesta casa, toda promessa quebrada apaga a estrela. É assim desde que eu me lembro. A minha acende desde que eu tinha cinco anos. A minha mãe diz que ela nasceu comigo, no mesmo dia. Quando o meu pai prometeu o bolo, ela brilhou a tarde inteira, sem piscar. Quando a minha mãe prometeu que o bolo não ia queimar, a estrela apagou antes do primeiro pedaço. Quando a minha mãe prometeu que a chuva passava, ela brilhou até a última gota. Promessa é promessa. Era simples assim. Ninguém precisava explicar. Naquela noite, a minha irmã me pediu uma. Só uma. Guto, você fica comigo até eu dormir? Ela me pediu baixinho, com medo do trovão, agarrada no meu braço. Eu fiquei. E prometi. A estrela ficou acesa como nunca. O trovão veio de novo. E com ele, o chamado dos meus amigos na rua. Eu olhei para ela. Ela já estava quase dormindo, com a mão na minha. Eu tirei a minha mão. E saí. A estrela não apagou de uma vez. Ela piscou, como quem não queria acreditar. Quando eu voltei, ela estava acordada. E não olhou para mim. Eu pedi desculpa. A estrela continuou apagada. Eu trouxe o cobertor dela, o preferido. Nada. Eu desenhei um cartaz pedindo desculpa e colei na parede. Nada. Eu prometi que nunca mais. Ela ficou ainda mais cinza. Foi a vó Dalva quem explicou, sem pressa. A estrela não guarda promessas, Guto. Ela guarda quem acredita em você. Quem acredita em você não vê a promessa. Vê você. A minha irmã não estava com raiva. Ela tinha parado de acreditar. Eu voltei para o quarto. Não prometi nada. Não sabia o que dizer. Eu ia prometer de novo. Era o que eu sabia fazer. Mas lembrei. Eu só fiquei. Sentei na beira da cama e fiquei. Guto? Você vai ficar? Não prometo. Eu fico. A estrela acendeu de novo. Mais forte do que antes. Muito mais. Porque promessa não é o que a gente diz. É o que o outro pode esperar da gente. Todos os dias. Boa noite, Guto.",
+    "voice": "mixed(pt-BR-ThalitaMultilingual + pt-BR-Francisca)",
+    "audioFile": "master.wav",
+    "durationSec": 137.304,
+    "sampleRate": 48000,
+    "channels": 1,
+    "words": [
+      {
+        "text": "Nesta",
+        "start": 0.05,
+        "end": 0.4375
+      },
+      {
+        "text": "casa",
+        "start": 0.4375,
+        "end": 0.8625
+      },
+      {
+        "text": "toda",
+        "start": 1.0625,
+        "end": 1.3125
+      },
+      {
+        "text": "promessa",
+        "start": 1.3125,
+        "end": 1.7125
+      },
+      {
+        "text": "quebrada",
+        "start": 1.7125,
+        "end": 2.4
+      },
+      {
+        "text": "apaga",
+        "start": 2.4,
+        "end": 2.7875
+      },
+      {
+        "text": "a",
+        "start": 2.7875,
+        "end": 2.8125
+      },
+      {
+        "text": "estrela",
+        "start": 2.8125,
+        "end": 3.3125
+      },
+      {
+        "text": "É",
+        "start": 3.675,
+        "end": 3.8375
+      },
+      {
+        "text": "assim",
+        "start": 3.8375,
+        "end": 4.2375
+      },
+      {
+        "text": "desde",
+        "start": 4.2375,
+        "end": 4.6375
+      },
+      {
+        "text": "que",
+        "start": 4.6375,
+        "end": 4.7
+      },
+      {
+        "text": "eu",
+        "start": 4.7,
+        "end": 4.775
+      },
+      {
+        "text": "me",
+        "start": 4.775,
+        "end": 4.85
+      },
+      {
+        "text": "lembro",
+        "start": 4.85,
+        "end": 5.3
+      },
+      {
+        "text": "A",
+        "start": 5.714,
+        "end": 5.8265
+      },
+      {
+        "text": "minha",
+        "start": 5.8265,
+        "end": 6.064
+      },
+      {
+        "text": "acende",
+        "start": 6.064,
+        "end": 6.5765
+      },
+      {
+        "text": "desde",
+        "start": 6.5765,
+        "end": 6.914
+      },
+      {
+        "text": "que",
+        "start": 6.914,
+        "end": 6.9765
+      },
+      {
+        "text": "eu",
+        "start": 6.9765,
+        "end": 7.039
+      },
+      {
+        "text": "tinha",
+        "start": 7.039,
+        "end": 7.3015
+      },
+      {
+        "text": "cinco",
+        "start": 7.3015,
+        "end": 7.789
+      },
+      {
+        "text": "anos",
+        "start": 7.789,
+        "end": 8.239
+      },
+      {
+        "text": "A",
+        "start": 8.642,
+        "end": 8.7545
+      },
+      {
+        "text": "minha",
+        "start": 8.7545,
+        "end": 8.9795
+      },
+      {
+        "text": "mãe",
+        "start": 8.9795,
+        "end": 9.292
+      },
+      {
+        "text": "diz",
+        "start": 9.292,
+        "end": 9.5545
+      },
+      {
+        "text": "que",
+        "start": 9.5545,
+        "end": 9.6545
+      },
+      {
+        "text": "ela",
+        "start": 9.6545,
+        "end": 9.767
+      },
+      {
+        "text": "nasceu",
+        "start": 9.767,
+        "end": 10.067
+      },
+      {
+        "text": "comigo",
+        "start": 10.067,
+        "end": 10.5545
+      },
+      {
+        "text": "no",
+        "start": 10.767,
+        "end": 10.8795
+      },
+      {
+        "text": "mesmo",
+        "start": 10.8795,
+        "end": 11.267
+      },
+      {
+        "text": "dia",
+        "start": 11.267,
+        "end": 11.6295
+      },
+      {
+        "text": "Quando",
+        "start": 12.0625,
+        "end": 12.2875
+      },
+      {
+        "text": "o",
+        "start": 12.2875,
+        "end": 12.3
+      },
+      {
+        "text": "meu",
+        "start": 12.3,
+        "end": 12.475
+      },
+      {
+        "text": "pai",
+        "start": 12.475,
+        "end": 12.775
+      },
+      {
+        "text": "prometeu",
+        "start": 12.775,
+        "end": 13.25
+      },
+      {
+        "text": "o",
+        "start": 13.25,
+        "end": 13.3
+      },
+      {
+        "text": "bolo",
+        "start": 13.3,
+        "end": 13.675
+      },
+      {
+        "text": "ela",
+        "start": 13.8625,
+        "end": 14.05
+      },
+      {
+        "text": "brilhou",
+        "start": 14.05,
+        "end": 14.525
+      },
+      {
+        "text": "a",
+        "start": 14.525,
+        "end": 14.6375
+      },
+      {
+        "text": "tarde",
+        "start": 14.6375,
+        "end": 14.95
+      },
+      {
+        "text": "inteira",
+        "start": 14.95,
+        "end": 15.4125
+      },
+      {
+        "text": "sem",
+        "start": 15.6375,
+        "end": 15.8625
+      },
+      {
+        "text": "piscar",
+        "start": 15.8625,
+        "end": 16.2875
+      },
+      {
+        "text": "Quando",
+        "start": 16.706,
+        "end": 16.8935
+      },
+      {
+        "text": "a",
+        "start": 16.8935,
+        "end": 16.9185
+      },
+      {
+        "text": "minha",
+        "start": 16.9185,
+        "end": 17.106
+      },
+      {
+        "text": "mãe",
+        "start": 17.106,
+        "end": 17.406
+      },
+      {
+        "text": "prometeu",
+        "start": 17.406,
+        "end": 17.831
+      },
+      {
+        "text": "que",
+        "start": 17.831,
+        "end": 17.931
+      },
+      {
+        "text": "o",
+        "start": 17.931,
+        "end": 17.9685
+      },
+      {
+        "text": "bolo",
+        "start": 17.9685,
+        "end": 18.2435
+      },
+      {
+        "text": "não",
+        "start": 18.2435,
+        "end": 18.5185
+      },
+      {
+        "text": "ia",
+        "start": 18.5185,
+        "end": 18.6685
+      },
+      {
+        "text": "queimar",
+        "start": 18.6685,
+        "end": 19.056
+      },
+      {
+        "text": "a",
+        "start": 19.406,
+        "end": 19.481
+      },
+      {
+        "text": "estrela",
+        "start": 19.481,
+        "end": 19.981
+      },
+      {
+        "text": "apagou",
+        "start": 19.981,
+        "end": 20.456
+      },
+      {
+        "text": "antes",
+        "start": 20.456,
+        "end": 20.7935
+      },
+      {
+        "text": "do",
+        "start": 20.7935,
+        "end": 20.8935
+      },
+      {
+        "text": "primeiro",
+        "start": 20.8935,
+        "end": 21.281
+      },
+      {
+        "text": "pedaço",
+        "start": 21.281,
+        "end": 21.856
+      },
+      {
+        "text": "Quando",
+        "start": 22.25,
+        "end": 22.4375
+      },
+      {
+        "text": "a",
+        "start": 22.4375,
+        "end": 22.4625
+      },
+      {
+        "text": "minha",
+        "start": 22.4625,
+        "end": 22.65
+      },
+      {
+        "text": "mãe",
+        "start": 22.65,
+        "end": 22.925
+      },
+      {
+        "text": "prometeu",
+        "start": 22.925,
+        "end": 23.4
+      },
+      {
+        "text": "que",
+        "start": 23.4,
+        "end": 23.475
+      },
+      {
+        "text": "a",
+        "start": 23.475,
+        "end": 23.5
+      },
+      {
+        "text": "chuva",
+        "start": 23.5,
+        "end": 23.8375
+      },
+      {
+        "text": "passava",
+        "start": 23.8375,
+        "end": 24.3625
+      },
+      {
+        "text": "ela",
+        "start": 24.55,
+        "end": 24.7375
+      },
+      {
+        "text": "brilhou",
+        "start": 24.7375,
+        "end": 25.2375
+      },
+      {
+        "text": "até",
+        "start": 25.2375,
+        "end": 25.5125
+      },
+      {
+        "text": "a",
+        "start": 25.5125,
+        "end": 25.625
+      },
+      {
+        "text": "última",
+        "start": 25.625,
+        "end": 26.0625
+      },
+      {
+        "text": "gota",
+        "start": 26.0625,
+        "end": 26.45
+      },
+      {
+        "text": "Promessa",
+        "start": 26.8705,
+        "end": 27.433
+      },
+      {
+        "text": "é",
+        "start": 27.433,
+        "end": 27.458
+      },
+      {
+        "text": "promessa",
+        "start": 27.458,
+        "end": 28.0955
+      },
+      {
+        "text": "Era",
+        "start": 28.458,
+        "end": 28.7455
+      },
+      {
+        "text": "simples",
+        "start": 28.7455,
+        "end": 29.233
+      },
+      {
+        "text": "assim",
+        "start": 29.233,
+        "end": 29.7205
+      },
+      {
+        "text": "Ninguém",
+        "start": 30.058,
+        "end": 30.5455
+      },
+      {
+        "text": "precisava",
+        "start": 30.5455,
+        "end": 31.158
+      },
+      {
+        "text": "explicar",
+        "start": 31.158,
+        "end": 31.633
+      },
+      {
+        "text": "Naquela",
+        "start": 32.042,
+        "end": 32.492
+      },
+      {
+        "text": "noite",
+        "start": 32.492,
+        "end": 32.917
+      },
+      {
+        "text": "a",
+        "start": 33.092,
+        "end": 33.167
+      },
+      {
+        "text": "minha",
+        "start": 33.167,
+        "end": 33.3795
+      },
+      {
+        "text": "irmã",
+        "start": 33.3795,
+        "end": 33.667
+      },
+      {
+        "text": "me",
+        "start": 33.667,
+        "end": 33.7795
+      },
+      {
+        "text": "pediu",
+        "start": 33.7795,
+        "end": 34.242
+      },
+      {
+        "text": "uma",
+        "start": 34.242,
+        "end": 34.5295
+      },
+      {
+        "text": "Só",
+        "start": 34.8795,
+        "end": 35.2045
+      },
+      {
+        "text": "uma",
+        "start": 35.2045,
+        "end": 35.492
+      },
+      {
+        "text": "Guto",
+        "start": 35.932,
+        "end": 36.357
+      },
+      {
+        "text": "você",
+        "start": 36.6695,
+        "end": 36.907
+      },
+      {
+        "text": "fica",
+        "start": 36.9195,
+        "end": 37.207
+      },
+      {
+        "text": "comigo",
+        "start": 37.2195,
+        "end": 37.657
+      },
+      {
+        "text": "até",
+        "start": 37.6695,
+        "end": 37.882
+      },
+      {
+        "text": "eu",
+        "start": 37.8945,
+        "end": 38.0195
+      },
+      {
+        "text": "dormir",
+        "start": 38.032,
+        "end": 38.4445
+      },
+      {
+        "text": "Ela",
+        "start": 39.3745,
+        "end": 39.6245
+      },
+      {
+        "text": "me",
+        "start": 39.6245,
+        "end": 39.7245
+      },
+      {
+        "text": "pediu",
+        "start": 39.7245,
+        "end": 40.062
+      },
+      {
+        "text": "baixinho",
+        "start": 40.062,
+        "end": 40.7495
+      },
+      {
+        "text": "com",
+        "start": 40.887,
+        "end": 41.037
+      },
+      {
+        "text": "medo",
+        "start": 41.037,
+        "end": 41.3995
+      },
+      {
+        "text": "do",
+        "start": 41.3995,
+        "end": 41.5245
+      },
+      {
+        "text": "trovão",
+        "start": 41.5245,
+        "end": 41.962
+      },
+      {
+        "text": "agarrada",
+        "start": 42.212,
+        "end": 42.8495
+      },
+      {
+        "text": "no",
+        "start": 42.8495,
+        "end": 42.937
+      },
+      {
+        "text": "meu",
+        "start": 42.937,
+        "end": 43.0995
+      },
+      {
+        "text": "braço",
+        "start": 43.0995,
+        "end": 43.5245
+      },
+      {
+        "text": "Eu",
+        "start": 43.922,
+        "end": 44.0345
+      },
+      {
+        "text": "fiquei",
+        "start": 44.0345,
+        "end": 44.6095
+      },
+      {
+        "text": "E",
+        "start": 44.9595,
+        "end": 45.147
+      },
+      {
+        "text": "prometi",
+        "start": 45.147,
+        "end": 45.872
+      },
+      {
+        "text": "A",
+        "start": 46.2095,
+        "end": 46.347
+      },
+      {
+        "text": "estrela",
+        "start": 46.347,
+        "end": 46.872
+      },
+      {
+        "text": "ficou",
+        "start": 46.872,
+        "end": 47.1845
+      },
+      {
+        "text": "acesa",
+        "start": 47.1845,
+        "end": 47.747
+      },
+      {
+        "text": "como",
+        "start": 47.747,
+        "end": 47.972
+      },
+      {
+        "text": "nunca",
+        "start": 47.972,
+        "end": 48.447
+      },
+      {
+        "text": "O",
+        "start": 48.842,
+        "end": 48.9295
+      },
+      {
+        "text": "trovão",
+        "start": 48.9295,
+        "end": 49.542
+      },
+      {
+        "text": "veio",
+        "start": 49.542,
+        "end": 49.8545
+      },
+      {
+        "text": "de",
+        "start": 49.8545,
+        "end": 49.9795
+      },
+      {
+        "text": "novo",
+        "start": 49.9795,
+        "end": 50.392
+      },
+      {
+        "text": "E",
+        "start": 50.7295,
+        "end": 50.8045
+      },
+      {
+        "text": "com",
+        "start": 50.8045,
+        "end": 51.067
+      },
+      {
+        "text": "ele",
+        "start": 51.067,
+        "end": 51.367
+      },
+      {
+        "text": "o",
+        "start": 51.5795,
+        "end": 51.617
+      },
+      {
+        "text": "chamado",
+        "start": 51.617,
+        "end": 52.1295
+      },
+      {
+        "text": "dos",
+        "start": 52.1295,
+        "end": 52.3045
+      },
+      {
+        "text": "meus",
+        "start": 52.3045,
+        "end": 52.4795
+      },
+      {
+        "text": "amigos",
+        "start": 52.4795,
+        "end": 52.967
+      },
+      {
+        "text": "na",
+        "start": 52.967,
+        "end": 53.1045
+      },
+      {
+        "text": "rua",
+        "start": 53.1045,
+        "end": 53.4545
+      },
+      {
+        "text": "Eu",
+        "start": 53.858,
+        "end": 54.058
+      },
+      {
+        "text": "olhei",
+        "start": 54.058,
+        "end": 54.483
+      },
+      {
+        "text": "para",
+        "start": 54.483,
+        "end": 54.7455
+      },
+      {
+        "text": "ela",
+        "start": 54.7455,
+        "end": 55.058
+      },
+      {
+        "text": "Ela",
+        "start": 55.408,
+        "end": 55.633
+      },
+      {
+        "text": "já",
+        "start": 55.633,
+        "end": 55.733
+      },
+      {
+        "text": "estava",
+        "start": 55.733,
+        "end": 56.033
+      },
+      {
+        "text": "quase",
+        "start": 56.033,
+        "end": 56.4705
+      },
+      {
+        "text": "dormindo",
+        "start": 56.4705,
+        "end": 57.0705
+      },
+      {
+        "text": "com",
+        "start": 57.2205,
+        "end": 57.383
+      },
+      {
+        "text": "a",
+        "start": 57.383,
+        "end": 57.433
+      },
+      {
+        "text": "mão",
+        "start": 57.433,
+        "end": 57.7205
+      },
+      {
+        "text": "na",
+        "start": 57.7205,
+        "end": 57.8455
+      },
+      {
+        "text": "minha",
+        "start": 57.8455,
+        "end": 58.208
+      },
+      {
+        "text": "Eu",
+        "start": 58.61,
+        "end": 58.7725
+      },
+      {
+        "text": "tirei",
+        "start": 58.7725,
+        "end": 59.1475
+      },
+      {
+        "text": "a",
+        "start": 59.1475,
+        "end": 59.21
+      },
+      {
+        "text": "minha",
+        "start": 59.21,
+        "end": 59.41
+      },
+      {
+        "text": "mão",
+        "start": 59.41,
+        "end": 59.7225
+      },
+      {
+        "text": "E",
+        "start": 60.06,
+        "end": 60.26
+      },
+      {
+        "text": "saí",
+        "start": 60.26,
+        "end": 60.735
+      },
+      {
+        "text": "A",
+        "start": 61.154,
+        "end": 61.304
+      },
+      {
+        "text": "estrela",
+        "start": 61.304,
+        "end": 61.879
+      },
+      {
+        "text": "não",
+        "start": 61.879,
+        "end": 62.154
+      },
+      {
+        "text": "apagou",
+        "start": 62.154,
+        "end": 62.6415
+      },
+      {
+        "text": "de",
+        "start": 62.6415,
+        "end": 62.729
+      },
+      {
+        "text": "uma",
+        "start": 62.729,
+        "end": 62.904
+      },
+      {
+        "text": "vez",
+        "start": 62.904,
+        "end": 63.304
+      },
+      {
+        "text": "Ela",
+        "start": 63.654,
+        "end": 63.8915
+      },
+      {
+        "text": "piscou",
+        "start": 63.8915,
+        "end": 64.454
+      },
+      {
+        "text": "como",
+        "start": 64.629,
+        "end": 64.854
+      },
+      {
+        "text": "quem",
+        "start": 64.854,
+        "end": 65.0165
+      },
+      {
+        "text": "não",
+        "start": 65.0165,
+        "end": 65.1665
+      },
+      {
+        "text": "queria",
+        "start": 65.1665,
+        "end": 65.554
+      },
+      {
+        "text": "acreditar",
+        "start": 65.554,
+        "end": 66.0665
+      },
+      {
+        "text": "Quando",
+        "start": 66.4945,
+        "end": 66.707
+      },
+      {
+        "text": "eu",
+        "start": 66.707,
+        "end": 66.782
+      },
+      {
+        "text": "voltei",
+        "start": 66.782,
+        "end": 67.332
+      },
+      {
+        "text": "ela",
+        "start": 67.5695,
+        "end": 67.732
+      },
+      {
+        "text": "estava",
+        "start": 67.732,
+        "end": 68.0445
+      },
+      {
+        "text": "acordada",
+        "start": 68.0445,
+        "end": 68.6695
+      },
+      {
+        "text": "E",
+        "start": 69.007,
+        "end": 69.1195
+      },
+      {
+        "text": "não",
+        "start": 69.1195,
+        "end": 69.357
+      },
+      {
+        "text": "olhou",
+        "start": 69.357,
+        "end": 69.732
+      },
+      {
+        "text": "para",
+        "start": 69.732,
+        "end": 69.9445
+      },
+      {
+        "text": "mim",
+        "start": 69.9445,
+        "end": 70.2195
+      },
+      {
+        "text": "Eu",
+        "start": 70.66,
+        "end": 70.7725
+      },
+      {
+        "text": "pedi",
+        "start": 70.7725,
+        "end": 71.11
+      },
+      {
+        "text": "desculpa",
+        "start": 71.11,
+        "end": 71.7475
+      },
+      {
+        "text": "A",
+        "start": 72.0975,
+        "end": 72.2475
+      },
+      {
+        "text": "estrela",
+        "start": 72.2475,
+        "end": 72.8475
+      },
+      {
+        "text": "continuou",
+        "start": 72.8475,
+        "end": 73.5475
+      },
+      {
+        "text": "apagada",
+        "start": 73.5475,
+        "end": 74.21
+      },
+      {
+        "text": "Eu",
+        "start": 74.618,
+        "end": 74.793
+      },
+      {
+        "text": "trouxe",
+        "start": 74.793,
+        "end": 75.193
+      },
+      {
+        "text": "o",
+        "start": 75.193,
+        "end": 75.2305
+      },
+      {
+        "text": "cobertor",
+        "start": 75.2305,
+        "end": 75.718
+      },
+      {
+        "text": "dela",
+        "start": 75.718,
+        "end": 76.0805
+      },
+      {
+        "text": "o",
+        "start": 76.2805,
+        "end": 76.3305
+      },
+      {
+        "text": "preferido",
+        "start": 76.3305,
+        "end": 76.993
+      },
+      {
+        "text": "Nada",
+        "start": 77.3555,
+        "end": 77.7305
+      },
+      {
+        "text": "Eu",
+        "start": 78.122,
+        "end": 78.272
+      },
+      {
+        "text": "desenhei",
+        "start": 78.272,
+        "end": 78.7095
+      },
+      {
+        "text": "um",
+        "start": 78.7095,
+        "end": 78.772
+      },
+      {
+        "text": "cartaz",
+        "start": 78.772,
+        "end": 79.222
+      },
+      {
+        "text": "pedindo",
+        "start": 79.222,
+        "end": 79.672
+      },
+      {
+        "text": "desculpa",
+        "start": 79.672,
+        "end": 80.4345
+      },
+      {
+        "text": "e",
+        "start": 80.4345,
+        "end": 80.522
+      },
+      {
+        "text": "colei",
+        "start": 80.522,
+        "end": 80.872
+      },
+      {
+        "text": "na",
+        "start": 80.872,
+        "end": 80.9845
+      },
+      {
+        "text": "parede",
+        "start": 80.9845,
+        "end": 81.5345
+      },
+      {
+        "text": "Nada",
+        "start": 81.8845,
+        "end": 82.2845
+      },
+      {
+        "text": "Eu",
+        "start": 82.706,
+        "end": 82.881
+      },
+      {
+        "text": "prometi",
+        "start": 82.881,
+        "end": 83.3935
+      },
+      {
+        "text": "que",
+        "start": 83.3935,
+        "end": 83.531
+      },
+      {
+        "text": "nunca",
+        "start": 83.531,
+        "end": 83.981
+      },
+      {
+        "text": "mais",
+        "start": 83.981,
+        "end": 84.4435
+      },
+      {
+        "text": "Ela",
+        "start": 84.806,
+        "end": 85.056
+      },
+      {
+        "text": "ficou",
+        "start": 85.056,
+        "end": 85.4185
+      },
+      {
+        "text": "ainda",
+        "start": 85.4185,
+        "end": 85.756
+      },
+      {
+        "text": "mais",
+        "start": 85.756,
+        "end": 86.0185
+      },
+      {
+        "text": "cinza",
+        "start": 86.0185,
+        "end": 86.506
+      },
+      {
+        "text": "Foi",
+        "start": 86.906,
+        "end": 87.1685
+      },
+      {
+        "text": "a",
+        "start": 87.1685,
+        "end": 87.2685
+      },
+      {
+        "text": "vó",
+        "start": 87.2685,
+        "end": 87.4685
+      },
+      {
+        "text": "Dalva",
+        "start": 87.4685,
+        "end": 87.9435
+      },
+      {
+        "text": "quem",
+        "start": 87.9435,
+        "end": 88.0935
+      },
+      {
+        "text": "explicou",
+        "start": 88.0935,
+        "end": 88.6185
+      },
+      {
+        "text": "sem",
+        "start": 88.8435,
+        "end": 89.0935
+      },
+      {
+        "text": "pressa",
+        "start": 89.0935,
+        "end": 89.556
+      },
+      {
+        "text": "A",
+        "start": 90.004,
+        "end": 90.1165
+      },
+      {
+        "text": "estrela",
+        "start": 90.129,
+        "end": 90.5665
+      },
+      {
+        "text": "não",
+        "start": 90.579,
+        "end": 90.7665
+      },
+      {
+        "text": "guarda",
+        "start": 90.779,
+        "end": 91.104
+      },
+      {
+        "text": "promessas",
+        "start": 91.1165,
+        "end": 91.7415
+      },
+      {
+        "text": "Guto",
+        "start": 91.7665,
+        "end": 92.179
+      },
+      {
+        "text": "Ela",
+        "start": 92.4415,
+        "end": 92.679
+      },
+      {
+        "text": "guarda",
+        "start": 92.6915,
+        "end": 93.104
+      },
+      {
+        "text": "quem",
+        "start": 93.1165,
+        "end": 93.2915
+      },
+      {
+        "text": "acredita",
+        "start": 93.304,
+        "end": 93.8665
+      },
+      {
+        "text": "em",
+        "start": 93.879,
+        "end": 93.9415
+      },
+      {
+        "text": "você",
+        "start": 93.954,
+        "end": 94.379
+      },
+      {
+        "text": "Quem",
+        "start": 95.356,
+        "end": 95.506
+      },
+      {
+        "text": "acredita",
+        "start": 95.5185,
+        "end": 96.081
+      },
+      {
+        "text": "em",
+        "start": 96.0935,
+        "end": 96.1685
+      },
+      {
+        "text": "você",
+        "start": 96.181,
+        "end": 96.4435
+      },
+      {
+        "text": "não",
+        "start": 96.456,
+        "end": 96.6435
+      },
+      {
+        "text": "vê",
+        "start": 96.656,
+        "end": 96.781
+      },
+      {
+        "text": "a",
+        "start": 96.7935,
+        "end": 96.856
+      },
+      {
+        "text": "promessa",
+        "start": 96.8685,
+        "end": 97.506
+      },
+      {
+        "text": "Vê",
+        "start": 97.7685,
+        "end": 97.981
+      },
+      {
+        "text": "você",
+        "start": 97.9935,
+        "end": 98.4685
+      },
+      {
+        "text": "A",
+        "start": 99.386,
+        "end": 99.4985
+      },
+      {
+        "text": "minha",
+        "start": 99.4985,
+        "end": 99.7235
+      },
+      {
+        "text": "irmã",
+        "start": 99.7235,
+        "end": 100.1235
+      },
+      {
+        "text": "não",
+        "start": 100.1235,
+        "end": 100.2985
+      },
+      {
+        "text": "estava",
+        "start": 100.2985,
+        "end": 100.7735
+      },
+      {
+        "text": "com",
+        "start": 100.7735,
+        "end": 100.9485
+      },
+      {
+        "text": "raiva",
+        "start": 100.9485,
+        "end": 101.411
+      },
+      {
+        "text": "Ela",
+        "start": 101.761,
+        "end": 102.036
+      },
+      {
+        "text": "tinha",
+        "start": 102.036,
+        "end": 102.311
+      },
+      {
+        "text": "parado",
+        "start": 102.311,
+        "end": 102.861
+      },
+      {
+        "text": "de",
+        "start": 102.861,
+        "end": 102.9235
+      },
+      {
+        "text": "acreditar",
+        "start": 102.9235,
+        "end": 103.536
+      },
+      {
+        "text": "Eu",
+        "start": 103.946,
+        "end": 104.146
+      },
+      {
+        "text": "voltei",
+        "start": 104.146,
+        "end": 104.596
+      },
+      {
+        "text": "para",
+        "start": 104.596,
+        "end": 104.746
+      },
+      {
+        "text": "o",
+        "start": 104.746,
+        "end": 104.7835
+      },
+      {
+        "text": "quarto",
+        "start": 104.7835,
+        "end": 105.221
+      },
+      {
+        "text": "Não",
+        "start": 105.5585,
+        "end": 105.8085
+      },
+      {
+        "text": "prometi",
+        "start": 105.8085,
+        "end": 106.3085
+      },
+      {
+        "text": "nada",
+        "start": 106.3085,
+        "end": 106.7335
+      },
+      {
+        "text": "Não",
+        "start": 107.071,
+        "end": 107.321
+      },
+      {
+        "text": "sabia",
+        "start": 107.321,
+        "end": 107.896
+      },
+      {
+        "text": "o",
+        "start": 107.896,
+        "end": 107.9335
+      },
+      {
+        "text": "que",
+        "start": 107.9335,
+        "end": 108.0335
+      },
+      {
+        "text": "dizer",
+        "start": 108.0335,
+        "end": 108.4085
+      },
+      {
+        "text": "Eu",
+        "start": 108.794,
+        "end": 109.0815
+      },
+      {
+        "text": "ia",
+        "start": 109.0815,
+        "end": 109.269
+      },
+      {
+        "text": "prometer",
+        "start": 109.269,
+        "end": 109.8315
+      },
+      {
+        "text": "de",
+        "start": 109.8315,
+        "end": 109.944
+      },
+      {
+        "text": "novo",
+        "start": 109.944,
+        "end": 110.3315
+      },
+      {
+        "text": "Era",
+        "start": 110.6815,
+        "end": 110.9315
+      },
+      {
+        "text": "o",
+        "start": 110.9315,
+        "end": 110.9565
+      },
+      {
+        "text": "que",
+        "start": 110.9565,
+        "end": 111.0315
+      },
+      {
+        "text": "eu",
+        "start": 111.0315,
+        "end": 111.119
+      },
+      {
+        "text": "sabia",
+        "start": 111.119,
+        "end": 111.6065
+      },
+      {
+        "text": "fazer",
+        "start": 111.6065,
+        "end": 111.9815
+      },
+      {
+        "text": "Mas",
+        "start": 112.319,
+        "end": 112.594
+      },
+      {
+        "text": "lembrei",
+        "start": 112.594,
+        "end": 113.1565
+      },
+      {
+        "text": "Eu",
+        "start": 113.57,
+        "end": 113.72
+      },
+      {
+        "text": "só",
+        "start": 113.72,
+        "end": 113.97
+      },
+      {
+        "text": "fiquei",
+        "start": 113.97,
+        "end": 114.445
+      },
+      {
+        "text": "Sentei",
+        "start": 114.795,
+        "end": 115.27
+      },
+      {
+        "text": "na",
+        "start": 115.27,
+        "end": 115.3825
+      },
+      {
+        "text": "beira",
+        "start": 115.3825,
+        "end": 115.67
+      },
+      {
+        "text": "da",
+        "start": 115.67,
+        "end": 115.82
+      },
+      {
+        "text": "cama",
+        "start": 115.82,
+        "end": 116.295
+      },
+      {
+        "text": "e",
+        "start": 116.295,
+        "end": 116.3575
+      },
+      {
+        "text": "fiquei",
+        "start": 116.3575,
+        "end": 116.8325
+      },
+      {
+        "text": "Guto",
+        "start": 117.292,
+        "end": 117.767
+      },
+      {
+        "text": "Você",
+        "start": 118.0295,
+        "end": 118.317
+      },
+      {
+        "text": "vai",
+        "start": 118.3295,
+        "end": 118.467
+      },
+      {
+        "text": "ficar",
+        "start": 118.4795,
+        "end": 118.9045
+      },
+      {
+        "text": "Não",
+        "start": 119.834,
+        "end": 120.134
+      },
+      {
+        "text": "prometo",
+        "start": 120.134,
+        "end": 120.7715
+      },
+      {
+        "text": "Eu",
+        "start": 121.706,
+        "end": 121.8435
+      },
+      {
+        "text": "fico",
+        "start": 121.8435,
+        "end": 122.3935
+      },
+      {
+        "text": "A",
+        "start": 123.578,
+        "end": 123.753
+      },
+      {
+        "text": "estrela",
+        "start": 123.753,
+        "end": 124.428
+      },
+      {
+        "text": "acendeu",
+        "start": 124.428,
+        "end": 125.003
+      },
+      {
+        "text": "de",
+        "start": 125.003,
+        "end": 125.1155
+      },
+      {
+        "text": "novo",
+        "start": 125.1155,
+        "end": 125.5155
+      },
+      {
+        "text": "Mais",
+        "start": 125.853,
+        "end": 126.203
+      },
+      {
+        "text": "forte",
+        "start": 126.203,
+        "end": 126.6155
+      },
+      {
+        "text": "do",
+        "start": 126.6155,
+        "end": 126.728
+      },
+      {
+        "text": "que",
+        "start": 126.728,
+        "end": 126.8905
+      },
+      {
+        "text": "antes",
+        "start": 126.8905,
+        "end": 127.3905
+      },
+      {
+        "text": "Muito",
+        "start": 127.728,
+        "end": 128.1405
+      },
+      {
+        "text": "mais",
+        "start": 128.1405,
+        "end": 128.603
+      },
+      {
+        "text": "Porque",
+        "start": 129.0145,
+        "end": 129.277
+      },
+      {
+        "text": "promessa",
+        "start": 129.277,
+        "end": 129.8645
+      },
+      {
+        "text": "não",
+        "start": 129.8645,
+        "end": 130.152
+      },
+      {
+        "text": "é",
+        "start": 130.152,
+        "end": 130.277
+      },
+      {
+        "text": "o",
+        "start": 130.277,
+        "end": 130.327
+      },
+      {
+        "text": "que",
+        "start": 130.327,
+        "end": 130.402
+      },
+      {
+        "text": "a",
+        "start": 130.402,
+        "end": 130.4395
+      },
+      {
+        "text": "gente",
+        "start": 130.4395,
+        "end": 130.777
+      },
+      {
+        "text": "diz",
+        "start": 130.777,
+        "end": 131.177
+      },
+      {
+        "text": "É",
+        "start": 131.594,
+        "end": 131.719
+      },
+      {
+        "text": "o",
+        "start": 131.719,
+        "end": 131.7815
+      },
+      {
+        "text": "que",
+        "start": 131.7815,
+        "end": 131.9065
+      },
+      {
+        "text": "o",
+        "start": 131.9065,
+        "end": 132.0315
+      },
+      {
+        "text": "outro",
+        "start": 132.0315,
+        "end": 132.369
+      },
+      {
+        "text": "pode",
+        "start": 132.369,
+        "end": 132.619
+      },
+      {
+        "text": "esperar",
+        "start": 132.619,
+        "end": 133.069
+      },
+      {
+        "text": "da",
+        "start": 133.069,
+        "end": 133.1815
+      },
+      {
+        "text": "gente",
+        "start": 133.1815,
+        "end": 133.6565
+      },
+      {
+        "text": "Todos",
+        "start": 134.0065,
+        "end": 134.294
+      },
+      {
+        "text": "os",
+        "start": 134.294,
+        "end": 134.5315
+      },
+      {
+        "text": "dias",
+        "start": 134.5315,
+        "end": 135.0565
+      },
+      {
+        "text": "Boa",
+        "start": 135.458,
+        "end": 135.7955
+      },
+      {
+        "text": "noite",
+        "start": 135.7955,
+        "end": 136.283
+      },
+      {
+        "text": "Guto",
+        "start": 136.508,
+        "end": 136.958
+      }
+    ],
+    "visemes": [
+      {
+        "start": 0.0,
+        "end": 0.08,
+        "value": "X"
+      },
+      {
+        "start": 0.08,
+        "end": 0.13,
+        "value": "B"
+      },
+      {
+        "start": 0.13,
+        "end": 0.32,
+        "value": "C"
+      },
+      {
+        "start": 0.32,
+        "end": 0.39,
+        "value": "B"
+      },
+      {
+        "start": 0.39,
+        "end": 0.67,
+        "value": "C"
+      },
+      {
+        "start": 0.67,
+        "end": 0.74,
+        "value": "E"
+      },
+      {
+        "start": 0.74,
+        "end": 0.81,
+        "value": "B"
+      },
+      {
+        "start": 0.81,
+        "end": 0.95,
+        "value": "E"
+      },
+      {
+        "start": 0.95,
+        "end": 1.09,
+        "value": "C"
+      },
+      {
+        "start": 1.09,
+        "end": 1.15,
+        "value": "B"
+      },
+      {
+        "start": 1.15,
+        "end": 1.21,
+        "value": "F"
+      },
+      {
+        "start": 1.21,
+        "end": 1.28,
+        "value": "B"
+      },
+      {
+        "start": 1.28,
+        "end": 1.36,
+        "value": "A"
+      },
+      {
+        "start": 1.36,
+        "end": 1.46,
+        "value": "F"
+      },
+      {
+        "start": 1.46,
+        "end": 1.54,
+        "value": "A"
+      },
+      {
+        "start": 1.54,
+        "end": 1.61,
+        "value": "C"
+      },
+      {
+        "start": 1.61,
+        "end": 1.81,
+        "value": "B"
+      },
+      {
+        "start": 1.81,
+        "end": 1.89,
+        "value": "A"
+      },
+      {
+        "start": 1.89,
+        "end": 2.08,
+        "value": "C"
+      },
+      {
+        "start": 2.08,
+        "end": 2.18,
+        "value": "A"
+      },
+      {
+        "start": 2.18,
+        "end": 2.37,
+        "value": "C"
+      },
+      {
+        "start": 2.37,
+        "end": 2.52,
+        "value": "A"
+      },
+      {
+        "start": 2.52,
+        "end": 2.6,
+        "value": "B"
+      },
+      {
+        "start": 2.6,
+        "end": 2.67,
+        "value": "C"
+      },
+      {
+        "start": 2.67,
+        "end": 2.76,
+        "value": "A"
+      },
+      {
+        "start": 2.76,
+        "end": 3.38,
+        "value": "B"
+      },
+      {
+        "start": 3.38,
+        "end": 3.7,
+        "value": "X"
+      },
+      {
+        "start": 3.7,
+        "end": 3.75,
+        "value": "B"
+      },
+      {
+        "start": 3.75,
+        "end": 3.93,
+        "value": "C"
+      },
+      {
+        "start": 3.93,
+        "end": 4.21,
+        "value": "B"
+      },
+      {
+        "start": 4.21,
+        "end": 4.29,
+        "value": "A"
+      },
+      {
+        "start": 4.29,
+        "end": 4.5,
+        "value": "C"
+      },
+      {
+        "start": 4.5,
+        "end": 4.78,
+        "value": "B"
+      },
+      {
+        "start": 4.78,
+        "end": 4.86,
+        "value": "A"
+      },
+      {
+        "start": 4.86,
+        "end": 4.92,
+        "value": "F"
+      },
+      {
+        "start": 4.92,
+        "end": 4.97,
+        "value": "H"
+      },
+      {
+        "start": 4.97,
+        "end": 5.04,
+        "value": "C"
+      },
+      {
+        "start": 5.04,
+        "end": 5.11,
+        "value": "B"
+      },
+      {
+        "start": 5.11,
+        "end": 5.19,
+        "value": "A"
+      },
+      {
+        "start": 5.19,
+        "end": 5.36,
+        "value": "B"
+      },
+      {
+        "start": 5.36,
+        "end": 5.66,
+        "value": "X"
+      },
+      {
+        "start": 5.664,
+        "end": 5.754,
+        "value": "X"
+      },
+      {
+        "start": 5.754,
+        "end": 5.814,
+        "value": "B"
+      },
+      {
+        "start": 5.814,
+        "end": 5.864,
+        "value": "C"
+      },
+      {
+        "start": 5.864,
+        "end": 6.004,
+        "value": "B"
+      },
+      {
+        "start": 6.004,
+        "end": 6.144,
+        "value": "C"
+      },
+      {
+        "start": 6.144,
+        "end": 6.284,
+        "value": "B"
+      },
+      {
+        "start": 6.284,
+        "end": 6.354,
+        "value": "C"
+      },
+      {
+        "start": 6.354,
+        "end": 6.634,
+        "value": "B"
+      },
+      {
+        "start": 6.634,
+        "end": 6.774,
+        "value": "C"
+      },
+      {
+        "start": 6.774,
+        "end": 6.844,
+        "value": "B"
+      },
+      {
+        "start": 6.844,
+        "end": 6.924,
+        "value": "A"
+      },
+      {
+        "start": 6.924,
+        "end": 7.074,
+        "value": "E"
+      },
+      {
+        "start": 7.074,
+        "end": 7.354,
+        "value": "B"
+      },
+      {
+        "start": 7.354,
+        "end": 7.634,
+        "value": "F"
+      },
+      {
+        "start": 7.634,
+        "end": 7.774,
+        "value": "B"
+      },
+      {
+        "start": 7.774,
+        "end": 7.844,
+        "value": "H"
+      },
+      {
+        "start": 7.844,
+        "end": 7.984,
+        "value": "D"
+      },
+      {
+        "start": 7.984,
+        "end": 8.054,
+        "value": "C"
+      },
+      {
+        "start": 8.054,
+        "end": 8.264,
+        "value": "B"
+      },
+      {
+        "start": 8.264,
+        "end": 8.584,
+        "value": "X"
+      },
+      {
+        "start": 8.592,
+        "end": 8.672,
+        "value": "X"
+      },
+      {
+        "start": 8.672,
+        "end": 8.712,
+        "value": "B"
+      },
+      {
+        "start": 8.712,
+        "end": 8.752,
+        "value": "C"
+      },
+      {
+        "start": 8.752,
+        "end": 9.102,
+        "value": "B"
+      },
+      {
+        "start": 9.102,
+        "end": 9.172,
+        "value": "F"
+      },
+      {
+        "start": 9.172,
+        "end": 9.242,
+        "value": "C"
+      },
+      {
+        "start": 9.242,
+        "end": 9.592,
+        "value": "B"
+      },
+      {
+        "start": 9.592,
+        "end": 9.732,
+        "value": "C"
+      },
+      {
+        "start": 9.732,
+        "end": 9.802,
+        "value": "H"
+      },
+      {
+        "start": 9.802,
+        "end": 9.872,
+        "value": "C"
+      },
+      {
+        "start": 9.872,
+        "end": 10.082,
+        "value": "F"
+      },
+      {
+        "start": 10.082,
+        "end": 10.222,
+        "value": "B"
+      },
+      {
+        "start": 10.222,
+        "end": 10.302,
+        "value": "A"
+      },
+      {
+        "start": 10.302,
+        "end": 10.762,
+        "value": "B"
+      },
+      {
+        "start": 10.762,
+        "end": 10.892,
+        "value": "C"
+      },
+      {
+        "start": 10.892,
+        "end": 11.012,
+        "value": "A"
+      },
+      {
+        "start": 11.012,
+        "end": 11.112,
+        "value": "C"
+      },
+      {
+        "start": 11.112,
+        "end": 11.182,
+        "value": "B"
+      },
+      {
+        "start": 11.182,
+        "end": 11.262,
+        "value": "A"
+      },
+      {
+        "start": 11.262,
+        "end": 11.692,
+        "value": "B"
+      },
+      {
+        "start": 11.692,
+        "end": 11.992,
+        "value": "X"
+      },
+      {
+        "start": 12.0,
+        "end": 12.11,
+        "value": "X"
+      },
+      {
+        "start": 12.11,
+        "end": 12.17,
+        "value": "B"
+      },
+      {
+        "start": 12.17,
+        "end": 12.22,
+        "value": "C"
+      },
+      {
+        "start": 12.22,
+        "end": 12.43,
+        "value": "B"
+      },
+      {
+        "start": 12.43,
+        "end": 12.51,
+        "value": "A"
+      },
+      {
+        "start": 12.51,
+        "end": 12.73,
+        "value": "C"
+      },
+      {
+        "start": 12.73,
+        "end": 12.94,
+        "value": "E"
+      },
+      {
+        "start": 12.94,
+        "end": 13.02,
+        "value": "A"
+      },
+      {
+        "start": 13.02,
+        "end": 13.07,
+        "value": "C"
+      },
+      {
+        "start": 13.07,
+        "end": 13.25,
+        "value": "B"
+      },
+      {
+        "start": 13.25,
+        "end": 13.33,
+        "value": "A"
+      },
+      {
+        "start": 13.33,
+        "end": 13.51,
+        "value": "E"
+      },
+      {
+        "start": 13.51,
+        "end": 13.58,
+        "value": "F"
+      },
+      {
+        "start": 13.58,
+        "end": 13.66,
+        "value": "A"
+      },
+      {
+        "start": 13.66,
+        "end": 13.74,
+        "value": "B"
+      },
+      {
+        "start": 13.74,
+        "end": 13.88,
+        "value": "X"
+      },
+      {
+        "start": 13.88,
+        "end": 13.95,
+        "value": "B"
+      },
+      {
+        "start": 13.95,
+        "end": 14.01,
+        "value": "C"
+      },
+      {
+        "start": 14.01,
+        "end": 14.09,
+        "value": "A"
+      },
+      {
+        "start": 14.09,
+        "end": 14.34,
+        "value": "B"
+      },
+      {
+        "start": 14.34,
+        "end": 14.41,
+        "value": "C"
+      },
+      {
+        "start": 14.41,
+        "end": 14.48,
+        "value": "E"
+      },
+      {
+        "start": 14.48,
+        "end": 14.55,
+        "value": "F"
+      },
+      {
+        "start": 14.55,
+        "end": 14.63,
+        "value": "A"
+      },
+      {
+        "start": 14.63,
+        "end": 14.89,
+        "value": "C"
+      },
+      {
+        "start": 14.89,
+        "end": 15.17,
+        "value": "B"
+      },
+      {
+        "start": 15.17,
+        "end": 15.31,
+        "value": "C"
+      },
+      {
+        "start": 15.31,
+        "end": 15.38,
+        "value": "B"
+      },
+      {
+        "start": 15.38,
+        "end": 15.45,
+        "value": "E"
+      },
+      {
+        "start": 15.45,
+        "end": 15.82,
+        "value": "B"
+      },
+      {
+        "start": 15.82,
+        "end": 15.9,
+        "value": "A"
+      },
+      {
+        "start": 15.9,
+        "end": 16.44,
+        "value": "B"
+      },
+      {
+        "start": 16.44,
+        "end": 16.65,
+        "value": "X"
+      },
+      {
+        "start": 16.656,
+        "end": 16.736,
+        "value": "X"
+      },
+      {
+        "start": 16.736,
+        "end": 16.786,
+        "value": "B"
+      },
+      {
+        "start": 16.786,
+        "end": 16.836,
+        "value": "H"
+      },
+      {
+        "start": 16.836,
+        "end": 17.116,
+        "value": "B"
+      },
+      {
+        "start": 17.116,
+        "end": 17.256,
+        "value": "A"
+      },
+      {
+        "start": 17.256,
+        "end": 17.296,
+        "value": "E"
+      },
+      {
+        "start": 17.296,
+        "end": 17.336,
+        "value": "B"
+      },
+      {
+        "start": 17.336,
+        "end": 17.406,
+        "value": "C"
+      },
+      {
+        "start": 17.406,
+        "end": 17.546,
+        "value": "B"
+      },
+      {
+        "start": 17.546,
+        "end": 17.626,
+        "value": "A"
+      },
+      {
+        "start": 17.626,
+        "end": 17.856,
+        "value": "C"
+      },
+      {
+        "start": 17.856,
+        "end": 17.926,
+        "value": "F"
+      },
+      {
+        "start": 17.926,
+        "end": 18.006,
+        "value": "A"
+      },
+      {
+        "start": 18.006,
+        "end": 18.196,
+        "value": "E"
+      },
+      {
+        "start": 18.196,
+        "end": 18.266,
+        "value": "F"
+      },
+      {
+        "start": 18.266,
+        "end": 18.406,
+        "value": "C"
+      },
+      {
+        "start": 18.406,
+        "end": 18.476,
+        "value": "F"
+      },
+      {
+        "start": 18.476,
+        "end": 18.556,
+        "value": "A"
+      },
+      {
+        "start": 18.556,
+        "end": 19.056,
+        "value": "C"
+      },
+      {
+        "start": 19.056,
+        "end": 19.196,
+        "value": "B"
+      },
+      {
+        "start": 19.196,
+        "end": 19.386,
+        "value": "X"
+      },
+      {
+        "start": 19.386,
+        "end": 19.426,
+        "value": "B"
+      },
+      {
+        "start": 19.426,
+        "end": 19.466,
+        "value": "C"
+      },
+      {
+        "start": 19.466,
+        "end": 19.746,
+        "value": "B"
+      },
+      {
+        "start": 19.746,
+        "end": 19.886,
+        "value": "C"
+      },
+      {
+        "start": 19.886,
+        "end": 19.956,
+        "value": "B"
+      },
+      {
+        "start": 19.956,
+        "end": 20.036,
+        "value": "A"
+      },
+      {
+        "start": 20.036,
+        "end": 20.146,
+        "value": "C"
+      },
+      {
+        "start": 20.146,
+        "end": 20.356,
+        "value": "E"
+      },
+      {
+        "start": 20.356,
+        "end": 20.496,
+        "value": "F"
+      },
+      {
+        "start": 20.496,
+        "end": 20.566,
+        "value": "E"
+      },
+      {
+        "start": 20.566,
+        "end": 20.846,
+        "value": "B"
+      },
+      {
+        "start": 20.846,
+        "end": 20.926,
+        "value": "A"
+      },
+      {
+        "start": 20.926,
+        "end": 21.056,
+        "value": "B"
+      },
+      {
+        "start": 21.056,
+        "end": 21.146,
+        "value": "A"
+      },
+      {
+        "start": 21.146,
+        "end": 21.196,
+        "value": "C"
+      },
+      {
+        "start": 21.196,
+        "end": 21.376,
+        "value": "B"
+      },
+      {
+        "start": 21.376,
+        "end": 21.456,
+        "value": "A"
+      },
+      {
+        "start": 21.456,
+        "end": 21.676,
+        "value": "C"
+      },
+      {
+        "start": 21.676,
+        "end": 21.886,
+        "value": "B"
+      },
+      {
+        "start": 21.886,
+        "end": 22.196,
+        "value": "X"
+      },
+      {
+        "start": 22.2,
+        "end": 22.28,
+        "value": "X"
+      },
+      {
+        "start": 22.28,
+        "end": 22.66,
+        "value": "B"
+      },
+      {
+        "start": 22.66,
+        "end": 22.79,
+        "value": "A"
+      },
+      {
+        "start": 22.79,
+        "end": 22.84,
+        "value": "E"
+      },
+      {
+        "start": 22.84,
+        "end": 22.88,
+        "value": "B"
+      },
+      {
+        "start": 22.88,
+        "end": 22.96,
+        "value": "A"
+      },
+      {
+        "start": 22.96,
+        "end": 23.08,
+        "value": "E"
+      },
+      {
+        "start": 23.08,
+        "end": 23.16,
+        "value": "A"
+      },
+      {
+        "start": 23.16,
+        "end": 23.41,
+        "value": "F"
+      },
+      {
+        "start": 23.41,
+        "end": 23.55,
+        "value": "C"
+      },
+      {
+        "start": 23.55,
+        "end": 23.76,
+        "value": "F"
+      },
+      {
+        "start": 23.76,
+        "end": 23.83,
+        "value": "G"
+      },
+      {
+        "start": 23.83,
+        "end": 23.94,
+        "value": "A"
+      },
+      {
+        "start": 23.94,
+        "end": 24.17,
+        "value": "B"
+      },
+      {
+        "start": 24.17,
+        "end": 24.31,
+        "value": "C"
+      },
+      {
+        "start": 24.31,
+        "end": 24.38,
+        "value": "G"
+      },
+      {
+        "start": 24.38,
+        "end": 24.6,
+        "value": "B"
+      },
+      {
+        "start": 24.6,
+        "end": 24.71,
+        "value": "C"
+      },
+      {
+        "start": 24.71,
+        "end": 24.79,
+        "value": "A"
+      },
+      {
+        "start": 24.79,
+        "end": 25.04,
+        "value": "B"
+      },
+      {
+        "start": 25.04,
+        "end": 25.11,
+        "value": "C"
+      },
+      {
+        "start": 25.11,
+        "end": 25.18,
+        "value": "E"
+      },
+      {
+        "start": 25.18,
+        "end": 25.25,
+        "value": "F"
+      },
+      {
+        "start": 25.25,
+        "end": 25.32,
+        "value": "B"
+      },
+      {
+        "start": 25.32,
+        "end": 25.4,
+        "value": "A"
+      },
+      {
+        "start": 25.4,
+        "end": 25.56,
+        "value": "C"
+      },
+      {
+        "start": 25.56,
+        "end": 25.63,
+        "value": "E"
+      },
+      {
+        "start": 25.63,
+        "end": 25.91,
+        "value": "F"
+      },
+      {
+        "start": 25.91,
+        "end": 25.99,
+        "value": "A"
+      },
+      {
+        "start": 25.99,
+        "end": 26.04,
+        "value": "D"
+      },
+      {
+        "start": 26.04,
+        "end": 26.23,
+        "value": "E"
+      },
+      {
+        "start": 26.23,
+        "end": 26.44,
+        "value": "F"
+      },
+      {
+        "start": 26.44,
+        "end": 26.51,
+        "value": "B"
+      },
+      {
+        "start": 26.51,
+        "end": 26.8,
+        "value": "X"
+      },
+      {
+        "start": 26.808,
+        "end": 26.908,
+        "value": "X"
+      },
+      {
+        "start": 26.908,
+        "end": 26.958,
+        "value": "B"
+      },
+      {
+        "start": 26.958,
+        "end": 27.008,
+        "value": "E"
+      },
+      {
+        "start": 27.008,
+        "end": 27.078,
+        "value": "F"
+      },
+      {
+        "start": 27.078,
+        "end": 27.198,
+        "value": "A"
+      },
+      {
+        "start": 27.198,
+        "end": 27.348,
+        "value": "C"
+      },
+      {
+        "start": 27.348,
+        "end": 27.418,
+        "value": "B"
+      },
+      {
+        "start": 27.418,
+        "end": 27.498,
+        "value": "A"
+      },
+      {
+        "start": 27.498,
+        "end": 27.668,
+        "value": "C"
+      },
+      {
+        "start": 27.668,
+        "end": 27.768,
+        "value": "A"
+      },
+      {
+        "start": 27.768,
+        "end": 27.818,
+        "value": "C"
+      },
+      {
+        "start": 27.818,
+        "end": 28.008,
+        "value": "B"
+      },
+      {
+        "start": 28.008,
+        "end": 28.148,
+        "value": "E"
+      },
+      {
+        "start": 28.148,
+        "end": 28.478,
+        "value": "C"
+      },
+      {
+        "start": 28.478,
+        "end": 28.528,
+        "value": "B"
+      },
+      {
+        "start": 28.528,
+        "end": 28.778,
+        "value": "C"
+      },
+      {
+        "start": 28.778,
+        "end": 28.848,
+        "value": "B"
+      },
+      {
+        "start": 28.848,
+        "end": 28.988,
+        "value": "G"
+      },
+      {
+        "start": 28.988,
+        "end": 29.058,
+        "value": "B"
+      },
+      {
+        "start": 29.058,
+        "end": 29.138,
+        "value": "A"
+      },
+      {
+        "start": 29.138,
+        "end": 29.268,
+        "value": "B"
+      },
+      {
+        "start": 29.268,
+        "end": 29.338,
+        "value": "G"
+      },
+      {
+        "start": 29.338,
+        "end": 29.408,
+        "value": "C"
+      },
+      {
+        "start": 29.408,
+        "end": 29.478,
+        "value": "B"
+      },
+      {
+        "start": 29.478,
+        "end": 29.618,
+        "value": "G"
+      },
+      {
+        "start": 29.618,
+        "end": 29.758,
+        "value": "B"
+      },
+      {
+        "start": 29.758,
+        "end": 30.078,
+        "value": "X"
+      },
+      {
+        "start": 30.078,
+        "end": 30.228,
+        "value": "B"
+      },
+      {
+        "start": 30.228,
+        "end": 30.438,
+        "value": "C"
+      },
+      {
+        "start": 30.438,
+        "end": 30.508,
+        "value": "B"
+      },
+      {
+        "start": 30.508,
+        "end": 30.588,
+        "value": "A"
+      },
+      {
+        "start": 30.588,
+        "end": 30.998,
+        "value": "B"
+      },
+      {
+        "start": 30.998,
+        "end": 31.138,
+        "value": "C"
+      },
+      {
+        "start": 31.138,
+        "end": 31.208,
+        "value": "G"
+      },
+      {
+        "start": 31.208,
+        "end": 31.418,
+        "value": "B"
+      },
+      {
+        "start": 31.418,
+        "end": 31.558,
+        "value": "C"
+      },
+      {
+        "start": 31.558,
+        "end": 31.628,
+        "value": "E"
+      },
+      {
+        "start": 31.628,
+        "end": 31.768,
+        "value": "B"
+      },
+      {
+        "start": 31.768,
+        "end": 31.988,
+        "value": "X"
+      },
+      {
+        "start": 31.992,
+        "end": 32.072,
+        "value": "X"
+      },
+      {
+        "start": 32.072,
+        "end": 32.422,
+        "value": "C"
+      },
+      {
+        "start": 32.422,
+        "end": 32.492,
+        "value": "H"
+      },
+      {
+        "start": 32.492,
+        "end": 32.562,
+        "value": "E"
+      },
+      {
+        "start": 32.562,
+        "end": 32.702,
+        "value": "F"
+      },
+      {
+        "start": 32.702,
+        "end": 33.072,
+        "value": "B"
+      },
+      {
+        "start": 33.072,
+        "end": 33.202,
+        "value": "C"
+      },
+      {
+        "start": 33.202,
+        "end": 33.342,
+        "value": "B"
+      },
+      {
+        "start": 33.342,
+        "end": 33.412,
+        "value": "C"
+      },
+      {
+        "start": 33.412,
+        "end": 33.482,
+        "value": "B"
+      },
+      {
+        "start": 33.482,
+        "end": 33.622,
+        "value": "H"
+      },
+      {
+        "start": 33.622,
+        "end": 33.692,
+        "value": "C"
+      },
+      {
+        "start": 33.692,
+        "end": 33.762,
+        "value": "B"
+      },
+      {
+        "start": 33.762,
+        "end": 33.842,
+        "value": "A"
+      },
+      {
+        "start": 33.842,
+        "end": 33.962,
+        "value": "C"
+      },
+      {
+        "start": 33.962,
+        "end": 34.032,
+        "value": "B"
+      },
+      {
+        "start": 34.032,
+        "end": 34.302,
+        "value": "F"
+      },
+      {
+        "start": 34.302,
+        "end": 34.382,
+        "value": "E"
+      },
+      {
+        "start": 34.382,
+        "end": 34.452,
+        "value": "H"
+      },
+      {
+        "start": 34.452,
+        "end": 34.522,
+        "value": "C"
+      },
+      {
+        "start": 34.522,
+        "end": 34.592,
+        "value": "B"
+      },
+      {
+        "start": 34.592,
+        "end": 34.902,
+        "value": "X"
+      },
+      {
+        "start": 34.902,
+        "end": 35.102,
+        "value": "B"
+      },
+      {
+        "start": 35.102,
+        "end": 35.242,
+        "value": "E"
+      },
+      {
+        "start": 35.242,
+        "end": 35.312,
+        "value": "F"
+      },
+      {
+        "start": 35.312,
+        "end": 35.402,
+        "value": "A"
+      },
+      {
+        "start": 35.402,
+        "end": 35.492,
+        "value": "F"
+      },
+      {
+        "start": 35.492,
+        "end": 35.562,
+        "value": "B"
+      },
+      {
+        "start": 35.562,
+        "end": 35.832,
+        "value": "X"
+      },
+      {
+        "start": 35.832,
+        "end": 35.942,
+        "value": "X"
+      },
+      {
+        "start": 35.942,
+        "end": 36.222,
+        "value": "E"
+      },
+      {
+        "start": 36.222,
+        "end": 36.362,
+        "value": "B"
+      },
+      {
+        "start": 36.362,
+        "end": 36.432,
+        "value": "F"
+      },
+      {
+        "start": 36.432,
+        "end": 36.672,
+        "value": "X"
+      },
+      {
+        "start": 36.672,
+        "end": 37.102,
+        "value": "B"
+      },
+      {
+        "start": 37.102,
+        "end": 37.242,
+        "value": "C"
+      },
+      {
+        "start": 37.242,
+        "end": 37.342,
+        "value": "D"
+      },
+      {
+        "start": 37.342,
+        "end": 37.392,
+        "value": "C"
+      },
+      {
+        "start": 37.392,
+        "end": 37.442,
+        "value": "A"
+      },
+      {
+        "start": 37.442,
+        "end": 37.522,
+        "value": "B"
+      },
+      {
+        "start": 37.522,
+        "end": 37.602,
+        "value": "A"
+      },
+      {
+        "start": 37.602,
+        "end": 37.722,
+        "value": "H"
+      },
+      {
+        "start": 37.722,
+        "end": 37.802,
+        "value": "A"
+      },
+      {
+        "start": 37.802,
+        "end": 37.912,
+        "value": "C"
+      },
+      {
+        "start": 37.912,
+        "end": 37.982,
+        "value": "B"
+      },
+      {
+        "start": 37.982,
+        "end": 38.062,
+        "value": "A"
+      },
+      {
+        "start": 38.062,
+        "end": 38.422,
+        "value": "F"
+      },
+      {
+        "start": 38.422,
+        "end": 38.562,
+        "value": "B"
+      },
+      {
+        "start": 38.562,
+        "end": 39.312,
+        "value": "X"
+      },
+      {
+        "start": 39.312,
+        "end": 39.402,
+        "value": "X"
+      },
+      {
+        "start": 39.402,
+        "end": 39.462,
+        "value": "B"
+      },
+      {
+        "start": 39.462,
+        "end": 39.522,
+        "value": "C"
+      },
+      {
+        "start": 39.522,
+        "end": 39.592,
+        "value": "H"
+      },
+      {
+        "start": 39.592,
+        "end": 39.652,
+        "value": "A"
+      },
+      {
+        "start": 39.652,
+        "end": 39.712,
+        "value": "B"
+      },
+      {
+        "start": 39.712,
+        "end": 39.772,
+        "value": "A"
+      },
+      {
+        "start": 39.772,
+        "end": 39.942,
+        "value": "B"
+      },
+      {
+        "start": 39.942,
+        "end": 40.012,
+        "value": "F"
+      },
+      {
+        "start": 40.012,
+        "end": 40.092,
+        "value": "A"
+      },
+      {
+        "start": 40.092,
+        "end": 40.242,
+        "value": "C"
+      },
+      {
+        "start": 40.242,
+        "end": 40.592,
+        "value": "B"
+      },
+      {
+        "start": 40.592,
+        "end": 40.802,
+        "value": "F"
+      },
+      {
+        "start": 40.802,
+        "end": 40.922,
+        "value": "X"
+      },
+      {
+        "start": 40.922,
+        "end": 40.992,
+        "value": "B"
+      },
+      {
+        "start": 40.992,
+        "end": 41.052,
+        "value": "F"
+      },
+      {
+        "start": 41.052,
+        "end": 41.202,
+        "value": "A"
+      },
+      {
+        "start": 41.202,
+        "end": 41.562,
+        "value": "B"
+      },
+      {
+        "start": 41.562,
+        "end": 41.702,
+        "value": "E"
+      },
+      {
+        "start": 41.702,
+        "end": 41.842,
+        "value": "G"
+      },
+      {
+        "start": 41.842,
+        "end": 41.912,
+        "value": "C"
+      },
+      {
+        "start": 41.912,
+        "end": 42.052,
+        "value": "E"
+      },
+      {
+        "start": 42.052,
+        "end": 42.182,
+        "value": "C"
+      },
+      {
+        "start": 42.182,
+        "end": 42.232,
+        "value": "B"
+      },
+      {
+        "start": 42.232,
+        "end": 42.832,
+        "value": "C"
+      },
+      {
+        "start": 42.832,
+        "end": 42.902,
+        "value": "F"
+      },
+      {
+        "start": 42.902,
+        "end": 42.982,
+        "value": "A"
+      },
+      {
+        "start": 42.982,
+        "end": 43.062,
+        "value": "B"
+      },
+      {
+        "start": 43.062,
+        "end": 43.142,
+        "value": "A"
+      },
+      {
+        "start": 43.142,
+        "end": 43.352,
+        "value": "C"
+      },
+      {
+        "start": 43.352,
+        "end": 43.562,
+        "value": "B"
+      },
+      {
+        "start": 43.562,
+        "end": 43.872,
+        "value": "X"
+      },
+      {
+        "start": 43.872,
+        "end": 43.912,
+        "value": "X"
+      },
+      {
+        "start": 43.912,
+        "end": 43.992,
+        "value": "B"
+      },
+      {
+        "start": 43.992,
+        "end": 44.072,
+        "value": "A"
+      },
+      {
+        "start": 44.072,
+        "end": 44.162,
+        "value": "G"
+      },
+      {
+        "start": 44.162,
+        "end": 44.232,
+        "value": "C"
+      },
+      {
+        "start": 44.232,
+        "end": 44.302,
+        "value": "B"
+      },
+      {
+        "start": 44.302,
+        "end": 44.442,
+        "value": "C"
+      },
+      {
+        "start": 44.442,
+        "end": 44.512,
+        "value": "G"
+      },
+      {
+        "start": 44.512,
+        "end": 44.652,
+        "value": "B"
+      },
+      {
+        "start": 44.652,
+        "end": 45.052,
+        "value": "X"
+      },
+      {
+        "start": 45.052,
+        "end": 45.142,
+        "value": "B"
+      },
+      {
+        "start": 45.142,
+        "end": 45.222,
+        "value": "A"
+      },
+      {
+        "start": 45.222,
+        "end": 45.332,
+        "value": "C"
+      },
+      {
+        "start": 45.332,
+        "end": 45.402,
+        "value": "E"
+      },
+      {
+        "start": 45.402,
+        "end": 45.482,
+        "value": "A"
+      },
+      {
+        "start": 45.482,
+        "end": 45.562,
+        "value": "C"
+      },
+      {
+        "start": 45.562,
+        "end": 46.232,
+        "value": "B"
+      },
+      {
+        "start": 46.232,
+        "end": 46.372,
+        "value": "C"
+      },
+      {
+        "start": 46.372,
+        "end": 46.512,
+        "value": "B"
+      },
+      {
+        "start": 46.512,
+        "end": 46.582,
+        "value": "C"
+      },
+      {
+        "start": 46.582,
+        "end": 46.652,
+        "value": "B"
+      },
+      {
+        "start": 46.652,
+        "end": 46.722,
+        "value": "C"
+      },
+      {
+        "start": 46.722,
+        "end": 46.792,
+        "value": "B"
+      },
+      {
+        "start": 46.792,
+        "end": 46.932,
+        "value": "F"
+      },
+      {
+        "start": 46.932,
+        "end": 47.002,
+        "value": "G"
+      },
+      {
+        "start": 47.002,
+        "end": 47.102,
+        "value": "F"
+      },
+      {
+        "start": 47.102,
+        "end": 47.142,
+        "value": "E"
+      },
+      {
+        "start": 47.142,
+        "end": 47.212,
+        "value": "H"
+      },
+      {
+        "start": 47.212,
+        "end": 47.282,
+        "value": "C"
+      },
+      {
+        "start": 47.282,
+        "end": 47.492,
+        "value": "B"
+      },
+      {
+        "start": 47.492,
+        "end": 47.632,
+        "value": "C"
+      },
+      {
+        "start": 47.632,
+        "end": 47.772,
+        "value": "B"
+      },
+      {
+        "start": 47.772,
+        "end": 47.842,
+        "value": "D"
+      },
+      {
+        "start": 47.842,
+        "end": 47.922,
+        "value": "A"
+      },
+      {
+        "start": 47.922,
+        "end": 48.002,
+        "value": "F"
+      },
+      {
+        "start": 48.002,
+        "end": 48.102,
+        "value": "A"
+      },
+      {
+        "start": 48.102,
+        "end": 48.172,
+        "value": "F"
+      },
+      {
+        "start": 48.172,
+        "end": 48.512,
+        "value": "B"
+      },
+      {
+        "start": 48.512,
+        "end": 48.792,
+        "value": "X"
+      },
+      {
+        "start": 48.792,
+        "end": 48.862,
+        "value": "X"
+      },
+      {
+        "start": 48.862,
+        "end": 48.932,
+        "value": "B"
+      },
+      {
+        "start": 48.932,
+        "end": 49.142,
+        "value": "E"
+      },
+      {
+        "start": 49.142,
+        "end": 49.212,
+        "value": "F"
+      },
+      {
+        "start": 49.212,
+        "end": 49.282,
+        "value": "G"
+      },
+      {
+        "start": 49.282,
+        "end": 49.422,
+        "value": "E"
+      },
+      {
+        "start": 49.422,
+        "end": 49.492,
+        "value": "F"
+      },
+      {
+        "start": 49.492,
+        "end": 49.572,
+        "value": "A"
+      },
+      {
+        "start": 49.572,
+        "end": 49.662,
+        "value": "G"
+      },
+      {
+        "start": 49.662,
+        "end": 49.732,
+        "value": "C"
+      },
+      {
+        "start": 49.732,
+        "end": 49.802,
+        "value": "B"
+      },
+      {
+        "start": 49.802,
+        "end": 50.292,
+        "value": "F"
+      },
+      {
+        "start": 50.292,
+        "end": 50.362,
+        "value": "G"
+      },
+      {
+        "start": 50.362,
+        "end": 50.432,
+        "value": "B"
+      },
+      {
+        "start": 50.432,
+        "end": 50.742,
+        "value": "X"
+      },
+      {
+        "start": 50.742,
+        "end": 50.792,
+        "value": "B"
+      },
+      {
+        "start": 50.792,
+        "end": 50.972,
+        "value": "E"
+      },
+      {
+        "start": 50.972,
+        "end": 51.112,
+        "value": "F"
+      },
+      {
+        "start": 51.112,
+        "end": 51.182,
+        "value": "C"
+      },
+      {
+        "start": 51.182,
+        "end": 51.252,
+        "value": "B"
+      },
+      {
+        "start": 51.252,
+        "end": 51.322,
+        "value": "G"
+      },
+      {
+        "start": 51.322,
+        "end": 51.462,
+        "value": "B"
+      },
+      {
+        "start": 51.462,
+        "end": 51.592,
+        "value": "X"
+      },
+      {
+        "start": 51.592,
+        "end": 51.772,
+        "value": "B"
+      },
+      {
+        "start": 51.772,
+        "end": 51.982,
+        "value": "C"
+      },
+      {
+        "start": 51.982,
+        "end": 52.332,
+        "value": "B"
+      },
+      {
+        "start": 52.332,
+        "end": 52.412,
+        "value": "A"
+      },
+      {
+        "start": 52.412,
+        "end": 52.512,
+        "value": "C"
+      },
+      {
+        "start": 52.512,
+        "end": 52.582,
+        "value": "B"
+      },
+      {
+        "start": 52.582,
+        "end": 52.652,
+        "value": "C"
+      },
+      {
+        "start": 52.652,
+        "end": 53.002,
+        "value": "B"
+      },
+      {
+        "start": 53.002,
+        "end": 53.142,
+        "value": "C"
+      },
+      {
+        "start": 53.142,
+        "end": 53.212,
+        "value": "E"
+      },
+      {
+        "start": 53.212,
+        "end": 53.352,
+        "value": "F"
+      },
+      {
+        "start": 53.352,
+        "end": 53.422,
+        "value": "E"
+      },
+      {
+        "start": 53.422,
+        "end": 53.492,
+        "value": "B"
+      },
+      {
+        "start": 53.492,
+        "end": 53.802,
+        "value": "X"
+      },
+      {
+        "start": 53.808,
+        "end": 53.878,
+        "value": "X"
+      },
+      {
+        "start": 53.878,
+        "end": 53.918,
+        "value": "B"
+      },
+      {
+        "start": 53.918,
+        "end": 54.028,
+        "value": "C"
+      },
+      {
+        "start": 54.028,
+        "end": 54.238,
+        "value": "B"
+      },
+      {
+        "start": 54.238,
+        "end": 54.448,
+        "value": "C"
+      },
+      {
+        "start": 54.448,
+        "end": 54.538,
+        "value": "A"
+      },
+      {
+        "start": 54.538,
+        "end": 54.628,
+        "value": "C"
+      },
+      {
+        "start": 54.628,
+        "end": 54.838,
+        "value": "D"
+      },
+      {
+        "start": 54.838,
+        "end": 54.908,
+        "value": "B"
+      },
+      {
+        "start": 54.908,
+        "end": 54.978,
+        "value": "C"
+      },
+      {
+        "start": 54.978,
+        "end": 55.118,
+        "value": "E"
+      },
+      {
+        "start": 55.118,
+        "end": 55.438,
+        "value": "C"
+      },
+      {
+        "start": 55.438,
+        "end": 55.498,
+        "value": "B"
+      },
+      {
+        "start": 55.498,
+        "end": 55.548,
+        "value": "C"
+      },
+      {
+        "start": 55.548,
+        "end": 55.618,
+        "value": "H"
+      },
+      {
+        "start": 55.618,
+        "end": 55.968,
+        "value": "B"
+      },
+      {
+        "start": 55.968,
+        "end": 56.038,
+        "value": "G"
+      },
+      {
+        "start": 56.038,
+        "end": 56.238,
+        "value": "B"
+      },
+      {
+        "start": 56.238,
+        "end": 56.378,
+        "value": "C"
+      },
+      {
+        "start": 56.378,
+        "end": 56.518,
+        "value": "B"
+      },
+      {
+        "start": 56.518,
+        "end": 56.588,
+        "value": "E"
+      },
+      {
+        "start": 56.588,
+        "end": 56.668,
+        "value": "A"
+      },
+      {
+        "start": 56.668,
+        "end": 57.238,
+        "value": "B"
+      },
+      {
+        "start": 57.238,
+        "end": 57.368,
+        "value": "E"
+      },
+      {
+        "start": 57.368,
+        "end": 57.508,
+        "value": "D"
+      },
+      {
+        "start": 57.508,
+        "end": 57.578,
+        "value": "C"
+      },
+      {
+        "start": 57.578,
+        "end": 57.718,
+        "value": "F"
+      },
+      {
+        "start": 57.718,
+        "end": 57.858,
+        "value": "C"
+      },
+      {
+        "start": 57.858,
+        "end": 58.278,
+        "value": "B"
+      },
+      {
+        "start": 58.278,
+        "end": 58.558,
+        "value": "X"
+      },
+      {
+        "start": 58.56,
+        "end": 58.64,
+        "value": "X"
+      },
+      {
+        "start": 58.64,
+        "end": 58.73,
+        "value": "B"
+      },
+      {
+        "start": 58.73,
+        "end": 58.8,
+        "value": "F"
+      },
+      {
+        "start": 58.8,
+        "end": 59.01,
+        "value": "B"
+      },
+      {
+        "start": 59.01,
+        "end": 59.08,
+        "value": "C"
+      },
+      {
+        "start": 59.08,
+        "end": 59.22,
+        "value": "B"
+      },
+      {
+        "start": 59.22,
+        "end": 59.31,
+        "value": "A"
+      },
+      {
+        "start": 59.31,
+        "end": 59.41,
+        "value": "B"
+      },
+      {
+        "start": 59.41,
+        "end": 59.54,
+        "value": "A"
+      },
+      {
+        "start": 59.54,
+        "end": 59.61,
+        "value": "C"
+      },
+      {
+        "start": 59.61,
+        "end": 59.68,
+        "value": "E"
+      },
+      {
+        "start": 59.68,
+        "end": 59.75,
+        "value": "B"
+      },
+      {
+        "start": 59.75,
+        "end": 60.14,
+        "value": "X"
+      },
+      {
+        "start": 60.14,
+        "end": 60.19,
+        "value": "B"
+      },
+      {
+        "start": 60.19,
+        "end": 60.24,
+        "value": "C"
+      },
+      {
+        "start": 60.24,
+        "end": 60.45,
+        "value": "B"
+      },
+      {
+        "start": 60.45,
+        "end": 60.52,
+        "value": "C"
+      },
+      {
+        "start": 60.52,
+        "end": 60.59,
+        "value": "B"
+      },
+      {
+        "start": 60.59,
+        "end": 60.78,
+        "value": "A"
+      },
+      {
+        "start": 60.78,
+        "end": 61.1,
+        "value": "X"
+      },
+      {
+        "start": 61.104,
+        "end": 61.184,
+        "value": "X"
+      },
+      {
+        "start": 61.184,
+        "end": 61.324,
+        "value": "C"
+      },
+      {
+        "start": 61.324,
+        "end": 61.604,
+        "value": "B"
+      },
+      {
+        "start": 61.604,
+        "end": 61.744,
+        "value": "C"
+      },
+      {
+        "start": 61.744,
+        "end": 61.884,
+        "value": "B"
+      },
+      {
+        "start": 61.884,
+        "end": 62.024,
+        "value": "C"
+      },
+      {
+        "start": 62.024,
+        "end": 62.094,
+        "value": "E"
+      },
+      {
+        "start": 62.094,
+        "end": 62.164,
+        "value": "F"
+      },
+      {
+        "start": 62.164,
+        "end": 62.244,
+        "value": "A"
+      },
+      {
+        "start": 62.244,
+        "end": 62.344,
+        "value": "C"
+      },
+      {
+        "start": 62.344,
+        "end": 62.414,
+        "value": "B"
+      },
+      {
+        "start": 62.414,
+        "end": 62.624,
+        "value": "E"
+      },
+      {
+        "start": 62.624,
+        "end": 62.764,
+        "value": "F"
+      },
+      {
+        "start": 62.764,
+        "end": 62.844,
+        "value": "A"
+      },
+      {
+        "start": 62.844,
+        "end": 62.914,
+        "value": "D"
+      },
+      {
+        "start": 62.914,
+        "end": 63.054,
+        "value": "G"
+      },
+      {
+        "start": 63.054,
+        "end": 63.124,
+        "value": "C"
+      },
+      {
+        "start": 63.124,
+        "end": 63.334,
+        "value": "B"
+      },
+      {
+        "start": 63.334,
+        "end": 63.674,
+        "value": "X"
+      },
+      {
+        "start": 63.674,
+        "end": 63.724,
+        "value": "B"
+      },
+      {
+        "start": 63.724,
+        "end": 63.844,
+        "value": "C"
+      },
+      {
+        "start": 63.844,
+        "end": 63.924,
+        "value": "A"
+      },
+      {
+        "start": 63.924,
+        "end": 64.104,
+        "value": "B"
+      },
+      {
+        "start": 64.104,
+        "end": 64.384,
+        "value": "E"
+      },
+      {
+        "start": 64.384,
+        "end": 64.524,
+        "value": "F"
+      },
+      {
+        "start": 64.524,
+        "end": 64.654,
+        "value": "X"
+      },
+      {
+        "start": 64.654,
+        "end": 64.694,
+        "value": "B"
+      },
+      {
+        "start": 64.694,
+        "end": 64.734,
+        "value": "E"
+      },
+      {
+        "start": 64.734,
+        "end": 64.804,
+        "value": "G"
+      },
+      {
+        "start": 64.804,
+        "end": 65.154,
+        "value": "C"
+      },
+      {
+        "start": 65.154,
+        "end": 65.854,
+        "value": "B"
+      },
+      {
+        "start": 65.854,
+        "end": 65.984,
+        "value": "A"
+      },
+      {
+        "start": 65.984,
+        "end": 66.204,
+        "value": "B"
+      },
+      {
+        "start": 66.204,
+        "end": 66.424,
+        "value": "X"
+      },
+      {
+        "start": 66.432,
+        "end": 66.532,
+        "value": "X"
+      },
+      {
+        "start": 66.532,
+        "end": 66.592,
+        "value": "B"
+      },
+      {
+        "start": 66.592,
+        "end": 66.722,
+        "value": "D"
+      },
+      {
+        "start": 66.722,
+        "end": 66.792,
+        "value": "C"
+      },
+      {
+        "start": 66.792,
+        "end": 66.862,
+        "value": "G"
+      },
+      {
+        "start": 66.862,
+        "end": 66.932,
+        "value": "B"
+      },
+      {
+        "start": 66.932,
+        "end": 67.012,
+        "value": "A"
+      },
+      {
+        "start": 67.012,
+        "end": 67.182,
+        "value": "C"
+      },
+      {
+        "start": 67.182,
+        "end": 67.392,
+        "value": "B"
+      },
+      {
+        "start": 67.392,
+        "end": 67.582,
+        "value": "X"
+      },
+      {
+        "start": 67.582,
+        "end": 67.632,
+        "value": "B"
+      },
+      {
+        "start": 67.632,
+        "end": 67.682,
+        "value": "C"
+      },
+      {
+        "start": 67.682,
+        "end": 67.752,
+        "value": "H"
+      },
+      {
+        "start": 67.752,
+        "end": 67.892,
+        "value": "B"
+      },
+      {
+        "start": 67.892,
+        "end": 68.032,
+        "value": "C"
+      },
+      {
+        "start": 68.032,
+        "end": 68.102,
+        "value": "G"
+      },
+      {
+        "start": 68.102,
+        "end": 68.242,
+        "value": "E"
+      },
+      {
+        "start": 68.242,
+        "end": 68.322,
+        "value": "A"
+      },
+      {
+        "start": 68.322,
+        "end": 68.452,
+        "value": "C"
+      },
+      {
+        "start": 68.452,
+        "end": 68.732,
+        "value": "B"
+      },
+      {
+        "start": 68.732,
+        "end": 69.032,
+        "value": "X"
+      },
+      {
+        "start": 69.032,
+        "end": 69.132,
+        "value": "B"
+      },
+      {
+        "start": 69.132,
+        "end": 69.272,
+        "value": "C"
+      },
+      {
+        "start": 69.272,
+        "end": 69.342,
+        "value": "E"
+      },
+      {
+        "start": 69.342,
+        "end": 69.412,
+        "value": "F"
+      },
+      {
+        "start": 69.412,
+        "end": 69.482,
+        "value": "E"
+      },
+      {
+        "start": 69.482,
+        "end": 69.692,
+        "value": "B"
+      },
+      {
+        "start": 69.692,
+        "end": 69.772,
+        "value": "A"
+      },
+      {
+        "start": 69.772,
+        "end": 69.982,
+        "value": "C"
+      },
+      {
+        "start": 69.982,
+        "end": 70.262,
+        "value": "B"
+      },
+      {
+        "start": 70.262,
+        "end": 70.552,
+        "value": "X"
+      },
+      {
+        "start": 70.56,
+        "end": 70.69,
+        "value": "X"
+      },
+      {
+        "start": 70.69,
+        "end": 70.74,
+        "value": "B"
+      },
+      {
+        "start": 70.74,
+        "end": 70.82,
+        "value": "A"
+      },
+      {
+        "start": 70.82,
+        "end": 71.33,
+        "value": "B"
+      },
+      {
+        "start": 71.33,
+        "end": 71.47,
+        "value": "E"
+      },
+      {
+        "start": 71.47,
+        "end": 71.62,
+        "value": "A"
+      },
+      {
+        "start": 71.62,
+        "end": 71.76,
+        "value": "B"
+      },
+      {
+        "start": 71.76,
+        "end": 72.12,
+        "value": "X"
+      },
+      {
+        "start": 72.12,
+        "end": 72.18,
+        "value": "B"
+      },
+      {
+        "start": 72.18,
+        "end": 72.23,
+        "value": "C"
+      },
+      {
+        "start": 72.23,
+        "end": 72.37,
+        "value": "B"
+      },
+      {
+        "start": 72.37,
+        "end": 72.44,
+        "value": "G"
+      },
+      {
+        "start": 72.44,
+        "end": 72.72,
+        "value": "B"
+      },
+      {
+        "start": 72.72,
+        "end": 73.27,
+        "value": "F"
+      },
+      {
+        "start": 73.27,
+        "end": 73.35,
+        "value": "E"
+      },
+      {
+        "start": 73.35,
+        "end": 73.56,
+        "value": "H"
+      },
+      {
+        "start": 73.56,
+        "end": 73.64,
+        "value": "A"
+      },
+      {
+        "start": 73.64,
+        "end": 74.0,
+        "value": "C"
+      },
+      {
+        "start": 74.0,
+        "end": 74.28,
+        "value": "B"
+      },
+      {
+        "start": 74.28,
+        "end": 74.56,
+        "value": "X"
+      },
+      {
+        "start": 74.568,
+        "end": 74.648,
+        "value": "X"
+      },
+      {
+        "start": 74.648,
+        "end": 74.878,
+        "value": "B"
+      },
+      {
+        "start": 74.878,
+        "end": 75.088,
+        "value": "E"
+      },
+      {
+        "start": 75.088,
+        "end": 75.228,
+        "value": "F"
+      },
+      {
+        "start": 75.228,
+        "end": 75.298,
+        "value": "B"
+      },
+      {
+        "start": 75.298,
+        "end": 75.378,
+        "value": "A"
+      },
+      {
+        "start": 75.378,
+        "end": 75.488,
+        "value": "B"
+      },
+      {
+        "start": 75.488,
+        "end": 75.568,
+        "value": "A"
+      },
+      {
+        "start": 75.568,
+        "end": 75.628,
+        "value": "E"
+      },
+      {
+        "start": 75.628,
+        "end": 75.678,
+        "value": "F"
+      },
+      {
+        "start": 75.678,
+        "end": 75.748,
+        "value": "B"
+      },
+      {
+        "start": 75.748,
+        "end": 76.028,
+        "value": "C"
+      },
+      {
+        "start": 76.028,
+        "end": 76.098,
+        "value": "H"
+      },
+      {
+        "start": 76.098,
+        "end": 76.288,
+        "value": "B"
+      },
+      {
+        "start": 76.288,
+        "end": 76.488,
+        "value": "C"
+      },
+      {
+        "start": 76.488,
+        "end": 76.558,
+        "value": "B"
+      },
+      {
+        "start": 76.558,
+        "end": 76.628,
+        "value": "G"
+      },
+      {
+        "start": 76.628,
+        "end": 76.838,
+        "value": "B"
+      },
+      {
+        "start": 76.838,
+        "end": 77.048,
+        "value": "F"
+      },
+      {
+        "start": 77.048,
+        "end": 77.388,
+        "value": "X"
+      },
+      {
+        "start": 77.388,
+        "end": 77.448,
+        "value": "B"
+      },
+      {
+        "start": 77.448,
+        "end": 77.848,
+        "value": "C"
+      },
+      {
+        "start": 77.848,
+        "end": 78.068,
+        "value": "X"
+      },
+      {
+        "start": 78.072,
+        "end": 78.162,
+        "value": "X"
+      },
+      {
+        "start": 78.162,
+        "end": 78.612,
+        "value": "B"
+      },
+      {
+        "start": 78.612,
+        "end": 78.682,
+        "value": "C"
+      },
+      {
+        "start": 78.682,
+        "end": 78.762,
+        "value": "A"
+      },
+      {
+        "start": 78.762,
+        "end": 79.202,
+        "value": "C"
+      },
+      {
+        "start": 79.202,
+        "end": 79.832,
+        "value": "B"
+      },
+      {
+        "start": 79.832,
+        "end": 80.112,
+        "value": "F"
+      },
+      {
+        "start": 80.112,
+        "end": 80.202,
+        "value": "A"
+      },
+      {
+        "start": 80.202,
+        "end": 80.312,
+        "value": "F"
+      },
+      {
+        "start": 80.312,
+        "end": 80.522,
+        "value": "B"
+      },
+      {
+        "start": 80.522,
+        "end": 80.722,
+        "value": "E"
+      },
+      {
+        "start": 80.722,
+        "end": 80.792,
+        "value": "H"
+      },
+      {
+        "start": 80.792,
+        "end": 80.932,
+        "value": "C"
+      },
+      {
+        "start": 80.932,
+        "end": 81.012,
+        "value": "A"
+      },
+      {
+        "start": 81.012,
+        "end": 81.142,
+        "value": "C"
+      },
+      {
+        "start": 81.142,
+        "end": 81.212,
+        "value": "B"
+      },
+      {
+        "start": 81.212,
+        "end": 81.422,
+        "value": "C"
+      },
+      {
+        "start": 81.422,
+        "end": 81.562,
+        "value": "B"
+      },
+      {
+        "start": 81.562,
+        "end": 81.922,
+        "value": "X"
+      },
+      {
+        "start": 81.922,
+        "end": 81.982,
+        "value": "B"
+      },
+      {
+        "start": 81.982,
+        "end": 82.242,
+        "value": "C"
+      },
+      {
+        "start": 82.242,
+        "end": 82.452,
+        "value": "B"
+      },
+      {
+        "start": 82.452,
+        "end": 82.652,
+        "value": "X"
+      },
+      {
+        "start": 82.656,
+        "end": 82.736,
+        "value": "X"
+      },
+      {
+        "start": 82.736,
+        "end": 82.816,
+        "value": "B"
+      },
+      {
+        "start": 82.816,
+        "end": 82.896,
+        "value": "A"
+      },
+      {
+        "start": 82.896,
+        "end": 83.046,
+        "value": "E"
+      },
+      {
+        "start": 83.046,
+        "end": 83.126,
+        "value": "A"
+      },
+      {
+        "start": 83.126,
+        "end": 83.176,
+        "value": "C"
+      },
+      {
+        "start": 83.176,
+        "end": 83.426,
+        "value": "B"
+      },
+      {
+        "start": 83.426,
+        "end": 83.736,
+        "value": "F"
+      },
+      {
+        "start": 83.736,
+        "end": 83.816,
+        "value": "E"
+      },
+      {
+        "start": 83.816,
+        "end": 84.196,
+        "value": "C"
+      },
+      {
+        "start": 84.196,
+        "end": 84.476,
+        "value": "B"
+      },
+      {
+        "start": 84.476,
+        "end": 84.826,
+        "value": "X"
+      },
+      {
+        "start": 84.826,
+        "end": 84.886,
+        "value": "B"
+      },
+      {
+        "start": 84.886,
+        "end": 84.946,
+        "value": "C"
+      },
+      {
+        "start": 84.946,
+        "end": 85.086,
+        "value": "F"
+      },
+      {
+        "start": 85.086,
+        "end": 85.156,
+        "value": "G"
+      },
+      {
+        "start": 85.156,
+        "end": 85.226,
+        "value": "B"
+      },
+      {
+        "start": 85.226,
+        "end": 85.366,
+        "value": "E"
+      },
+      {
+        "start": 85.366,
+        "end": 85.436,
+        "value": "H"
+      },
+      {
+        "start": 85.436,
+        "end": 85.506,
+        "value": "C"
+      },
+      {
+        "start": 85.506,
+        "end": 85.786,
+        "value": "B"
+      },
+      {
+        "start": 85.786,
+        "end": 85.876,
+        "value": "A"
+      },
+      {
+        "start": 85.876,
+        "end": 85.946,
+        "value": "C"
+      },
+      {
+        "start": 85.946,
+        "end": 86.566,
+        "value": "B"
+      },
+      {
+        "start": 86.566,
+        "end": 86.856,
+        "value": "X"
+      },
+      {
+        "start": 86.856,
+        "end": 86.966,
+        "value": "X"
+      },
+      {
+        "start": 86.966,
+        "end": 87.026,
+        "value": "B"
+      },
+      {
+        "start": 87.026,
+        "end": 87.086,
+        "value": "G"
+      },
+      {
+        "start": 87.086,
+        "end": 87.156,
+        "value": "H"
+      },
+      {
+        "start": 87.156,
+        "end": 87.296,
+        "value": "C"
+      },
+      {
+        "start": 87.296,
+        "end": 87.366,
+        "value": "G"
+      },
+      {
+        "start": 87.366,
+        "end": 87.436,
+        "value": "D"
+      },
+      {
+        "start": 87.436,
+        "end": 87.516,
+        "value": "A"
+      },
+      {
+        "start": 87.516,
+        "end": 87.736,
+        "value": "C"
+      },
+      {
+        "start": 87.736,
+        "end": 87.806,
+        "value": "E"
+      },
+      {
+        "start": 87.806,
+        "end": 87.946,
+        "value": "G"
+      },
+      {
+        "start": 87.946,
+        "end": 88.366,
+        "value": "B"
+      },
+      {
+        "start": 88.366,
+        "end": 88.576,
+        "value": "E"
+      },
+      {
+        "start": 88.576,
+        "end": 88.716,
+        "value": "F"
+      },
+      {
+        "start": 88.716,
+        "end": 88.836,
+        "value": "X"
+      },
+      {
+        "start": 88.836,
+        "end": 89.046,
+        "value": "B"
+      },
+      {
+        "start": 89.046,
+        "end": 89.126,
+        "value": "A"
+      },
+      {
+        "start": 89.126,
+        "end": 89.346,
+        "value": "C"
+      },
+      {
+        "start": 89.346,
+        "end": 89.486,
+        "value": "B"
+      },
+      {
+        "start": 89.486,
+        "end": 89.556,
+        "value": "E"
+      },
+      {
+        "start": 89.556,
+        "end": 89.626,
+        "value": "B"
+      },
+      {
+        "start": 89.626,
+        "end": 89.896,
+        "value": "X"
+      },
+      {
+        "start": 89.904,
+        "end": 90.024,
+        "value": "X"
+      },
+      {
+        "start": 90.024,
+        "end": 90.074,
+        "value": "B"
+      },
+      {
+        "start": 90.074,
+        "end": 90.114,
+        "value": "C"
+      },
+      {
+        "start": 90.114,
+        "end": 90.394,
+        "value": "B"
+      },
+      {
+        "start": 90.394,
+        "end": 90.534,
+        "value": "C"
+      },
+      {
+        "start": 90.534,
+        "end": 90.604,
+        "value": "B"
+      },
+      {
+        "start": 90.604,
+        "end": 90.674,
+        "value": "A"
+      },
+      {
+        "start": 90.674,
+        "end": 90.744,
+        "value": "E"
+      },
+      {
+        "start": 90.744,
+        "end": 90.824,
+        "value": "A"
+      },
+      {
+        "start": 90.824,
+        "end": 90.874,
+        "value": "F"
+      },
+      {
+        "start": 90.874,
+        "end": 90.924,
+        "value": "C"
+      },
+      {
+        "start": 90.924,
+        "end": 91.004,
+        "value": "A"
+      },
+      {
+        "start": 91.004,
+        "end": 91.144,
+        "value": "C"
+      },
+      {
+        "start": 91.144,
+        "end": 91.284,
+        "value": "F"
+      },
+      {
+        "start": 91.284,
+        "end": 91.374,
+        "value": "A"
+      },
+      {
+        "start": 91.374,
+        "end": 91.544,
+        "value": "C"
+      },
+      {
+        "start": 91.544,
+        "end": 91.824,
+        "value": "B"
+      },
+      {
+        "start": 91.824,
+        "end": 91.964,
+        "value": "F"
+      },
+      {
+        "start": 91.964,
+        "end": 92.044,
+        "value": "A"
+      },
+      {
+        "start": 92.044,
+        "end": 92.184,
+        "value": "F"
+      },
+      {
+        "start": 92.184,
+        "end": 92.254,
+        "value": "B"
+      },
+      {
+        "start": 92.254,
+        "end": 92.474,
+        "value": "X"
+      },
+      {
+        "start": 92.474,
+        "end": 92.514,
+        "value": "B"
+      },
+      {
+        "start": 92.514,
+        "end": 92.554,
+        "value": "C"
+      },
+      {
+        "start": 92.554,
+        "end": 92.624,
+        "value": "H"
+      },
+      {
+        "start": 92.624,
+        "end": 92.694,
+        "value": "C"
+      },
+      {
+        "start": 92.694,
+        "end": 92.794,
+        "value": "A"
+      },
+      {
+        "start": 92.794,
+        "end": 92.854,
+        "value": "F"
+      },
+      {
+        "start": 92.854,
+        "end": 92.914,
+        "value": "C"
+      },
+      {
+        "start": 92.914,
+        "end": 92.984,
+        "value": "B"
+      },
+      {
+        "start": 92.984,
+        "end": 93.054,
+        "value": "C"
+      },
+      {
+        "start": 93.054,
+        "end": 93.134,
+        "value": "A"
+      },
+      {
+        "start": 93.134,
+        "end": 93.314,
+        "value": "B"
+      },
+      {
+        "start": 93.314,
+        "end": 93.394,
+        "value": "A"
+      },
+      {
+        "start": 93.394,
+        "end": 93.564,
+        "value": "C"
+      },
+      {
+        "start": 93.564,
+        "end": 93.704,
+        "value": "B"
+      },
+      {
+        "start": 93.704,
+        "end": 93.784,
+        "value": "A"
+      },
+      {
+        "start": 93.784,
+        "end": 93.874,
+        "value": "C"
+      },
+      {
+        "start": 93.874,
+        "end": 94.014,
+        "value": "B"
+      },
+      {
+        "start": 94.014,
+        "end": 94.084,
+        "value": "C"
+      },
+      {
+        "start": 94.084,
+        "end": 94.224,
+        "value": "B"
+      },
+      {
+        "start": 94.224,
+        "end": 94.294,
+        "value": "C"
+      },
+      {
+        "start": 94.294,
+        "end": 94.434,
+        "value": "B"
+      },
+      {
+        "start": 94.434,
+        "end": 95.254,
+        "value": "X"
+      },
+      {
+        "start": 95.256,
+        "end": 95.386,
+        "value": "X"
+      },
+      {
+        "start": 95.386,
+        "end": 95.506,
+        "value": "B"
+      },
+      {
+        "start": 95.506,
+        "end": 95.586,
+        "value": "A"
+      },
+      {
+        "start": 95.586,
+        "end": 95.776,
+        "value": "C"
+      },
+      {
+        "start": 95.776,
+        "end": 95.916,
+        "value": "B"
+      },
+      {
+        "start": 95.916,
+        "end": 95.996,
+        "value": "A"
+      },
+      {
+        "start": 95.996,
+        "end": 96.116,
+        "value": "B"
+      },
+      {
+        "start": 96.116,
+        "end": 96.196,
+        "value": "A"
+      },
+      {
+        "start": 96.196,
+        "end": 96.336,
+        "value": "C"
+      },
+      {
+        "start": 96.336,
+        "end": 96.476,
+        "value": "B"
+      },
+      {
+        "start": 96.476,
+        "end": 96.546,
+        "value": "C"
+      },
+      {
+        "start": 96.546,
+        "end": 96.616,
+        "value": "E"
+      },
+      {
+        "start": 96.616,
+        "end": 96.696,
+        "value": "A"
+      },
+      {
+        "start": 96.696,
+        "end": 96.806,
+        "value": "C"
+      },
+      {
+        "start": 96.806,
+        "end": 96.886,
+        "value": "A"
+      },
+      {
+        "start": 96.886,
+        "end": 96.996,
+        "value": "E"
+      },
+      {
+        "start": 96.996,
+        "end": 97.066,
+        "value": "F"
+      },
+      {
+        "start": 97.066,
+        "end": 97.146,
+        "value": "A"
+      },
+      {
+        "start": 97.146,
+        "end": 97.276,
+        "value": "C"
+      },
+      {
+        "start": 97.276,
+        "end": 97.556,
+        "value": "B"
+      },
+      {
+        "start": 97.556,
+        "end": 97.786,
+        "value": "X"
+      },
+      {
+        "start": 97.786,
+        "end": 97.856,
+        "value": "B"
+      },
+      {
+        "start": 97.856,
+        "end": 97.916,
+        "value": "G"
+      },
+      {
+        "start": 97.916,
+        "end": 97.986,
+        "value": "C"
+      },
+      {
+        "start": 97.986,
+        "end": 98.056,
+        "value": "G"
+      },
+      {
+        "start": 98.056,
+        "end": 98.196,
+        "value": "C"
+      },
+      {
+        "start": 98.196,
+        "end": 98.336,
+        "value": "B"
+      },
+      {
+        "start": 98.336,
+        "end": 98.406,
+        "value": "C"
+      },
+      {
+        "start": 98.406,
+        "end": 98.546,
+        "value": "B"
+      },
+      {
+        "start": 98.546,
+        "end": 99.336,
+        "value": "X"
+      },
+      {
+        "start": 99.336,
+        "end": 99.416,
+        "value": "X"
+      },
+      {
+        "start": 99.416,
+        "end": 99.476,
+        "value": "B"
+      },
+      {
+        "start": 99.476,
+        "end": 99.816,
+        "value": "C"
+      },
+      {
+        "start": 99.816,
+        "end": 99.886,
+        "value": "B"
+      },
+      {
+        "start": 99.886,
+        "end": 99.996,
+        "value": "A"
+      },
+      {
+        "start": 99.996,
+        "end": 100.286,
+        "value": "C"
+      },
+      {
+        "start": 100.286,
+        "end": 100.366,
+        "value": "A"
+      },
+      {
+        "start": 100.366,
+        "end": 100.566,
+        "value": "B"
+      },
+      {
+        "start": 100.566,
+        "end": 100.706,
+        "value": "C"
+      },
+      {
+        "start": 100.706,
+        "end": 100.776,
+        "value": "G"
+      },
+      {
+        "start": 100.776,
+        "end": 100.966,
+        "value": "F"
+      },
+      {
+        "start": 100.966,
+        "end": 101.016,
+        "value": "E"
+      },
+      {
+        "start": 101.016,
+        "end": 101.196,
+        "value": "C"
+      },
+      {
+        "start": 101.196,
+        "end": 101.346,
+        "value": "A"
+      },
+      {
+        "start": 101.346,
+        "end": 101.456,
+        "value": "B"
+      },
+      {
+        "start": 101.456,
+        "end": 101.786,
+        "value": "X"
+      },
+      {
+        "start": 101.786,
+        "end": 101.846,
+        "value": "B"
+      },
+      {
+        "start": 101.846,
+        "end": 101.896,
+        "value": "C"
+      },
+      {
+        "start": 101.896,
+        "end": 101.966,
+        "value": "H"
+      },
+      {
+        "start": 101.966,
+        "end": 102.036,
+        "value": "C"
+      },
+      {
+        "start": 102.036,
+        "end": 102.246,
+        "value": "F"
+      },
+      {
+        "start": 102.246,
+        "end": 102.326,
+        "value": "A"
+      },
+      {
+        "start": 102.326,
+        "end": 102.506,
+        "value": "C"
+      },
+      {
+        "start": 102.506,
+        "end": 102.576,
+        "value": "B"
+      },
+      {
+        "start": 102.576,
+        "end": 102.646,
+        "value": "C"
+      },
+      {
+        "start": 102.646,
+        "end": 102.856,
+        "value": "F"
+      },
+      {
+        "start": 102.856,
+        "end": 102.996,
+        "value": "B"
+      },
+      {
+        "start": 102.996,
+        "end": 103.206,
+        "value": "C"
+      },
+      {
+        "start": 103.206,
+        "end": 103.346,
+        "value": "B"
+      },
+      {
+        "start": 103.346,
+        "end": 103.446,
+        "value": "A"
+      },
+      {
+        "start": 103.446,
+        "end": 103.686,
+        "value": "B"
+      },
+      {
+        "start": 103.686,
+        "end": 103.896,
+        "value": "X"
+      },
+      {
+        "start": 103.896,
+        "end": 103.986,
+        "value": "X"
+      },
+      {
+        "start": 103.986,
+        "end": 104.136,
+        "value": "B"
+      },
+      {
+        "start": 104.136,
+        "end": 104.416,
+        "value": "F"
+      },
+      {
+        "start": 104.416,
+        "end": 104.486,
+        "value": "B"
+      },
+      {
+        "start": 104.486,
+        "end": 104.556,
+        "value": "C"
+      },
+      {
+        "start": 104.556,
+        "end": 104.636,
+        "value": "A"
+      },
+      {
+        "start": 104.636,
+        "end": 104.706,
+        "value": "C"
+      },
+      {
+        "start": 104.706,
+        "end": 104.776,
+        "value": "B"
+      },
+      {
+        "start": 104.776,
+        "end": 104.916,
+        "value": "H"
+      },
+      {
+        "start": 104.916,
+        "end": 104.986,
+        "value": "C"
+      },
+      {
+        "start": 104.986,
+        "end": 105.056,
+        "value": "G"
+      },
+      {
+        "start": 105.056,
+        "end": 105.266,
+        "value": "B"
+      },
+      {
+        "start": 105.266,
+        "end": 105.586,
+        "value": "X"
+      },
+      {
+        "start": 105.586,
+        "end": 105.626,
+        "value": "B"
+      },
+      {
+        "start": 105.626,
+        "end": 105.736,
+        "value": "C"
+      },
+      {
+        "start": 105.736,
+        "end": 105.806,
+        "value": "H"
+      },
+      {
+        "start": 105.806,
+        "end": 105.916,
+        "value": "A"
+      },
+      {
+        "start": 105.916,
+        "end": 105.966,
+        "value": "B"
+      },
+      {
+        "start": 105.966,
+        "end": 106.046,
+        "value": "A"
+      },
+      {
+        "start": 106.046,
+        "end": 106.106,
+        "value": "C"
+      },
+      {
+        "start": 106.106,
+        "end": 106.306,
+        "value": "B"
+      },
+      {
+        "start": 106.306,
+        "end": 106.516,
+        "value": "C"
+      },
+      {
+        "start": 106.516,
+        "end": 106.796,
+        "value": "B"
+      },
+      {
+        "start": 106.796,
+        "end": 107.106,
+        "value": "X"
+      },
+      {
+        "start": 107.106,
+        "end": 107.156,
+        "value": "B"
+      },
+      {
+        "start": 107.156,
+        "end": 107.266,
+        "value": "C"
+      },
+      {
+        "start": 107.266,
+        "end": 107.406,
+        "value": "F"
+      },
+      {
+        "start": 107.406,
+        "end": 107.476,
+        "value": "B"
+      },
+      {
+        "start": 107.476,
+        "end": 107.556,
+        "value": "A"
+      },
+      {
+        "start": 107.556,
+        "end": 107.716,
+        "value": "B"
+      },
+      {
+        "start": 107.716,
+        "end": 107.786,
+        "value": "C"
+      },
+      {
+        "start": 107.786,
+        "end": 107.856,
+        "value": "B"
+      },
+      {
+        "start": 107.856,
+        "end": 107.926,
+        "value": "F"
+      },
+      {
+        "start": 107.926,
+        "end": 108.486,
+        "value": "B"
+      },
+      {
+        "start": 108.486,
+        "end": 108.736,
+        "value": "X"
+      },
+      {
+        "start": 108.744,
+        "end": 108.834,
+        "value": "X"
+      },
+      {
+        "start": 108.834,
+        "end": 108.884,
+        "value": "B"
+      },
+      {
+        "start": 108.884,
+        "end": 108.924,
+        "value": "C"
+      },
+      {
+        "start": 108.924,
+        "end": 108.994,
+        "value": "B"
+      },
+      {
+        "start": 108.994,
+        "end": 109.134,
+        "value": "F"
+      },
+      {
+        "start": 109.134,
+        "end": 109.204,
+        "value": "B"
+      },
+      {
+        "start": 109.204,
+        "end": 109.284,
+        "value": "A"
+      },
+      {
+        "start": 109.284,
+        "end": 109.444,
+        "value": "C"
+      },
+      {
+        "start": 109.444,
+        "end": 109.524,
+        "value": "A"
+      },
+      {
+        "start": 109.524,
+        "end": 109.684,
+        "value": "B"
+      },
+      {
+        "start": 109.684,
+        "end": 109.824,
+        "value": "C"
+      },
+      {
+        "start": 109.824,
+        "end": 109.894,
+        "value": "B"
+      },
+      {
+        "start": 109.894,
+        "end": 110.244,
+        "value": "F"
+      },
+      {
+        "start": 110.244,
+        "end": 110.314,
+        "value": "G"
+      },
+      {
+        "start": 110.314,
+        "end": 110.384,
+        "value": "B"
+      },
+      {
+        "start": 110.384,
+        "end": 110.704,
+        "value": "X"
+      },
+      {
+        "start": 110.704,
+        "end": 110.744,
+        "value": "B"
+      },
+      {
+        "start": 110.744,
+        "end": 110.904,
+        "value": "C"
+      },
+      {
+        "start": 110.904,
+        "end": 110.944,
+        "value": "E"
+      },
+      {
+        "start": 110.944,
+        "end": 111.134,
+        "value": "F"
+      },
+      {
+        "start": 111.134,
+        "end": 111.274,
+        "value": "B"
+      },
+      {
+        "start": 111.274,
+        "end": 111.354,
+        "value": "A"
+      },
+      {
+        "start": 111.354,
+        "end": 111.584,
+        "value": "B"
+      },
+      {
+        "start": 111.584,
+        "end": 111.724,
+        "value": "G"
+      },
+      {
+        "start": 111.724,
+        "end": 111.794,
+        "value": "C"
+      },
+      {
+        "start": 111.794,
+        "end": 112.074,
+        "value": "B"
+      },
+      {
+        "start": 112.074,
+        "end": 112.284,
+        "value": "X"
+      },
+      {
+        "start": 112.284,
+        "end": 112.364,
+        "value": "B"
+      },
+      {
+        "start": 112.364,
+        "end": 112.434,
+        "value": "A"
+      },
+      {
+        "start": 112.434,
+        "end": 112.484,
+        "value": "C"
+      },
+      {
+        "start": 112.484,
+        "end": 112.664,
+        "value": "B"
+      },
+      {
+        "start": 112.664,
+        "end": 112.734,
+        "value": "C"
+      },
+      {
+        "start": 112.734,
+        "end": 112.814,
+        "value": "A"
+      },
+      {
+        "start": 112.814,
+        "end": 112.914,
+        "value": "B"
+      },
+      {
+        "start": 112.914,
+        "end": 113.054,
+        "value": "C"
+      },
+      {
+        "start": 113.054,
+        "end": 113.194,
+        "value": "B"
+      },
+      {
+        "start": 113.194,
+        "end": 113.514,
+        "value": "X"
+      },
+      {
+        "start": 113.52,
+        "end": 113.6,
+        "value": "X"
+      },
+      {
+        "start": 113.6,
+        "end": 113.92,
+        "value": "B"
+      },
+      {
+        "start": 113.92,
+        "end": 113.99,
+        "value": "E"
+      },
+      {
+        "start": 113.99,
+        "end": 114.06,
+        "value": "G"
+      },
+      {
+        "start": 114.06,
+        "end": 114.13,
+        "value": "B"
+      },
+      {
+        "start": 114.13,
+        "end": 114.34,
+        "value": "C"
+      },
+      {
+        "start": 114.34,
+        "end": 114.48,
+        "value": "B"
+      },
+      {
+        "start": 114.48,
+        "end": 114.82,
+        "value": "X"
+      },
+      {
+        "start": 114.82,
+        "end": 114.99,
+        "value": "B"
+      },
+      {
+        "start": 114.99,
+        "end": 115.06,
+        "value": "C"
+      },
+      {
+        "start": 115.06,
+        "end": 115.14,
+        "value": "A"
+      },
+      {
+        "start": 115.14,
+        "end": 115.35,
+        "value": "C"
+      },
+      {
+        "start": 115.35,
+        "end": 115.43,
+        "value": "A"
+      },
+      {
+        "start": 115.43,
+        "end": 115.68,
+        "value": "C"
+      },
+      {
+        "start": 115.68,
+        "end": 115.75,
+        "value": "B"
+      },
+      {
+        "start": 115.75,
+        "end": 116.03,
+        "value": "E"
+      },
+      {
+        "start": 116.03,
+        "end": 116.1,
+        "value": "F"
+      },
+      {
+        "start": 116.1,
+        "end": 116.18,
+        "value": "A"
+      },
+      {
+        "start": 116.18,
+        "end": 116.38,
+        "value": "B"
+      },
+      {
+        "start": 116.38,
+        "end": 116.52,
+        "value": "G"
+      },
+      {
+        "start": 116.52,
+        "end": 116.73,
+        "value": "C"
+      },
+      {
+        "start": 116.73,
+        "end": 116.87,
+        "value": "B"
+      },
+      {
+        "start": 116.87,
+        "end": 117.19,
+        "value": "X"
+      },
+      {
+        "start": 117.192,
+        "end": 117.302,
+        "value": "X"
+      },
+      {
+        "start": 117.302,
+        "end": 117.472,
+        "value": "E"
+      },
+      {
+        "start": 117.472,
+        "end": 117.612,
+        "value": "C"
+      },
+      {
+        "start": 117.612,
+        "end": 117.752,
+        "value": "F"
+      },
+      {
+        "start": 117.752,
+        "end": 117.822,
+        "value": "B"
+      },
+      {
+        "start": 117.822,
+        "end": 118.002,
+        "value": "X"
+      },
+      {
+        "start": 118.002,
+        "end": 118.072,
+        "value": "B"
+      },
+      {
+        "start": 118.072,
+        "end": 118.132,
+        "value": "A"
+      },
+      {
+        "start": 118.132,
+        "end": 118.192,
+        "value": "C"
+      },
+      {
+        "start": 118.192,
+        "end": 118.312,
+        "value": "B"
+      },
+      {
+        "start": 118.312,
+        "end": 118.452,
+        "value": "G"
+      },
+      {
+        "start": 118.452,
+        "end": 118.662,
+        "value": "B"
+      },
+      {
+        "start": 118.662,
+        "end": 118.942,
+        "value": "C"
+      },
+      {
+        "start": 118.942,
+        "end": 119.012,
+        "value": "B"
+      },
+      {
+        "start": 119.012,
+        "end": 119.782,
+        "value": "X"
+      },
+      {
+        "start": 119.784,
+        "end": 119.864,
+        "value": "X"
+      },
+      {
+        "start": 119.864,
+        "end": 119.934,
+        "value": "B"
+      },
+      {
+        "start": 119.934,
+        "end": 120.064,
+        "value": "C"
+      },
+      {
+        "start": 120.064,
+        "end": 120.134,
+        "value": "A"
+      },
+      {
+        "start": 120.134,
+        "end": 120.264,
+        "value": "B"
+      },
+      {
+        "start": 120.264,
+        "end": 120.334,
+        "value": "D"
+      },
+      {
+        "start": 120.334,
+        "end": 120.434,
+        "value": "A"
+      },
+      {
+        "start": 120.434,
+        "end": 120.714,
+        "value": "B"
+      },
+      {
+        "start": 120.714,
+        "end": 120.824,
+        "value": "F"
+      },
+      {
+        "start": 120.824,
+        "end": 121.654,
+        "value": "X"
+      },
+      {
+        "start": 121.656,
+        "end": 121.756,
+        "value": "X"
+      },
+      {
+        "start": 121.756,
+        "end": 121.906,
+        "value": "B"
+      },
+      {
+        "start": 121.906,
+        "end": 122.046,
+        "value": "G"
+      },
+      {
+        "start": 122.046,
+        "end": 122.396,
+        "value": "F"
+      },
+      {
+        "start": 122.396,
+        "end": 123.526,
+        "value": "X"
+      },
+      {
+        "start": 123.528,
+        "end": 123.618,
+        "value": "X"
+      },
+      {
+        "start": 123.618,
+        "end": 123.658,
+        "value": "B"
+      },
+      {
+        "start": 123.658,
+        "end": 123.768,
+        "value": "C"
+      },
+      {
+        "start": 123.768,
+        "end": 124.108,
+        "value": "B"
+      },
+      {
+        "start": 124.108,
+        "end": 124.228,
+        "value": "C"
+      },
+      {
+        "start": 124.228,
+        "end": 124.298,
+        "value": "B"
+      },
+      {
+        "start": 124.298,
+        "end": 124.368,
+        "value": "H"
+      },
+      {
+        "start": 124.368,
+        "end": 124.508,
+        "value": "C"
+      },
+      {
+        "start": 124.508,
+        "end": 124.928,
+        "value": "B"
+      },
+      {
+        "start": 124.928,
+        "end": 125.418,
+        "value": "F"
+      },
+      {
+        "start": 125.418,
+        "end": 125.488,
+        "value": "G"
+      },
+      {
+        "start": 125.488,
+        "end": 125.888,
+        "value": "B"
+      },
+      {
+        "start": 125.888,
+        "end": 126.088,
+        "value": "C"
+      },
+      {
+        "start": 126.088,
+        "end": 126.298,
+        "value": "B"
+      },
+      {
+        "start": 126.298,
+        "end": 126.368,
+        "value": "G"
+      },
+      {
+        "start": 126.368,
+        "end": 126.508,
+        "value": "E"
+      },
+      {
+        "start": 126.508,
+        "end": 126.648,
+        "value": "B"
+      },
+      {
+        "start": 126.648,
+        "end": 126.788,
+        "value": "F"
+      },
+      {
+        "start": 126.788,
+        "end": 126.858,
+        "value": "B"
+      },
+      {
+        "start": 126.858,
+        "end": 126.928,
+        "value": "C"
+      },
+      {
+        "start": 126.928,
+        "end": 126.998,
+        "value": "E"
+      },
+      {
+        "start": 126.998,
+        "end": 127.418,
+        "value": "B"
+      },
+      {
+        "start": 127.418,
+        "end": 127.698,
+        "value": "X"
+      },
+      {
+        "start": 127.698,
+        "end": 127.778,
+        "value": "B"
+      },
+      {
+        "start": 127.778,
+        "end": 127.858,
+        "value": "A"
+      },
+      {
+        "start": 127.858,
+        "end": 127.948,
+        "value": "F"
+      },
+      {
+        "start": 127.948,
+        "end": 128.158,
+        "value": "B"
+      },
+      {
+        "start": 128.158,
+        "end": 128.258,
+        "value": "A"
+      },
+      {
+        "start": 128.258,
+        "end": 128.378,
+        "value": "D"
+      },
+      {
+        "start": 128.378,
+        "end": 128.658,
+        "value": "B"
+      },
+      {
+        "start": 128.658,
+        "end": 128.948,
+        "value": "X"
+      },
+      {
+        "start": 128.952,
+        "end": 129.052,
+        "value": "X"
+      },
+      {
+        "start": 129.052,
+        "end": 129.282,
+        "value": "B"
+      },
+      {
+        "start": 129.282,
+        "end": 129.382,
+        "value": "A"
+      },
+      {
+        "start": 129.382,
+        "end": 129.432,
+        "value": "B"
+      },
+      {
+        "start": 129.432,
+        "end": 129.472,
+        "value": "D"
+      },
+      {
+        "start": 129.472,
+        "end": 129.562,
+        "value": "A"
+      },
+      {
+        "start": 129.562,
+        "end": 129.752,
+        "value": "C"
+      },
+      {
+        "start": 129.752,
+        "end": 129.822,
+        "value": "B"
+      },
+      {
+        "start": 129.822,
+        "end": 130.032,
+        "value": "C"
+      },
+      {
+        "start": 130.032,
+        "end": 130.102,
+        "value": "E"
+      },
+      {
+        "start": 130.102,
+        "end": 130.182,
+        "value": "A"
+      },
+      {
+        "start": 130.182,
+        "end": 130.242,
+        "value": "C"
+      },
+      {
+        "start": 130.242,
+        "end": 130.302,
+        "value": "B"
+      },
+      {
+        "start": 130.302,
+        "end": 130.442,
+        "value": "C"
+      },
+      {
+        "start": 130.442,
+        "end": 131.212,
+        "value": "B"
+      },
+      {
+        "start": 131.212,
+        "end": 131.542,
+        "value": "X"
+      },
+      {
+        "start": 131.544,
+        "end": 131.624,
+        "value": "X"
+      },
+      {
+        "start": 131.624,
+        "end": 131.674,
+        "value": "B"
+      },
+      {
+        "start": 131.674,
+        "end": 131.714,
+        "value": "C"
+      },
+      {
+        "start": 131.714,
+        "end": 131.784,
+        "value": "E"
+      },
+      {
+        "start": 131.784,
+        "end": 132.064,
+        "value": "F"
+      },
+      {
+        "start": 132.064,
+        "end": 132.134,
+        "value": "E"
+      },
+      {
+        "start": 132.134,
+        "end": 132.344,
+        "value": "F"
+      },
+      {
+        "start": 132.344,
+        "end": 132.424,
+        "value": "A"
+      },
+      {
+        "start": 132.424,
+        "end": 132.544,
+        "value": "H"
+      },
+      {
+        "start": 132.544,
+        "end": 132.684,
+        "value": "B"
+      },
+      {
+        "start": 132.684,
+        "end": 132.764,
+        "value": "A"
+      },
+      {
+        "start": 132.764,
+        "end": 133.014,
+        "value": "C"
+      },
+      {
+        "start": 133.014,
+        "end": 133.104,
+        "value": "A"
+      },
+      {
+        "start": 133.104,
+        "end": 133.204,
+        "value": "C"
+      },
+      {
+        "start": 133.204,
+        "end": 133.694,
+        "value": "B"
+      },
+      {
+        "start": 133.694,
+        "end": 134.034,
+        "value": "X"
+      },
+      {
+        "start": 134.034,
+        "end": 134.084,
+        "value": "B"
+      },
+      {
+        "start": 134.084,
+        "end": 134.124,
+        "value": "E"
+      },
+      {
+        "start": 134.124,
+        "end": 134.194,
+        "value": "F"
+      },
+      {
+        "start": 134.194,
+        "end": 134.294,
+        "value": "A"
+      },
+      {
+        "start": 134.294,
+        "end": 134.344,
+        "value": "B"
+      },
+      {
+        "start": 134.344,
+        "end": 134.394,
+        "value": "G"
+      },
+      {
+        "start": 134.394,
+        "end": 134.464,
+        "value": "E"
+      },
+      {
+        "start": 134.464,
+        "end": 134.604,
+        "value": "F"
+      },
+      {
+        "start": 134.604,
+        "end": 135.094,
+        "value": "B"
+      },
+      {
+        "start": 135.094,
+        "end": 135.404,
+        "value": "X"
+      },
+      {
+        "start": 135.408,
+        "end": 135.448,
+        "value": "X"
+      },
+      {
+        "start": 135.448,
+        "end": 135.528,
+        "value": "A"
+      },
+      {
+        "start": 135.528,
+        "end": 135.648,
+        "value": "E"
+      },
+      {
+        "start": 135.648,
+        "end": 135.718,
+        "value": "F"
+      },
+      {
+        "start": 135.718,
+        "end": 135.788,
+        "value": "H"
+      },
+      {
+        "start": 135.788,
+        "end": 135.858,
+        "value": "E"
+      },
+      {
+        "start": 135.858,
+        "end": 135.998,
+        "value": "F"
+      },
+      {
+        "start": 135.998,
+        "end": 136.138,
+        "value": "C"
+      },
+      {
+        "start": 136.138,
+        "end": 136.348,
+        "value": "B"
+      },
+      {
+        "start": 136.348,
+        "end": 136.508,
+        "value": "X"
+      },
+      {
+        "start": 136.508,
+        "end": 136.548,
+        "value": "B"
+      },
+      {
+        "start": 136.548,
+        "end": 136.658,
+        "value": "C"
+      },
+      {
+        "start": 136.658,
+        "end": 137.008,
+        "value": "F"
+      },
+      {
+        "start": 137.008,
+        "end": 137.298,
+        "value": "X"
+      }
+    ]
+  },
+  "cuts": [
+    {
+      "cutIndex": 1,
+      "lineId": 1,
+      "speaker": "guto",
+      "start": 0.0,
+      "end": 2.9453,
+      "durationSec": 2.9453,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "starState": "acesa",
+      "prop": "close_estrela",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.075,
+      "rain": false
+    },
+    {
+      "cutIndex": 2,
+      "lineId": 1,
+      "speaker": "guto",
+      "start": 2.9453,
+      "end": 5.664,
+      "durationSec": 2.7187,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.075,
+      "zoomEnd": 1.23,
+      "rain": false
+    },
+    {
+      "cutIndex": 3,
+      "lineId": 2,
+      "speaker": "guto",
+      "start": 5.664,
+      "end": 8.592,
+      "durationSec": 2.928,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.04,
+      "zoomEnd": 1.24,
+      "rain": false
+    },
+    {
+      "cutIndex": 4,
+      "lineId": 3,
+      "speaker": "guto",
+      "start": 8.592,
+      "end": 12.0,
+      "durationSec": 3.408,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto",
+        "mae"
+      ],
+      "expression": "carinho",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.32,
+      "zoomEnd": 1.48,
+      "rain": false
+    },
+    {
+      "cutIndex": 5,
+      "lineId": 4,
+      "speaker": "guto",
+      "start": 12.0,
+      "end": 14.4211,
+      "durationSec": 2.4211,
+      "sceneId": "cozinha",
+      "mood": "warm",
+      "cast": [
+        "pai",
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "bolo",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.11,
+      "rain": false
+    },
+    {
+      "cutIndex": 6,
+      "lineId": 4,
+      "speaker": "guto",
+      "start": 14.4211,
+      "end": 16.656,
+      "durationSec": 2.2349,
+      "sceneId": "cozinha",
+      "mood": "warm",
+      "cast": [
+        "pai"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "bolo",
+      "zoomStart": 1.11,
+      "zoomEnd": 1.3,
+      "rain": false
+    },
+    {
+      "cutIndex": 7,
+      "lineId": 5,
+      "speaker": "guto",
+      "start": 16.656,
+      "end": 19.5389,
+      "durationSec": 2.8829,
+      "sceneId": "cozinha",
+      "mood": "warm",
+      "cast": [
+        "mae",
+        "guto"
+      ],
+      "expression": "surpresa",
+      "starState": "apagada",
+      "prop": "bolo_queimado",
+      "zoomStart": 1.02,
+      "zoomEnd": 1.15,
+      "rain": false
+    },
+    {
+      "cutIndex": 8,
+      "lineId": 5,
+      "speaker": "guto",
+      "start": 19.5389,
+      "end": 22.2,
+      "durationSec": 2.6611,
+      "sceneId": "cozinha",
+      "mood": "warm",
+      "cast": [
+        "mae"
+      ],
+      "expression": "surpresa",
+      "starState": "apagada",
+      "prop": "bolo_queimado",
+      "zoomStart": 1.15,
+      "zoomEnd": 1.36,
+      "rain": false
+    },
+    {
+      "cutIndex": 9,
+      "lineId": 6,
+      "speaker": "guto",
+      "start": 22.2,
+      "end": 24.5962,
+      "durationSec": 2.3962,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "mae",
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.04,
+      "zoomEnd": 1.15,
+      "rain": true
+    },
+    {
+      "cutIndex": 10,
+      "lineId": 6,
+      "speaker": "guto",
+      "start": 24.5962,
+      "end": 26.808,
+      "durationSec": 2.2118,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "mae"
+      ],
+      "expression": "carinho",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.15,
+      "zoomEnd": 1.34,
+      "rain": true
+    },
+    {
+      "cutIndex": 11,
+      "lineId": 7,
+      "speaker": "guto",
+      "start": 26.808,
+      "end": 29.5037,
+      "durationSec": 2.6957,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.09,
+      "rain": false
+    },
+    {
+      "cutIndex": 12,
+      "lineId": 7,
+      "speaker": "guto",
+      "start": 29.5037,
+      "end": 31.992,
+      "durationSec": 2.4883,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.09,
+      "zoomEnd": 1.26,
+      "rain": false
+    },
+    {
+      "cutIndex": 13,
+      "lineId": 8,
+      "speaker": "guto",
+      "start": 31.992,
+      "end": 35.832,
+      "durationSec": 3.84,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "neutro",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.24,
+      "rain": true
+    },
+    {
+      "cutIndex": 14,
+      "lineId": 9,
+      "speaker": "irma",
+      "start": 35.832,
+      "end": 39.312,
+      "durationSec": 3.48,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "irma"
+      ],
+      "expression": "medo",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.38,
+      "zoomEnd": 1.54,
+      "rain": true
+    },
+    {
+      "cutIndex": 15,
+      "lineId": 10,
+      "speaker": "guto",
+      "start": 39.312,
+      "end": 41.6832,
+      "durationSec": 2.3712,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "medo",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.28,
+      "zoomEnd": 1.37,
+      "rain": true
+    },
+    {
+      "cutIndex": 16,
+      "lineId": 10,
+      "speaker": "guto",
+      "start": 41.6832,
+      "end": 43.872,
+      "durationSec": 2.1888,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "medo",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.37,
+      "zoomEnd": 1.54,
+      "rain": true
+    },
+    {
+      "cutIndex": 17,
+      "lineId": 11,
+      "speaker": "guto",
+      "start": 43.872,
+      "end": 46.4304,
+      "durationSec": 2.5584,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "gigante",
+      "prop": "close_estrela",
+      "zoomStart": 1.25,
+      "zoomEnd": 1.335,
+      "rain": false
+    },
+    {
+      "cutIndex": 18,
+      "lineId": 11,
+      "speaker": "guto",
+      "start": 46.4304,
+      "end": 48.792,
+      "durationSec": 2.3616,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "gigante",
+      "prop": "close_estrela",
+      "zoomStart": 1.335,
+      "zoomEnd": 1.5,
+      "rain": false
+    },
+    {
+      "cutIndex": 19,
+      "lineId": 12,
+      "speaker": "guto",
+      "start": 48.792,
+      "end": 51.4003,
+      "durationSec": 2.6083,
+      "sceneId": "rua",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "tensao",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.1,
+      "rain": true
+    },
+    {
+      "cutIndex": 20,
+      "lineId": 12,
+      "speaker": "guto",
+      "start": 51.4003,
+      "end": 53.808,
+      "durationSec": 2.4077,
+      "sceneId": "rua",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "tensao",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.1,
+      "zoomEnd": 1.28,
+      "rain": true
+    },
+    {
+      "cutIndex": 21,
+      "lineId": 13,
+      "speaker": "guto",
+      "start": 53.808,
+      "end": 56.279,
+      "durationSec": 2.471,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "culpa",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.14,
+      "zoomEnd": 1.24,
+      "rain": true
+    },
+    {
+      "cutIndex": 22,
+      "lineId": 13,
+      "speaker": "guto",
+      "start": 56.279,
+      "end": 58.56,
+      "durationSec": 2.281,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.24,
+      "zoomEnd": 1.42,
+      "rain": true
+    },
+    {
+      "cutIndex": 23,
+      "lineId": 14,
+      "speaker": "guto",
+      "start": 58.56,
+      "end": 61.104,
+      "durationSec": 2.544,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "starState": "tremendo",
+      "prop": "none",
+      "zoomStart": 1.1,
+      "zoomEnd": 1.26,
+      "rain": false
+    },
+    {
+      "cutIndex": 24,
+      "lineId": 15,
+      "speaker": "guto",
+      "start": 61.104,
+      "end": 63.8746,
+      "durationSec": 2.7706,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "medo",
+      "starState": "apagada",
+      "prop": "close_estrela",
+      "zoomStart": 1.3,
+      "zoomEnd": 1.39,
+      "rain": false
+    },
+    {
+      "cutIndex": 25,
+      "lineId": 15,
+      "speaker": "guto",
+      "start": 63.8746,
+      "end": 66.432,
+      "durationSec": 2.5574,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "medo",
+      "starState": "apagada",
+      "prop": "close_estrela",
+      "zoomStart": 1.39,
+      "zoomEnd": 1.55,
+      "rain": false
+    },
+    {
+      "cutIndex": 26,
+      "lineId": 16,
+      "speaker": "guto",
+      "start": 66.432,
+      "end": 70.56,
+      "durationSec": 4.128,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.04,
+      "zoomEnd": 1.22,
+      "rain": false
+    },
+    {
+      "cutIndex": 27,
+      "lineId": 17,
+      "speaker": "guto",
+      "start": 70.56,
+      "end": 74.568,
+      "durationSec": 4.008,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.26,
+      "zoomEnd": 1.44,
+      "rain": false
+    },
+    {
+      "cutIndex": 28,
+      "lineId": 18,
+      "speaker": "guto",
+      "start": 74.568,
+      "end": 78.072,
+      "durationSec": 3.504,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "cobertor",
+      "zoomStart": 1.06,
+      "zoomEnd": 1.24,
+      "rain": false
+    },
+    {
+      "cutIndex": 29,
+      "lineId": 19,
+      "speaker": "guto",
+      "start": 78.072,
+      "end": 80.4557,
+      "durationSec": 2.3837,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "cartaz",
+      "zoomStart": 1.05,
+      "zoomEnd": 1.15,
+      "rain": false
+    },
+    {
+      "cutIndex": 30,
+      "lineId": 19,
+      "speaker": "guto",
+      "start": 80.4557,
+      "end": 82.656,
+      "durationSec": 2.2003,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "cartaz",
+      "zoomStart": 1.15,
+      "zoomEnd": 1.33,
+      "rain": false
+    },
+    {
+      "cutIndex": 31,
+      "lineId": 20,
+      "speaker": "guto",
+      "start": 82.656,
+      "end": 86.856,
+      "durationSec": 4.2,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "guto"
+      ],
+      "expression": "choro",
+      "starState": "apagada",
+      "prop": "close_estrela",
+      "zoomStart": 1.28,
+      "zoomEnd": 1.46,
+      "rain": false
+    },
+    {
+      "cutIndex": 32,
+      "lineId": 21,
+      "speaker": "guto",
+      "start": 86.856,
+      "end": 89.904,
+      "durationSec": 3.048,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "vo_dalva",
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.18,
+      "rain": false
+    },
+    {
+      "cutIndex": 33,
+      "lineId": 22,
+      "speaker": "vo_dalva",
+      "start": 89.904,
+      "end": 92.687,
+      "durationSec": 2.783,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "vo_dalva"
+      ],
+      "expression": "carinho",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.34,
+      "zoomEnd": 1.41,
+      "rain": false
+    },
+    {
+      "cutIndex": 34,
+      "lineId": 22,
+      "speaker": "vo_dalva",
+      "start": 92.687,
+      "end": 95.256,
+      "durationSec": 2.569,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "vo_dalva"
+      ],
+      "expression": "carinho",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.41,
+      "zoomEnd": 1.55,
+      "rain": false
+    },
+    {
+      "cutIndex": 35,
+      "lineId": 23,
+      "speaker": "vo_dalva",
+      "start": 95.256,
+      "end": 99.336,
+      "durationSec": 4.08,
+      "sceneId": "sala",
+      "mood": "night",
+      "cast": [
+        "vo_dalva",
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.18,
+      "zoomEnd": 1.38,
+      "rain": false
+    },
+    {
+      "cutIndex": 36,
+      "lineId": 24,
+      "speaker": "guto",
+      "start": 99.336,
+      "end": 101.7072,
+      "durationSec": 2.3712,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "irma"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.34,
+      "zoomEnd": 1.41,
+      "rain": false
+    },
+    {
+      "cutIndex": 37,
+      "lineId": 24,
+      "speaker": "guto",
+      "start": 101.7072,
+      "end": 103.896,
+      "durationSec": 2.1888,
+      "sceneId": "quarto",
+      "mood": "tense",
+      "cast": [
+        "irma"
+      ],
+      "expression": "triste",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.41,
+      "zoomEnd": 1.55,
+      "rain": false
+    },
+    {
+      "cutIndex": 38,
+      "lineId": 25,
+      "speaker": "guto",
+      "start": 103.896,
+      "end": 106.417,
+      "durationSec": 2.521,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "neutro",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.08,
+      "rain": false
+    },
+    {
+      "cutIndex": 39,
+      "lineId": 25,
+      "speaker": "guto",
+      "start": 106.417,
+      "end": 108.744,
+      "durationSec": 2.327,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.08,
+      "zoomEnd": 1.24,
+      "rain": false
+    },
+    {
+      "cutIndex": 40,
+      "lineId": 26,
+      "speaker": "guto",
+      "start": 108.744,
+      "end": 111.2275,
+      "durationSec": 2.4835,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "tensao",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.22,
+      "zoomEnd": 1.29,
+      "rain": false
+    },
+    {
+      "cutIndex": 41,
+      "lineId": 26,
+      "speaker": "guto",
+      "start": 111.2275,
+      "end": 113.52,
+      "durationSec": 2.2925,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto"
+      ],
+      "expression": "tensao",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.29,
+      "zoomEnd": 1.44,
+      "rain": false
+    },
+    {
+      "cutIndex": 42,
+      "lineId": 27,
+      "speaker": "guto",
+      "start": 113.52,
+      "end": 117.192,
+      "durationSec": 3.672,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "carinho",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.08,
+      "zoomEnd": 1.24,
+      "rain": false
+    },
+    {
+      "cutIndex": 43,
+      "lineId": 28,
+      "speaker": "irma",
+      "start": 117.192,
+      "end": 119.784,
+      "durationSec": 2.592,
+      "sceneId": "quarto",
+      "mood": "night",
+      "cast": [
+        "irma"
+      ],
+      "expression": "surpresa",
+      "starState": "apagada",
+      "prop": "none",
+      "zoomStart": 1.4,
+      "zoomEnd": 1.52,
+      "rain": false
+    },
+    {
+      "cutIndex": 44,
+      "lineId": 29,
+      "speaker": "guto",
+      "start": 119.784,
+      "end": 121.656,
+      "durationSec": 1.872,
+      "sceneId": "quarto",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "starState": "normal",
+      "prop": "none",
+      "zoomStart": 1.34,
+      "zoomEnd": 1.44,
+      "rain": false
+    },
+    {
+      "cutIndex": 45,
+      "lineId": 30,
+      "speaker": "guto",
+      "start": 121.656,
+      "end": 123.528,
+      "durationSec": 1.872,
+      "sceneId": "quarto",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.38,
+      "zoomEnd": 1.5,
+      "rain": false
+    },
+    {
+      "cutIndex": 46,
+      "lineId": 31,
+      "speaker": "guto",
+      "start": 123.528,
+      "end": 126.3485,
+      "durationSec": 2.8205,
+      "sceneId": "quarto",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "gigante",
+      "prop": "close_estrela",
+      "zoomStart": 1.22,
+      "zoomEnd": 1.33,
+      "rain": false
+    },
+    {
+      "cutIndex": 47,
+      "lineId": 31,
+      "speaker": "guto",
+      "start": 126.3485,
+      "end": 128.952,
+      "durationSec": 2.6035,
+      "sceneId": "quarto",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "gigante",
+      "prop": "close_estrela",
+      "zoomStart": 1.33,
+      "zoomEnd": 1.52,
+      "rain": false
+    },
+    {
+      "cutIndex": 48,
+      "lineId": 32,
+      "speaker": "guto",
+      "start": 128.952,
+      "end": 131.544,
+      "durationSec": 2.592,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.14,
+      "zoomEnd": 1.28,
+      "rain": false
+    },
+    {
+      "cutIndex": 49,
+      "lineId": 33,
+      "speaker": "guto",
+      "start": 131.544,
+      "end": 135.408,
+      "durationSec": 3.864,
+      "sceneId": "quarto",
+      "mood": "warm",
+      "cast": [
+        "guto",
+        "irma"
+      ],
+      "expression": "feliz",
+      "starState": "acesa",
+      "prop": "none",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.18,
+      "rain": false
+    },
+    {
+      "cutIndex": 50,
+      "lineId": 34,
+      "speaker": "guto",
+      "start": 135.408,
+      "end": 137.304,
+      "durationSec": 1.896,
+      "sceneId": "sala",
+      "mood": "warm",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "starState": "acesa",
+      "prop": "close_estrela",
+      "zoomStart": 1.0,
+      "zoomEnd": 1.0,
+      "rain": false
+    }
+  ],
+  "stats": {
+    "lines": 34,
+    "cuts": 50,
+    "avgCutSec": 2.746
+  }
+}
