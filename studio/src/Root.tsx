@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import provaManifest from "../public/prova/prova-manifest.json";
 import smokeManifest from "../public/smoke/audio-manifest.json";
+import { KitShowcase } from "./compositions/KitShowcase";
 import { ProvaFase2, type ProvaSegment } from "./compositions/ProvaFase2";
 import { TechSmokeTest } from "./compositions/TechSmokeTest";
 import { AudioManifestSchema } from "./schema/episode";
@@ -45,6 +46,14 @@ export const RemotionRoot: React.FC = () => {
           audio: parsedProvaAudio,
           segments: provaSegments,
         }}
+      />
+      <Composition
+        id="KitShowcase"
+        component={KitShowcase}
+        durationInFrames={60}
+        fps={FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );
