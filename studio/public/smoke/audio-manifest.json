@@ -1,0 +1,192 @@
+{
+  "text": "Nesta casa, toda promessa quebrada apaga a estrela.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "audioFile": "master.wav",
+  "durationSec": 3.768,
+  "sampleRate": 48000,
+  "channels": 1,
+  "words": [
+    {
+      "text": "Nesta",
+      "start": 0.05,
+      "end": 0.4625
+    },
+    {
+      "text": "casa",
+      "start": 0.4625,
+      "end": 0.8875
+    },
+    {
+      "text": "toda",
+      "start": 1.1,
+      "end": 1.3375
+    },
+    {
+      "text": "promessa",
+      "start": 1.3375,
+      "end": 1.75
+    },
+    {
+      "text": "quebrada",
+      "start": 1.75,
+      "end": 2.425
+    },
+    {
+      "text": "apaga",
+      "start": 2.425,
+      "end": 2.85
+    },
+    {
+      "text": "a",
+      "start": 2.85,
+      "end": 2.875
+    },
+    {
+      "text": "estrela",
+      "start": 2.875,
+      "end": 3.4
+    }
+  ],
+  "visemes": [
+    {
+      "start": 0.0,
+      "end": 0.04,
+      "value": "X"
+    },
+    {
+      "start": 0.04,
+      "end": 0.12,
+      "value": "B"
+    },
+    {
+      "start": 0.12,
+      "end": 0.21,
+      "value": "A"
+    },
+    {
+      "start": 0.21,
+      "end": 0.28,
+      "value": "C"
+    },
+    {
+      "start": 0.28,
+      "end": 0.35,
+      "value": "B"
+    },
+    {
+      "start": 0.35,
+      "end": 0.7,
+      "value": "C"
+    },
+    {
+      "start": 0.7,
+      "end": 0.77,
+      "value": "E"
+    },
+    {
+      "start": 0.77,
+      "end": 0.98,
+      "value": "B"
+    },
+    {
+      "start": 0.98,
+      "end": 1.1,
+      "value": "X"
+    },
+    {
+      "start": 1.1,
+      "end": 1.17,
+      "value": "B"
+    },
+    {
+      "start": 1.17,
+      "end": 1.23,
+      "value": "E"
+    },
+    {
+      "start": 1.23,
+      "end": 1.3,
+      "value": "H"
+    },
+    {
+      "start": 1.3,
+      "end": 1.38,
+      "value": "A"
+    },
+    {
+      "start": 1.38,
+      "end": 1.43,
+      "value": "F"
+    },
+    {
+      "start": 1.43,
+      "end": 1.48,
+      "value": "B"
+    },
+    {
+      "start": 1.48,
+      "end": 1.56,
+      "value": "A"
+    },
+    {
+      "start": 1.56,
+      "end": 1.63,
+      "value": "C"
+    },
+    {
+      "start": 1.63,
+      "end": 1.83,
+      "value": "B"
+    },
+    {
+      "start": 1.83,
+      "end": 1.91,
+      "value": "A"
+    },
+    {
+      "start": 1.91,
+      "end": 2.1,
+      "value": "C"
+    },
+    {
+      "start": 2.1,
+      "end": 2.2,
+      "value": "A"
+    },
+    {
+      "start": 2.2,
+      "end": 2.48,
+      "value": "C"
+    },
+    {
+      "start": 2.48,
+      "end": 2.62,
+      "value": "D"
+    },
+    {
+      "start": 2.62,
+      "end": 2.69,
+      "value": "C"
+    },
+    {
+      "start": 2.69,
+      "end": 2.81,
+      "value": "A"
+    },
+    {
+      "start": 2.81,
+      "end": 2.92,
+      "value": "C"
+    },
+    {
+      "start": 2.92,
+      "end": 3.48,
+      "value": "B"
+    },
+    {
+      "start": 3.48,
+      "end": 3.76,
+      "value": "X"
+    }
+  ]
+}

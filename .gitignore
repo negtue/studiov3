@@ -22,3 +22,8 @@ guto/piloto/build/frames/
 guto/piloto/build/clipes/
 estudo-tiktok/tmp_aberturas/
 estudo-tiktok/tmp_finais/
+
+# Studio v4 (Remotion + ferramentas locais)
+studio/node_modules/
+studio/out/
+studio/tools/rhubarb/
