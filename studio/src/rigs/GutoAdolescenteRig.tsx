@@ -163,7 +163,7 @@ export const GutoAdolescenteRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -364) rotate(${m.headNodDeg})`}>
+          <g transform={`translate(0 -342) rotate(${m.headNodDeg}) scale(0.84)`}>
             <ellipse cx="-118" cy="14" rx="19" ry="28" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5.2} />
             <ellipse cx="118" cy="14" rx="19" ry="28" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5.2} />
             <path

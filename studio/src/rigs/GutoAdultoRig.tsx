@@ -162,7 +162,7 @@ export const GutoAdultoRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -392) rotate(${m.headNodDeg})`}>
+          <g transform={`translate(0 -366) rotate(${m.headNodDeg}) scale(0.80)`}>
             <ellipse cx="-122" cy="12" rx="20" ry="30" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5.2} />
             <ellipse cx="122" cy="12" rx="20" ry="30" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5.2} />
             <path

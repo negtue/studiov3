@@ -129,7 +129,7 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -386) rotate(${m.headNodDeg})`}>
+          <g transform={`translate(0 -360) rotate(${m.headNodDeg}) scale(0.80)`}>
             {/* Top Silver Bun (fits neatly below viewBox top y=80) */}
             <circle cx="0" cy="-142" r="46" fill={HAIR_WHITE} stroke={INK} strokeWidth={5.6} />
 

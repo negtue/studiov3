@@ -142,8 +142,8 @@ export const KitShowcase: React.FC = () => {
               >
                 <div style={{ width: 260, height: 400 }}>
                   <Rig
-                    view="3q"
-                    expression="carinho"
+                    view="frontal"
+                    expression="feliz"
                     viseme="X"
                     pose="stand"
                     gesture="none"

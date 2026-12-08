@@ -264,7 +264,7 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
 
           {/* Cabeça (~38% da altura total) */}
           <g
-            transform={`translate(${is3q ? -5 : 0} ${-304 + headNod}) rotate(${headTilt.toFixed(2)})`}
+            transform={`translate(0 ${-288 + headNod}) rotate(${headTilt.toFixed(2)}) scale(0.86)`}
           >
             <ellipse
               cx={-126}

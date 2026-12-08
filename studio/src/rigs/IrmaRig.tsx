@@ -163,7 +163,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -322) rotate(${m.headNodDeg})`}>
+          <g transform={`translate(0 -304) rotate(${m.headNodDeg}) scale(0.86)`}>
             {/* Side Pigtail Buns + Yellow Bows */}
             <circle cx="-126" cy="-58" r="32" fill={HAIR} stroke={INK} strokeWidth={5.2} />
             <circle cx="126" cy="-58" r="32" fill={HAIR} stroke={INK} strokeWidth={5.2} />

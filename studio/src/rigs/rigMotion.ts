@@ -75,7 +75,7 @@ export function computeRigMotion({
       break;
   }
 
-  const faceShiftX = view === "perfil" ? 24 : view === "3q" ? 11 : 0;
+  const faceShiftX = view === "perfil" ? 18 : view === "3q" ? 6 : 0;
   const headNodDeg =
     expression === "triste" || expression === "culpa"
       ? 5

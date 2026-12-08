@@ -52,7 +52,7 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
   if (expression === "tensao") {
     headTilt = -2.0;
   } else if (expression === "carinho") {
-    headTilt = 2.2;
+    headTilt = 0;
   } else if (expression === "triste" || expression === "culpa") {
     headNod = 5;
   }
@@ -220,7 +220,7 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
 
           {/* Cabeça (~29% da altura) */}
           <g
-            transform={`translate(${is3q ? -4 : 0} ${-356 + headNod}) rotate(${headTilt.toFixed(2)})`}
+            transform={`translate(0 ${-332 + headNod}) rotate(${headTilt.toFixed(2)}) scale(0.80)`}
           >
             <circle cx={0} cy={-146} r={42} fill="#3A251B" stroke={INK} strokeWidth={5.5} />
             <path
