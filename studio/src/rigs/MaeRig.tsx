@@ -264,8 +264,8 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               expression={expression}
               lookAt={lookAt}
               leftX={is3q ? -40 : -46}
-              rightX={is3q ? 36 : 46}
-              scaleRight={is3q ? 0.86 : 1}
+              rightX={is3q ? 38 : 46}
+              scaleRight={1}
             />
 
             <ellipse

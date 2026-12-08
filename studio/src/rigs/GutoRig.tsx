@@ -302,8 +302,8 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
               expression={expression}
               lookAt={lookAt}
               leftX={is3q ? -40 : -48}
-              rightX={is3q ? 34 : 48}
-              scaleRight={is3q ? 0.85 : 1}
+              rightX={is3q ? 36 : 48}
+              scaleRight={1}
             />
 
             <ellipse
