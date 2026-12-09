@@ -6,9 +6,13 @@ export interface RigMotion {
   leanDeg: number;
   leftLegDeg: number;
   rightLegDeg: number;
+  leftKneeDeg: number;
+  rightKneeDeg: number;
   leftArmDeg: number;
   rightArmDeg: number;
   headNodDeg: number;
+  /** Mesmo aceno em pixels (para a Irma, que translada a cabeça em vez de girar). */
+  headNodPx: number;
   faceShiftX: number;
   bodyFlip: 1 | -1;
   crouchY: number;
@@ -75,13 +79,15 @@ export function computeRigMotion({
       break;
   }
 
-  const faceShiftX = view === "perfil" ? 18 : view === "3q" ? 6 : 0;
+  const faceShiftX = view === "3q" ? 6 : 0;
   const headNodDeg =
     expression === "triste" || expression === "culpa"
       ? 5
       : expression === "surpresa" || expression === "medo"
         ? -4
         : Math.sin(frame * 0.05) * 1.4;
+  // A Irma translada a cabeça em px; os demais rigs giram em graus.
+  const headNodPx = headNodDeg * 0.8;
 
   const leanDeg =
     gesture === "corre"
@@ -96,9 +102,13 @@ export function computeRigMotion({
     leanDeg,
     leftLegDeg: walkSin * 18,
     rightLegDeg: -walkSin * 18,
+    // Joelho dobra quando a perna balança para trás (mesma regra do GutoRig).
+    leftKneeDeg: Math.max(0, -walkSin) * -28,
+    rightKneeDeg: Math.max(0, walkSin) * -28,
     leftArmDeg,
     rightArmDeg,
     headNodDeg,
+    headNodPx,
     faceShiftX,
     bodyFlip: 1,
     crouchY,

@@ -20,6 +20,24 @@ function starPath(cx: number, cy: number, re: number, ri: number): string {
   return `M ${pts.join(" L ")} Z`;
 }
 
+// Gestos que este rig desenha (os demais caem no neutro e avisam uma vez em dev).
+const HANDLED_GESTURES = new Set([
+  "none",
+  "aponta",
+  "abre",
+  "maos-rosto",
+  "maos-peito",
+  "ombros-caidos",
+  "recolhido",
+  "comemora",
+  "mao-estrela",
+  "acolhe",
+  "segura",
+  "corre",
+  "ouvinte",
+]);
+const warnedGestures = new Set<string>();
+
 /**
  * Rig R1 do Guto (9 anos) — Grade proporcional infantil (~2,6 cabeças):
  * - Cabeça ~38%, tronco compacto ~26% (mais estreito que a cabeça), pernas firmes ~32%.
@@ -84,6 +102,39 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
     elbowL = -26;
     armR = -22;
     elbowR = 48;
+  } else if (gesture === "segura") {
+    // Segura algo na frente do corpo: braços voltados para dentro, mãos se
+    // encontram no centro da barriga (cotovelos dobram para dentro).
+    armL = -20;
+    elbowL = -58;
+    armR = 20;
+    elbowR = 58;
+  } else if (gesture === "corre") {
+    // Corrida: braços dobrados bombeando em oposição às pernas.
+    const pump = Math.sin(frame * 0.55) * 12;
+    armL = 22 + pump;
+    elbowL = -60;
+    armR = -22 - pump;
+    elbowR = 60;
+  } else if (gesture === "maos-peito") {
+    // Mãos no peito (promessa/sinceridade): mãos se encontram no peito.
+    armL = 40;
+    elbowL = -95;
+    armR = -40;
+    elbowR = 95;
+  } else if (gesture === "ouvinte") {
+    // Ouvinte: braços relaxados, cabeça levemente inclinada para quem fala.
+    armL = 8;
+    elbowL = -10;
+    armR = -8;
+    elbowR = 10;
+    headTilt = 4;
+    headNod = 2;
+  }
+
+  if (!HANDLED_GESTURES.has(gesture) && !warnedGestures.has(gesture)) {
+    warnedGestures.add(gesture);
+    console.warn(`[GutoRig] gesto sem desenho dedicado (usa neutro): ${gesture}`);
   }
 
   if (expression === "culpa" || expression === "triste") {
@@ -102,22 +153,35 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
   if (acting?.headTiltDeg !== undefined) headTilt = acting.headTiltDeg;
   if (acting?.headNodPx !== undefined) headNod = acting.headNodPx;
 
-  const leanDeg = acting?.leanDeg ?? 0;
+  let leanDeg = acting?.leanDeg ?? 0;
+  // Corrida inclina o corpo para frente (salvo override de acting).
+  if (gesture === "corre" && acting?.leanDeg === undefined) leanDeg = 7;
   const shoulderDropPx = acting?.shoulderDropPx ?? 0;
   const headTurnX = acting?.headTurnX ?? 0;
   const legSwingDeg = acting?.legSwingDeg ?? 0;
-  const sitFront = pose === "sit" && acting?.sitFacing === "front";
+  const sitFront = pose === "sit"; // "side" não existe mais no schema: todo sentar é frontal.
 
-  const walkPhase = pose === "walk" ? Math.sin(frame * 0.35) : 0;
-  const legL = pose === "sit" ? 76 : pose === "walk" ? walkPhase * 22 : 0;
-  const kneeL = pose === "sit" ? -86 : pose === "walk" ? Math.max(0, -walkPhase) * -28 : 0;
-  const legR = pose === "sit" ? 70 : pose === "walk" ? -walkPhase * 22 : 0;
-  const kneeR = pose === "sit" ? -82 : pose === "walk" ? Math.max(0, walkPhase) * -28 : 0;
+  const walkFreq = gesture === "corre" ? 0.55 : 0.35;
+  const isMoving = pose === "walk" || gesture === "corre";
+  const walkPhase = isMoving ? Math.sin(frame * walkFreq) : 0;
+  const stride = gesture === "corre" ? 30 : 22;
+  const kneeBend = gesture === "corre" ? -38 : -28;
+  const legL = pose === "sit" ? 76 : isMoving ? walkPhase * stride : 0;
+  const kneeL = pose === "sit" ? -86 : isMoving ? Math.max(0, -walkPhase) * kneeBend : 0;
+  const legR = pose === "sit" ? 70 : isMoving ? -walkPhase * stride : 0;
+  const kneeR = pose === "sit" ? -82 : isMoving ? Math.max(0, walkPhase) * kneeBend : 0;
   const defaultBodyDy =
-    pose === "sit" ? -44 : pose === "walk" ? -Math.abs(Math.cos(frame * 0.35)) * 5 : 0;
+    pose === "sit"
+      ? -44
+      : isMoving
+        ? -Math.abs(Math.cos(frame * walkFreq)) * (gesture === "corre" ? 9 : 5)
+        : 0;
   const bodyDy = acting?.bodyDyPx ?? defaultBodyDy;
 
-  const glow = acting?.starGlow;
+  // Precedência da estrela: `acting.starGlow` (0..1) é a única fonte quando
+  // definido; `propState` só vale quando não há acting (caso do piloto).
+  // A cena-teste passa starGlow sempre, então não passa propState.
+  const glow = acting?.starGlow !== undefined ? Math.max(0, Math.min(1, acting.starGlow)) : undefined;
   const starFill =
     glow !== undefined
       ? mixHexColor("#9A948C", "#F4C95D", glow)
@@ -154,19 +218,24 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
       {!acting?.hideContactShadow ? (
         <ContactShadow cx={300} cy={908} width={185} />
       ) : null}
-      <g transform={`translate(300 ${675 + bodyDy + breatheY})`}>
+      <g transform={`translate(300 ${675 + bodyDy})`}>
         {sitFront ? (
           <>
-            {/* Perna esquerda sentada na beira da cama (perspectiva frontal/3q) */}
-            <g transform={`translate(-32 4) rotate(${(7 + legSwingDeg * 0.2).toFixed(2)})`}>
+            {/* Perna esquerda sentada na beira da cama (perspectiva frontal/3q).
+                A coxa aponta para o espectador, então é desenhada encurtada
+                (foreshortening) e inclinada para fora; a canela pende vertical.
+                Os ângulos legL/kneeL (76°/-86°) são sagitais e NÃO podem ser
+                aplicados como rotação no plano frontal — girar 76° aqui cruzaria
+                as coxas no centro do corpo. */}
+            <g transform={`translate(-32 4) rotate(${(30 + legSwingDeg * 0.2).toFixed(2)})`}>
               <path
-                d="M -20 0 L 18 0 L 17 52 L -19 52 Z"
+                d="M -20 0 L 18 0 L 17 48 L -19 48 Z"
                 fill="#2B3A4A"
                 stroke={INK}
                 strokeWidth={5.5}
                 strokeLinejoin="round"
               />
-              <g transform={`translate(-1 48) rotate(${legSwingDeg.toFixed(2)})`}>
+              <g transform={`translate(-1 44) rotate(${(-30 + legSwingDeg).toFixed(2)})`}>
                 <path
                   d="M -17 -6 L -15 96 L 15 96 L 16 -6 Z"
                   fill="#2B3A4A"
@@ -201,15 +270,15 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
             </g>
 
             {/* Perna direita sentada na beira da cama */}
-            <g transform={`translate(32 4) rotate(${(-7 - legSwingDeg * 0.2).toFixed(2)})`}>
+            <g transform={`translate(32 4) rotate(${(-30 - legSwingDeg * 0.2).toFixed(2)})`}>
               <path
-                d="M -18 0 L 20 0 L 19 52 L -17 52 Z"
+                d="M -18 0 L 20 0 L 19 48 L -17 48 Z"
                 fill="#2B3A4A"
                 stroke={INK}
                 strokeWidth={5.5}
                 strokeLinejoin="round"
               />
-              <g transform={`translate(1 48) rotate(${(-legSwingDeg * 0.8).toFixed(2)})`}>
+              <g transform={`translate(1 44) rotate(${(30 - legSwingDeg * 0.8).toFixed(2)})`}>
                 <path
                   d="M -16 -6 L -15 96 L 15 96 L 17 -6 Z"
                   fill="#2B3A4A"
@@ -319,8 +388,8 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
           </>
         )}
 
-        {/* Tronco compacto + braços contínuos */}
-        <g transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${shoulderDropPx.toFixed(2)})`}>
+        {/* Tronco compacto + braços contínuos (a respiração move só o tronco; as pernas ficam plantadas) */}
+        <g transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${(shoulderDropPx + breatheY).toFixed(2)})`}>
           {/* Braço esquerdo */}
           <g transform={`translate(-68 -148) rotate(${armL.toFixed(2)})`}>
             <path

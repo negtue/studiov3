@@ -87,7 +87,10 @@ function buildSmartChunks(
   }
   if (current.length > 0) groups.push(current);
 
-  // Equilibra frases de 4 palavras seguidas (ex.: 3+1 -> 2+2) dentro do mesmo corte e sem pausa interna grande
+  // Equilibra frases de 4 palavras seguidas (ex.: 3+1 -> 2+2) dentro do mesmo corte e sem pausa interna grande.
+  // Não move palavra de função (conjunção/preposição/artigo): mover o "e" deixaria
+  // um chunk começando com conjunção ("e fiquei") e quebraria a frase ("da cama" / "e fiquei").
+  const FUNCTION_WORD = /^(e|ou|mas|que|se|de|da|do|das|dos|na|no|nas|nos|em|com|por|para|a|o|os|as|um|uma|uns|umas)$/i;
   for (let g = 0; g < groups.length - 1; g++) {
     const a = groups[g];
     const b = groups[g + 1];
@@ -96,7 +99,7 @@ function buildSmartChunks(
       const cutA = cutIndexForTime(a[2].start, cutBoundaries);
       const cutB = cutIndexForTime(b[0].start, cutBoundaries);
       const bStartsUpper = /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(b[0].text);
-      if (cutA === cutB && gapBetween < 0.16 && !bStartsUpper) {
+      if (cutA === cutB && gapBetween < 0.16 && !bStartsUpper && !FUNCTION_WORD.test(a[2].text)) {
         const moved = a.pop()!;
         b.unshift(moved);
       }
@@ -159,7 +162,7 @@ export const Subtitles: React.FC<SubtitlesProps> = ({
         position: "absolute",
         left: 72,
         right: 72,
-        bottom: 350, // y_max <= 1570 em 1920px (acima da zona UI de 320 px)
+        bottom: 358, // caixa termina em y=1562; com traço/sombra/escala o fundo visual chega a ~1569 (limite seguro y<=1580)
         display: "flex",
         justifyContent: "center",
         flexWrap: "wrap",

@@ -18,6 +18,8 @@ const TEE = "#F4C95D";
 const SHORTS = "#2A4D69";
 const CHEEK = "#D97A6C";
 
+const warnedIrmaGestures = new Set<string>();
+
 /**
  * Irmã do Guto — Child proportion (~2.6 heads tall).
  * Terracotta dress/pinafore (#E88D67), yellow tee & hair bows (#F4C95D), navy shorts (#2A4D69).
@@ -34,8 +36,9 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
   acting,
 }) => {
   const m = computeRigMotion({ frame, pose, gesture, view, expression });
-  const sitFront = pose === "sit" && acting?.sitFacing === "front";
-  const bodyDy = acting?.bodyDyPx ?? (sitFront ? -42 : m.crouchY);
+  const is3q = view === "3q";
+  const sitFront = pose === "sit"; // "side" não existe mais no schema: todo sentar é frontal.
+  const bodyDy = acting?.bodyDyPx ?? (sitFront ? -88 : m.crouchY);
   const groundY = 760 + bodyDy + (sitFront ? 0 : m.bobY);
 
   let armL = m.leftArmDeg;
@@ -55,6 +58,12 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
     elbowR = 56;
   }
 
+  // Gestos sem desenho dedicado neste rig (antes ignorados em silêncio).
+  if ((gesture === "mao-estrela" || gesture === "acolhe") && !warnedIrmaGestures.has(gesture)) {
+    warnedIrmaGestures.add(gesture);
+    console.warn(`[IrmaRig] gesto sem desenho dedicado (usa neutro): ${gesture}`);
+  }
+
   if (acting?.armLDeg !== undefined) armL = acting.armLDeg;
   if (acting?.elbowLDeg !== undefined) elbowL = acting.elbowLDeg;
   if (acting?.armRDeg !== undefined) armR = acting.armRDeg;
@@ -63,11 +72,17 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
   const leanDeg = acting?.leanDeg ?? m.leanDeg;
   const shoulderDropPx = acting?.shoulderDropPx ?? m.shoulderDropY;
   const headTiltDeg = acting?.headTiltDeg ?? 0;
-  const headNodPx = acting?.headNodPx ?? m.headNodDeg * 0.8;
+  const headNodPx = acting?.headNodPx ?? m.headNodPx;
   const headTurnX = acting?.headTurnX ?? 0;
   const legSwingDeg = acting?.legSwingDeg ?? 0;
+  // Braço esquerdo na frente depende do gesto/pose, não de `acting` existir:
+  // antes o mesmo gesto desenhava diferente na cena-teste (com acting) e no piloto (sem acting).
   const leftArmFront =
-    acting !== undefined || gesture === "maos-peito" || gesture === "recolhido" || gesture === "ouvinte";
+    pose === "sit" ||
+    gesture === "maos-peito" ||
+    gesture === "recolhido" ||
+    gesture === "ouvinte" ||
+    gesture === "acolhe";
 
   const leftArmNode = (
     <g transform={`translate(-58 -148) rotate(${armL.toFixed(2)})`}>
@@ -105,19 +120,21 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
       {!acting?.hideContactShadow ? (
         <ContactShadow width={190} cx={300} cy={890} />
       ) : null}
-      <g transform={`translate(300 ${(groundY + (sitFront ? m.breatheY * 0.6 : 0)).toFixed(2)})`}>
+      <g transform={`translate(300 ${groundY.toFixed(2)})`}>
         {sitFront ? (
           <>
-            {/* Left Leg seated on bed edge */}
-            <g transform={`translate(-28 -10) rotate(${(6 + legSwingDeg * 0.2).toFixed(2)})`}>
+            {/* Left Leg seated on bed edge — foreshortened thigh (see GutoRig note:
+                the 76° sit angle is sagittal and must not be applied as a
+                frontal-plane rotation), vertical shin hanging from the knee. */}
+            <g transform={`translate(-28 -10) rotate(${(30 + legSwingDeg * 0.2).toFixed(2)})`}>
               <path
-                d="M -17 0 L 16 0 L 15 48 L -16 48 Z"
+                d="M -17 0 L 16 0 L 15 46 L -16 46 Z"
                 fill={SHORTS}
                 stroke={INK}
                 strokeWidth={5.2}
                 strokeLinejoin="round"
               />
-              <g transform={`translate(0 44) rotate(${legSwingDeg.toFixed(2)})`}>
+              <g transform={`translate(0 42) rotate(${(-30 + legSwingDeg).toFixed(2)})`}>
                 <path
                   d="M -15 -6 L -14 88 L 13 88 L 14 -6 Z"
                   fill={SHORTS}
@@ -152,15 +169,15 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
             </g>
 
             {/* Right Leg seated on bed edge */}
-            <g transform={`translate(28 -10) rotate(${(-6 - legSwingDeg * 0.2).toFixed(2)})`}>
+            <g transform={`translate(28 -10) rotate(${(-30 - legSwingDeg * 0.2).toFixed(2)})`}>
               <path
-                d="M -16 0 L 17 0 L 16 48 L -15 48 Z"
+                d="M -16 0 L 17 0 L 16 46 L -15 46 Z"
                 fill={SHORTS}
                 stroke={INK}
                 strokeWidth={5.2}
                 strokeLinejoin="round"
               />
-              <g transform={`translate(0 44) rotate(${(-legSwingDeg * 0.8).toFixed(2)})`}>
+              <g transform={`translate(0 42) rotate(${(30 - legSwingDeg * 0.8).toFixed(2)})`}>
                 <path
                   d="M -14 -6 L -13 88 L 14 88 L 15 -6 Z"
                   fill={SHORTS}
@@ -196,65 +213,83 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
           </>
         ) : (
           <>
-            {/* Left Leg */}
+            {/* Left Leg (coxa + joelho articulado + canela, como no GutoRig) */}
             <g transform={`translate(-26 -14) rotate(${m.leftLegDeg})`}>
               <path
-                d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
+                d="M -16 0 L 16 0 L 15 60 L -15 60 Z"
                 fill={SHORTS}
                 stroke={INK}
                 strokeWidth={5.2}
                 strokeLinejoin="round"
               />
-              <g transform="translate(-2 124)">
+              <g transform={`translate(0 58) rotate(${m.leftKneeDeg})`}>
                 <path
-                  d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
-                  fill={DRESS}
+                  d="M -15 -8 L -14 56 L 13 56 L 14 -8"
+                  fill={SHORTS}
                   stroke={INK}
-                  strokeWidth={4.8}
+                  strokeWidth={5.2}
                   strokeLinejoin="round"
                 />
-                <path
-                  d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
-                  fill="#FFFDF8"
-                  stroke={INK}
-                  strokeWidth={3.6}
-                  strokeLinejoin="round"
-                />
+                <g transform="translate(-2 64)">
+                  <path
+                    d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                    fill={DRESS}
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.6}
+                    strokeLinejoin="round"
+                  />
+                </g>
               </g>
             </g>
 
             {/* Right Leg */}
             <g transform={`translate(26 -14) rotate(${m.rightLegDeg})`}>
               <path
-                d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
+                d="M -16 0 L 16 0 L 15 60 L -15 60 Z"
                 fill={SHORTS}
                 stroke={INK}
                 strokeWidth={5.2}
                 strokeLinejoin="round"
               />
-              <g transform="translate(2 124)">
+              <g transform={`translate(0 58) rotate(${m.rightKneeDeg})`}>
                 <path
-                  d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
-                  fill={DRESS}
+                  d="M -15 -8 L -14 56 L 13 56 L 14 -8"
+                  fill={SHORTS}
                   stroke={INK}
-                  strokeWidth={4.8}
+                  strokeWidth={5.2}
                   strokeLinejoin="round"
                 />
-                <path
-                  d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
-                  fill="#FFFDF8"
-                  stroke={INK}
-                  strokeWidth={3.6}
-                  strokeLinejoin="round"
-                />
+                <g transform="translate(2 64)">
+                  <path
+                    d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                    fill={DRESS}
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.6}
+                    strokeLinejoin="round"
+                  />
+                </g>
               </g>
             </g>
           </>
         )}
 
-        {/* Arms + Torso */}
+        {/* Arms + Torso (a respiração move só o tronco; as pernas ficam plantadas) */}
         <g
-          transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${((sitFront ? 0 : m.breatheY) + shoulderDropPx).toFixed(2)})`}
+          transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${(m.breatheY + shoulderDropPx).toFixed(2)})`}
         >
           {!leftArmFront ? leftArmNode : null}
 
@@ -307,9 +342,9 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
             <circle cx="-102" cy="-50" r="11" fill={TEE} stroke={INK} strokeWidth={3.8} />
             <circle cx="102" cy="-50" r="11" fill={TEE} stroke={INK} strokeWidth={3.8} />
 
-            {/* Ears */}
+            {/* Ears (a orelha distante é menor no 3/4, como no GutoRig) */}
             <ellipse cx="-116" cy="14" rx="18" ry="26" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5} />
-            <ellipse cx="116" cy="14" rx="18" ry="26" fill={SKIN_SHADOW} stroke={INK} strokeWidth={5} />
+            <ellipse cx={is3q ? 106 : 116} cy="14" rx={is3q ? 12 : 18} ry={is3q ? 21 : 26} fill={SKIN_SHADOW} stroke={INK} strokeWidth={5} />
 
             {/* Head Contour */}
             <path
@@ -322,7 +357,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
 
             {/* Cheeks & Freckles */}
             <ellipse cx={-66 + (m.faceShiftX + headTurnX) * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
-            <ellipse cx={66 + (m.faceShiftX + headTurnX) * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
+            <ellipse cx={(is3q ? 58 : 66) + (m.faceShiftX + headTurnX) * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
             <circle cx={-74 + (m.faceShiftX + headTurnX) * 0.4} cy="28" r="2.6" fill={SKIN_SHADOW} />
             <circle cx={-62 + (m.faceShiftX + headTurnX) * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
             <circle cx={62 + (m.faceShiftX + headTurnX) * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
@@ -334,8 +369,8 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
                 blink={blink}
                 expression={expression}
                 lookAt={lookAt}
-                leftX={-48}
-                rightX={48}
+                leftX={is3q ? -40 : -48}
+                rightX={is3q ? 36 : 48}
                 y={-8}
                 scaleRight={1}
                 eyelidClose={acting?.eyelidClose}
@@ -353,17 +388,17 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
               {/* Eyebrows rendered AFTER bangs so always visible */}
               <Eyebrows
                 expression={expression}
-                leftX={-48}
-                rightX={48}
+                leftX={is3q ? -40 : -48}
+                rightX={is3q ? 34 : 48}
                 baseY={-60}
                 strokeWidth={6.8}
                 liftPx={acting?.browLiftPx}
               />
-              <ellipse cx="0" cy="30" rx="9" ry="6" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
+              <ellipse cx={is3q ? -6 : 0} cy="30" rx="9" ry="6" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
               <MouthViseme
                 viseme={viseme}
                 expression={expression}
-                x={0}
+                x={is3q ? -5 : 0}
                 y={68}
                 jawDropPx={acting?.jawDropPx}
                 softMouth={acting?.softMouth}

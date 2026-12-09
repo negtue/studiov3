@@ -55,6 +55,7 @@ export const Eyes: React.FC<{
   const ly = Math.max(-7, Math.min(7, lookAt?.y ?? 0));
   const ec =
     eyelidClose !== undefined ? Math.max(0, Math.min(1, eyelidClose)) : undefined;
+  const ps = Math.max(0.5, Math.min(1.6, pupilScale));
   const isClosed = blink || (ec !== undefined && ec >= 0.85);
   const eyeScaleY =
     ec !== undefined
@@ -121,7 +122,7 @@ export const Eyes: React.FC<{
               />
               {!isClosed ? (
                 <g
-                  transform={`translate(${lx} ${ly}) scale(${pupilScale.toFixed(3)})`}
+                  transform={`translate(${lx} ${ly}) scale(${ps.toFixed(3)})`}
                 >
                   <circle cx={0} cy={2} r={19} fill="#3A251B" />
                   <circle cx={0} cy={2} r={10.5} fill={INK} />
@@ -270,36 +271,48 @@ export const MouthViseme: React.FC<{
         );
 
       case "A":
+        // Vogal aberta ("ah") — a boca mais aberta do conjunto Preston Blair.
+        // Antes era desenhada fechada (linha/curva) em todas as expressões,
+        // o que matava a abertura do lip-sync justamente no visema mais frequente.
         if (neg) {
           return (
-            <path
-              d="M -23 5 Q 0 -1 23 5"
-              fill="none"
-              stroke={INK}
-              strokeWidth={6.4}
-              strokeLinecap="round"
-            />
+            <g>
+              <path
+                d="M -26 2 Q 0 -4 26 2 Q 0 24 -26 2 Z"
+                fill="#59221F"
+                stroke={INK}
+                strokeWidth={4.5}
+                strokeLinejoin="round"
+              />
+              <path d="M -13 10 Q 0 5 13 10 Q 0 16 -13 10 Z" fill="#E07A7A" />
+            </g>
           );
         }
         if (expression === "feliz" || expression === "carinho") {
           return (
-            <path
-              d="M -24 1 Q 0 10 24 1"
-              fill="none"
-              stroke={INK}
-              strokeWidth={6.4}
-              strokeLinecap="round"
-            />
+            <g>
+              <path
+                d="M -30 -2 Q 0 14 30 -2 Q 0 32 -30 -2 Z"
+                fill="#59221F"
+                stroke={INK}
+                strokeWidth={4.5}
+                strokeLinejoin="round"
+              />
+              <path d="M -16 12 Q 0 5 16 12 Q 0 20 -16 12 Z" fill="#E07A7A" />
+            </g>
           );
         }
         return (
-          <path
-            d="M -22 3 L 22 3"
-            fill="none"
-            stroke={INK}
-            strokeWidth={6.4}
-            strokeLinecap="round"
-          />
+          <g>
+            <path
+              d="M -30 -4 Q 0 34 30 -4 Z"
+              fill="#59221F"
+              stroke={INK}
+              strokeWidth={4.5}
+              strokeLinejoin="round"
+            />
+            <path d="M -15 13 Q 0 6 15 13 Q 0 21 -15 13 Z" fill="#E07A7A" />
+          </g>
         );
 
       case "B":
@@ -465,7 +478,7 @@ export const CartoonHand: React.FC<{
       strokeLinejoin="round"
     />
     <path
-      d="M 0 17 Q 2 8 2 4 M 8 15 Q 10 7 9 2"
+      d="M -7 16 Q -6 8 -6 3 M 0 17 Q 2 8 2 4 M 8 15 Q 10 7 9 2"
       fill="none"
       stroke={INK}
       strokeWidth={2.8}

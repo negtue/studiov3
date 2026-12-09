@@ -30,7 +30,12 @@ export const ExpressionSchema = z.enum([
 ]);
 export type Expression = z.infer<typeof ExpressionSchema>;
 
-export const CharacterViewSchema = z.enum(["frontal", "3q", "perfil"]);
+/**
+ * Vistas implementadas nos rigs. "perfil" foi removido do contrato: estava
+ * declarado mas nenhum rig o implementava (caía em frontal). Se um dia for
+ * desenhado, volta aqui junto com a implementação.
+ */
+export const CharacterViewSchema = z.enum(["frontal", "3q"]);
 export type CharacterView = z.infer<typeof CharacterViewSchema>;
 
 export interface CharacterActingOverrides {
@@ -49,7 +54,8 @@ export interface CharacterActingOverrides {
   jawDropPx?: number;
   pupilScale?: number;
   softMouth?: boolean;
-  sitFacing?: "side" | "front";
+  /** Só "front" é suportado: sentar de lado não tem desenho dedicado. */
+  sitFacing?: "front";
   legSwingDeg?: number;
   starGlow?: number;
   hideContactShadow?: boolean;
@@ -59,7 +65,7 @@ export interface CharacterRigProps {
   view: CharacterView;
   expression: Expression;
   viseme: Viseme;
-  pose: "idle" | "walk" | "sit" | "stand";
+  pose: "walk" | "sit" | "stand";
   gesture?:
     | "none"
     | "aponta"
@@ -106,30 +112,3 @@ export const AudioManifestSchema = z.object({
   visemes: z.array(VisemeCueSchema),
 });
 export type AudioManifest = z.infer<typeof AudioManifestSchema>;
-
-export const CameraKeyframeSchema = z.object({
-  x: z.number(),
-  y: z.number(),
-  zoom: z.number().positive(),
-});
-
-export const ShotSchema = z.object({
-  id: z.string(),
-  startSec: z.number().nonnegative(),
-  durationSec: z.number().positive(),
-  sceneId: z.string(),
-  cameraStart: CameraKeyframeSchema,
-  cameraEnd: CameraKeyframeSchema,
-  expression: ExpressionSchema.default("neutro"),
-});
-export type Shot = z.infer<typeof ShotSchema>;
-
-export const EpisodeSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  fps: z.number().int().positive().default(30),
-  width: z.number().int().positive().default(1080),
-  height: z.number().int().positive().default(1920),
-  shots: z.array(ShotSchema),
-});
-export type Episode = z.infer<typeof EpisodeSchema>;

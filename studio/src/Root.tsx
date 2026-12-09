@@ -4,6 +4,9 @@ import pilotoManifest from "../public/piloto/piloto-manifest.json";
 import provaManifest from "../public/prova/prova-manifest.json";
 import smokeManifest from "../public/smoke/audio-manifest.json";
 import { KitShowcase } from "./compositions/KitShowcase";
+import { EffectsShowcase } from "./compositions/EffectsShowcase";
+import { GestureShowcase } from "./compositions/GestureShowcase";
+import { SupportShowcase } from "./compositions/SupportShowcase";
 import { PilotoV3, type PilotoCut } from "./compositions/PilotoV3";
 import { ProvaFase2, type ProvaSegment } from "./compositions/ProvaFase2";
 import {
@@ -62,6 +65,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="KitShowcase"
         component={KitShowcase}
+        durationInFrames={60}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EffectsShowcase"
+        component={EffectsShowcase}
+        durationInFrames={60}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SupportShowcase"
+        component={SupportShowcase}
+        durationInFrames={60}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="GestureShowcase"
+        component={GestureShowcase}
         durationInFrames={60}
         fps={FPS}
         width={1080}

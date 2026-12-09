@@ -46,6 +46,8 @@ const IRMA_BLINKS = [115.25, 118.0, 119.22];
 export type RefinamentoCenaTesteProps = {
   audio: AudioManifest;
   cuts: PilotoCut[];
+  /** Quando embutido no piloto, o áudio já toca na composição pai. */
+  muteAudio?: boolean;
 };
 
 function segU(t: number, start: number, end: number): number {
@@ -84,7 +86,7 @@ const StarCloseUpRefinado: React.FC<{
 
   // Acendimento progressivo em duas ondas: "acendeu de novo" (~124.05) e "Mais forte..." (~125.85)
   const igniteU = easeOutCubic(segU(absTimeSec, 123.62, 124.75));
-  const surgeU = easeInOutCubic(segU(absTimeSec, 125.65, 126.35));
+  const surgeU = easeInOutCubic(segU(absTimeSec, 125.65, 125.9));
 
   const springPop = spring({
     frame: Math.max(0, Math.round((absTimeSec - 124.05) * fps)),
@@ -153,7 +155,7 @@ const StarCloseUpRefinado: React.FC<{
           {/* Raios curtos vetoriais surgindo ao acender */}
           {igniteU > 0.05 ? (
             <g
-              transform={`translate(540 785) rotate(${(tLocal * 8).toFixed(2)})`}
+              transform={`translate(540 785) rotate(${(tLocal * 0.5).toFixed(2)})`}
               opacity={0.75 * igniteU}
             >
               {Array.from({ length: 8 }).map((_, i) => {
@@ -221,6 +223,7 @@ const StarCloseUpRefinado: React.FC<{
 
 export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
   audio,
+  muteAudio = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -253,11 +256,13 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
   if (isC46) {
     return (
       <AbsoluteFill>
-        <Audio
-          src={staticFile(`piloto/${audio.audioFile}`)}
-          startFrom={CLIP_START_FRAME}
-          endAt={CLIP_START_FRAME + CLIP_DURATION_FRAMES}
-        />
+        {!muteAudio && (
+          <Audio
+            src={staticFile(`piloto/${audio.audioFile}`)}
+            startFrom={CLIP_START_FRAME}
+            endAt={CLIP_START_FRAME + CLIP_DURATION_FRAMES}
+          />
+        )}
         <StarCloseUpRefinado absTimeSec={absTimeSec} fps={fps} />
         <Subtitles
           words={audio.words}
@@ -321,7 +326,7 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     headNodPx: 3,
     headTurnX: 0,
     shoulderDropPx: 4,
-    bodyDyPx: -42,
+    bodyDyPx: -88,
     eyelidClose: irmaBlink,
     browLiftPx: 0,
     jawDropPx: 0,
@@ -334,9 +339,9 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     // BEAT 1 — C42 (113.53–117.19): Plano médio dois-shot na beira da cama
     const u = segU(absTimeSec, 113.53, 117.192);
     const camU = easeInOutCubic(u);
-    cameraZoom = lerp(1.12, 1.24, camU);
+    cameraZoom = lerp(1.12, 1.2, camU);
     cameraPan = computeCameraPanForTarget({
-      targetX: lerp(462, 442, camU),
+      targetX: lerp(462, 452, camU),
       targetY: lerp(1038, 1020, camU),
       screenX: 540,
       screenY: 980,
@@ -411,12 +416,12 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     // BEAT 2 — C43 (117.19–119.78): Close na Irmã ("Guto? Você vai ficar?")
     const u = segU(absTimeSec, 117.192, 119.784);
     const camU = easeInOutCubic(u);
-    cameraZoom = lerp(2.65, 2.84, camU);
+    cameraZoom = lerp(2.15, 2.25, camU);
     cameraPan = computeCameraPanForTarget({
       targetX: 283,
-      targetY: lerp(940, 930, camU),
+      targetY: lerp(907, 897, camU),
       screenX: 495,
-      screenY: 850,
+      screenY: 710,
       zoom: cameraZoom,
     });
     cameraRot = lerp(0.35, -0.25, camU);
@@ -455,12 +460,12 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     // BEAT 3 — C44 (119.78–121.66): Close no Guto ("Não prometo.")
     const u = segU(absTimeSec, 119.784, 121.656);
     const camU = easeInOutCubic(u);
-    cameraZoom = lerp(2.55, 2.68, camU);
+    cameraZoom = lerp(2.25, 2.36, camU);
     cameraPan = computeCameraPanForTarget({
       targetX: 600,
       targetY: lerp(925, 935, camU),
       screenX: 540,
-      screenY: 840,
+      screenY: 700,
       zoom: cameraZoom,
     });
 
@@ -500,12 +505,12 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     // BEAT 4 — C45 (121.66–123.53): Push-in contínuo no Guto ("Eu fico.") + início do brilho quente
     const u = segU(absTimeSec, 121.656, 123.528);
     const camU = easeInOutCubic(u);
-    cameraZoom = lerp(2.68, 2.88, camU);
+    cameraZoom = lerp(2.45, 2.6, camU);
     cameraPan = computeCameraPanForTarget({
       targetX: lerp(600, 594, camU),
       targetY: lerp(935, 960, camU),
       screenX: 540,
-      screenY: 840,
+      screenY: 700,
       zoom: cameraZoom,
     });
 
@@ -583,7 +588,6 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
           pose="sit"
           gesture="none"
           lookAt={gutoLook}
-          propState={warmth > 0.35 ? "acesa" : "apagada"}
           blink={false}
           frame={frame}
           acting={gutoActing}
@@ -600,13 +604,24 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
     lampGlowBoost,
   });
 
+  // Vinheta fixa fora do Camera25D (não é afetada pelo zoom dos closes) e com
+  // cor interpolada continuamente pelo warmth (sem corte seco em w > 0.3).
+  const vigInner = lerp(54, 56, warmth).toFixed(1);
+  const vigR = Math.round(lerp(16, 20, warmth));
+  const vigG = Math.round(lerp(14, 15, warmth));
+  const vigB = Math.round(lerp(34, 12, warmth));
+  const vigA = lerp(0.34, 0.28, warmth).toFixed(3);
+  const vignetteBg = `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${vigInner}%, rgba(${vigR},${vigG},${vigB},${vigA}) 100%)`;
+
   return (
     <AbsoluteFill>
-      <Audio
-        src={staticFile(`piloto/${audio.audioFile}`)}
-        startFrom={CLIP_START_FRAME}
-        endAt={CLIP_START_FRAME + CLIP_DURATION_FRAMES}
-      />
+      {!muteAudio && (
+        <Audio
+          src={staticFile(`piloto/${audio.audioFile}`)}
+          startFrom={CLIP_START_FRAME}
+          endAt={CLIP_START_FRAME + CLIP_DURATION_FRAMES}
+        />
+      )}
       <Camera25D
         panX={cameraPan.panX}
         panY={cameraPan.panY}
@@ -615,6 +630,14 @@ export const RefinamentoCenaTeste: React.FC<RefinamentoCenaTesteProps> = ({
         farLayer={sceneLayers.farLayer}
         midLayer={sceneLayers.midLayer}
         fgLayer={sceneLayers.fgLayer}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: vignetteBg,
+          pointerEvents: "none",
+        }}
       />
       <Subtitles
         words={audio.words}

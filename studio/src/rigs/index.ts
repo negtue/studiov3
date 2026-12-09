@@ -6,6 +6,7 @@ import { GutoRig } from "./GutoRig";
 import { IrmaRig } from "./IrmaRig";
 import { MaeRig } from "./MaeRig";
 import { PaiRig } from "./PaiRig";
+import { ColegaRig, VizinhoRig } from "./SupportRig";
 import { VoDalvaRig } from "./VoDalvaRig";
 
 export type CharacterId =
@@ -15,7 +16,9 @@ export type CharacterId =
   | "irma"
   | "mae"
   | "pai"
-  | "vo_dalva";
+  | "vo_dalva"
+  | "vizinho"
+  | "colega";
 
 export const CHARACTER_RIGS: Record<
   CharacterId,
@@ -28,6 +31,8 @@ export const CHARACTER_RIGS: Record<
   mae: MaeRig,
   pai: PaiRig,
   vo_dalva: VoDalvaRig,
+  vizinho: VizinhoRig,
+  colega: ColegaRig,
 };
 
 export const CHARACTER_LABELS: Record<CharacterId, string> = {
@@ -38,6 +43,8 @@ export const CHARACTER_LABELS: Record<CharacterId, string> = {
   pai: "Pai",
   vo_dalva: "Vó Dalva",
   guto_adulto: "Guto (Adulto)",
+  vizinho: "Vizinho (Coadj.)",
+  colega: "Colega (Coadj.)",
 };
 
 export {
@@ -49,3 +56,4 @@ export {
   PaiRig,
   VoDalvaRig,
 };
+export { ColegaRig, makeSupportRig, VizinhoRig } from "./SupportRig";

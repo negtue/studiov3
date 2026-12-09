@@ -14,6 +14,7 @@ const REQUIRED_RIGS = [
   "PaiRig.tsx",
   "VoDalvaRig.tsx",
   "GutoAdultoRig.tsx",
+  "SupportRig.tsx",
 ];
 
 const REQUIRED_SCENES = [
@@ -79,7 +80,7 @@ record(
   "rigs-lint",
   rigFailures.length === 0,
   rigFailures.length === 0
-    ? `${REQUIRED_RIGS.length}/7 rigs valid (viewBox, scaleRight={1}, #140F0C ink, 0 gradients)`
+    ? `${REQUIRED_RIGS.length}/${REQUIRED_RIGS.length} rigs valid (viewBox, scaleRight={1}, #140F0C ink, 0 gradients)`
     : rigFailures.join("; "),
 );
 

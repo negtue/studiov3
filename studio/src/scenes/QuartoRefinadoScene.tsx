@@ -400,19 +400,9 @@ export function buildQuartoRefinadoLayers(
           </g>
         ) : null}
       </svg>
-
-      {/* Vinheta radial cinematográfica sutil */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            w > 0.3
-              ? "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 56%, rgba(20,15,12,0.28) 100%)"
-              : "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 54%, rgba(16,14,34,0.34) 100%)",
-          pointerEvents: "none",
-        }}
-      />
+      {/* Vinheta removida daqui: ela vivia na camada fg e era escalada pelo
+          zoom (sumia nos closes) e trocava de cor com corte seco. A vinheta
+          agora é um overlay fixo na composição (fora do Camera25D). */}
     </AbsoluteFill>
   );
 

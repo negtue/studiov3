@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Sequence,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -18,6 +19,11 @@ import { CHARACTER_RIGS, type CharacterId } from "../rigs";
 import { INK } from "../rigs/shared";
 import { buildSceneLayers, type SceneId } from "../scenes";
 import type { AudioManifest, CharacterRigProps } from "../schema/episode";
+import {
+  CLIP_DURATION_FRAMES,
+  CLIP_START_FRAME,
+  RefinamentoCenaTeste,
+} from "./RefinamentoCenaTeste";
 
 export interface PilotoCut {
   cutIndex: number;
@@ -212,6 +218,20 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({ audio, cuts }) => {
     );
   }
 
+  // C42–C46 usam a encenação refinada (sentar na beira da cama, closes,
+  // estrela com relampejo progressivo). A Sequence desloca o frame para o
+  // intervalo local 0–384 que a cena-teste espera; o áudio toca aqui, não lá.
+  if (frame >= CLIP_START_FRAME && frame < CLIP_START_FRAME + CLIP_DURATION_FRAMES) {
+    return (
+      <AbsoluteFill>
+        <Audio src={staticFile(`piloto/${audio.audioFile}`)} />
+        <Sequence from={CLIP_START_FRAME} durationInFrames={CLIP_DURATION_FRAMES}>
+          <RefinamentoCenaTeste audio={audio} cuts={cuts} muteAudio />
+        </Sequence>
+      </AbsoluteFill>
+    );
+  }
+
   const qFrame = quantizeOn2s(frame, 2);
   const timeSec = frame / fps;
   const qTimeSec = qFrame / fps;
@@ -233,6 +253,10 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({ audio, cuts }) => {
   const blinkNow = ((qTimeSec + cut.cutIndex * 0.6) % 3.5) < 0.14;
 
   const isMacroStar = cut.prop === "close_estrela";
+  // Narrador fora de cena: o speaker (Guto narrando) não está no cast — os
+  // personagens em cena ouvem a narração (gesto "ouvinte") em vez de ficarem
+  // parados com "none". O piloto já tem 5 cortes assim (C6, C8, C10, C36, C37).
+  const speakerOffScreen = !cut.cast.includes(cut.speaker as CharacterId);
 
   const castNodes = (
     <AbsoluteFill>
@@ -243,6 +267,11 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({ audio, cuts }) => {
         const boxWidth = twoChars ? 520 : 560;
         const boxHeight = twoChars ? 800 : 860;
         const isSpeakingOnCamera = cut.speaker === charId;
+        const gesture = isSpeakingOnCamera
+          ? "abre"
+          : speakerOffScreen
+            ? "ouvinte"
+            : "none";
 
         return (
           <div
@@ -260,7 +289,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({ audio, cuts }) => {
               expression={cut.expression}
               viseme={isSpeakingOnCamera ? visemeNow : "X"}
               pose="stand"
-              gesture={isSpeakingOnCamera ? "abre" : "none"}
+              gesture={gesture}
               lookAt={{ x: 0, y: 0 }}
               propState={cut.starState}
               blink={blinkNow}

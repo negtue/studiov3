@@ -141,7 +141,7 @@ export const ProvaFase2: React.FC<ProvaFase2Props> = ({ audio, segments }) => {
           view="frontal"
           expression={maeExpr}
           viseme={maeSpeaking ? visemeNow : "X"}
-          pose="idle"
+          pose="stand"
           gesture={maeGesture}
           lookAt={shotIndex === 0 ? { x: 5, y: 2 } : { x: 0, y: 0 }}
           blink={blinkMae}
@@ -164,7 +164,7 @@ export const ProvaFase2: React.FC<ProvaFase2Props> = ({ audio, segments }) => {
           view={shotIndex === 0 ? "3q" : "frontal"}
           expression={gutoExpr}
           viseme={gutoSpeaking ? visemeNow : "X"}
-          pose="idle"
+          pose="stand"
           gesture={gutoGesture}
           lookAt={gutoLook}
           propState={gutoStar}
