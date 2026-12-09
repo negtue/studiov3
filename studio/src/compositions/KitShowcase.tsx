@@ -23,7 +23,8 @@ const CAST_BOTTOM: CharacterId[] = ["mae", "pai", "vo_dalva"];
 /**
  * KitShowcase:
  * - Frame 0..29: Full 7-character R1 lineup with clear height hierarchy & labels.
- * - Frame 30..59: 2x3 S2 contact sheet showing all 6 scenes + Guto standing in midLayer.
+ * - Frame 30..59: Scenes contact sheet showing all scenes + Guto standing in midLayer.
+ *   Cell height adapts to the scene count so the grid never overflows the frame.
  */
 export const KitShowcase: React.FC = () => {
   const frame = useCurrentFrame();
@@ -171,8 +172,11 @@ export const KitShowcase: React.FC = () => {
     );
   }
 
-  // Frame 30..59: 6 Scenes 2x3 Grid
+  // Frame 30..59: Scenes grid (2 columns; cell height adapts to scene count)
   const Guto = CHARACTER_RIGS.guto;
+  const cellH = SCENE_IDS.length <= 6 ? 550 : 328;
+  const cellW = Math.round((cellH * 9) / 16);
+  const cellScale = cellW / 1080;
   return (
     <AbsoluteFill
       style={{
@@ -197,7 +201,7 @@ export const KitShowcase: React.FC = () => {
             border: `4px solid ${INK}`,
           }}
         >
-          STUDIO V4 · KIT CENÁRIOS S2 (6/6)
+          STUDIO V4 · KIT CENÁRIOS S2 ({SCENE_IDS.length}/{SCENE_IDS.length})
         </div>
       </div>
 
@@ -248,19 +252,19 @@ export const KitShowcase: React.FC = () => {
                 overflow: "hidden",
                 border: `5px solid ${INK}`,
                 backgroundColor: "#221E1A",
-                height: 550,
+                height: cellH,
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "flex-start",
               }}
             >
               {/* Full 9:16 1080x1920 S2 viewport scaled cleanly without cropping */}
-              <div style={{ width: 309, height: 550, position: "relative" }}>
+              <div style={{ width: cellW, height: cellH, position: "relative" }}>
                 <div
                   style={{
                     width: 1080,
                     height: 1920,
-                    transform: "scale(0.286)",
+                    transform: `scale(${cellScale})`,
                     transformOrigin: "top left",
                     position: "relative",
                   }}

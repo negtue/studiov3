@@ -8,7 +8,11 @@ export type SceneId =
   | "quarto"
   | "rua"
   | "escola"
-  | "praca";
+  | "praca"
+  | "banheiro"
+  | "quintal"
+  | "bairro"
+  | "cidade";
 
 export const SCENE_IDS: SceneId[] = [
   "sala",
@@ -17,6 +21,10 @@ export const SCENE_IDS: SceneId[] = [
   "rua",
   "escola",
   "praca",
+  "banheiro",
+  "quintal",
+  "bairro",
+  "cidade",
 ];
 
 export const SCENE_LABELS: Record<SceneId, string> = {
@@ -26,6 +34,46 @@ export const SCENE_LABELS: Record<SceneId, string> = {
   rua: "Rua",
   escola: "Escola",
   praca: "Praça",
+  banheiro: "Banheiro",
+  quintal: "Quintal",
+  bairro: "Bairro",
+  cidade: "Cidade",
+};
+
+/**
+ * Cenários que aceitam caminhada (fundo que rola enquanto o personagem anda).
+ * Só os externos com rua/calçada fazem sentido: a cidade e o bairro.
+ */
+export type WalkableSceneId = "cidade" | "bairro";
+
+export interface SceneExtension {
+  /** Id do trecho (nome do arquivo far.png dentro de scenes/<cena>/ext/). */
+  id: string;
+  /** Caminho do far.png relativo a public/ (para staticFile). */
+  farPng: string;
+}
+
+/**
+ * Extensões de cenário — trechos de fundo que se alinham lado a lado para
+ * formar uma rua mais longa. A primeira entrada de cada lista é SEMPRE o
+ * far.png base do cenário; as demais são as extensões, na ordem da caminhada.
+ *
+ * NÃO são SceneIds novos: são pedaços da cidade/bairro, não cenários
+ * independentes. Para criar uma extensão nova, desenhe o far.png seguindo
+ * as regras de alinhamento em docs/EXTENSOES-CENARIOS.md e acrescente uma
+ * linha aqui.
+ */
+export const SCENE_EXTENSIONS: Record<WalkableSceneId, SceneExtension[]> = {
+  cidade: [
+    { id: "cidade", farPng: "scenes/cidade/far.png" },
+    { id: "cidade-b", farPng: "scenes/cidade/ext/cidade-b.png" },
+    { id: "cidade-c", farPng: "scenes/cidade/ext/cidade-c.png" },
+  ],
+  bairro: [
+    { id: "bairro", farPng: "scenes/bairro/far.png" },
+    { id: "bairro-b", farPng: "scenes/bairro/ext/bairro-b.png" },
+    { id: "bairro-c", farPng: "scenes/bairro/ext/bairro-c.png" },
+  ],
 };
 
 export interface SceneLayerOptions {
@@ -45,7 +93,7 @@ export interface SceneLayers {
 }
 
 /**
- * Builds the 3-layer S2 stack for any of the 6 channel scenes.
+ * Builds the 3-layer S2 stack for any of the 10 channel scenes.
  * Keeps `far.png` decoupled in `public/scenes/<id>/far.png` so illustrations
  * can be upgraded seamlessly without altering composition timing.
  */
@@ -98,7 +146,7 @@ export function buildSceneLayers(
   return { farLayer, midLayer, fgLayer };
 }
 
-function renderMidProp(sceneId: SceneId, frame: number): React.ReactNode {
+export function renderMidProp(sceneId: SceneId, frame: number): React.ReactNode {
   switch (sceneId) {
     case "sala":
       return (
@@ -193,13 +241,81 @@ function renderMidProp(sceneId: SceneId, frame: number): React.ReactNode {
           viewBox="0 0 1080 1920"
           style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         >
-          <ellipse cx="220" cy="1540" rx="120" ry="20" fill="#4D794D" opacity="0.24" />
+          {/* Soft ground shadow under the central fountain */}
+          <ellipse cx="540" cy="1530" rx="380" ry="26" fill="#2A2622" opacity="0.16" />
+        </svg>
+      );
+    case "banheiro":
+      return (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
+          {/* Step stool (kids reach the sink) low in mid layer */}
+          <rect
+            x="64"
+            y="1485"
+            width="136"
+            height="22"
+            rx="8"
+            fill="#B5895A"
+            stroke={INK}
+            strokeWidth={5}
+          />
+          <line x1="90" y1="1507" x2="82" y2="1592" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+          <line x1="174" y1="1507" x2="182" y2="1592" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        </svg>
+      );
+    case "quintal":
+      return (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
+          {/* Terracotta pot with a small plant, left edge */}
+          <path
+            d="M 66 1470 L 154 1470 L 144 1560 L 76 1560 Z"
+            fill="#B84B39"
+            stroke={INK}
+            strokeWidth={5}
+            strokeLinejoin="round"
+          />
+          <circle cx="110" cy="1442" r="34" fill="#5B8C5A" stroke={INK} strokeWidth={5} />
+          <circle cx="84" cy="1458" r="22" fill="#6D9E69" stroke={INK} strokeWidth={4} />
+          <circle cx="138" cy="1458" r="22" fill="#4A7A4A" stroke={INK} strokeWidth={4} />
+        </svg>
+      );
+    case "bairro":
+      return (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
+          {/* Mailbox on a post, at the sidewalk edge by the front yards
+              (not in the middle of the walkway) */}
+          <rect x="972" y="1280" width="10" height="140" fill="#5C4033" stroke={INK} strokeWidth={4} />
+          <rect x="928" y="1228" width="96" height="56" rx="10" fill="#B84B39" stroke={INK} strokeWidth={5} />
+          <line x1="928" y1="1256" x2="1024" y2="1256" stroke={INK} strokeWidth={4} />
+        </svg>
+      );
+    case "cidade":
+      return (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
+          {/* Fire hydrant on the sidewalk (curb), not in the road */}
+          <rect x="950" y="1232" width="56" height="120" rx="12" fill="#B84B39" stroke={INK} strokeWidth={5} />
+          <circle cx="978" cy="1220" r="18" fill="#B84B39" stroke={INK} strokeWidth={5} />
+          <circle cx="950" cy="1282" r="12" fill="#B84B39" stroke={INK} strokeWidth={4} />
+          <circle cx="1006" cy="1282" r="12" fill="#B84B39" stroke={INK} strokeWidth={4} />
+          <rect x="942" y="1352" width="72" height="16" rx="6" fill="#B84B39" stroke={INK} strokeWidth={4} />
         </svg>
       );
   }
 }
 
-function renderFgFraming(sceneId: SceneId): React.ReactNode {
+export function renderFgFraming(sceneId: SceneId): React.ReactNode {
   const leafFill = sceneId === "quarto" ? "#262348" : "#2D4F38";
   const edgeTint =
     sceneId === "quarto"
@@ -212,7 +328,11 @@ function renderFgFraming(sceneId: SceneId): React.ReactNode {
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
       {/* Subtle lower corner framing (never obscures character faces) */}
-      {(sceneId === "rua" || sceneId === "praca") && (
+      {(sceneId === "rua" ||
+        sceneId === "praca" ||
+        sceneId === "quintal" ||
+        sceneId === "bairro" ||
+        sceneId === "cidade") && (
         <g opacity="0.88">
           <ellipse cx="42" cy="1860" rx="110" ry="78" fill={leafFill} stroke={INK} strokeWidth={6} />
           <ellipse cx="1042" cy="1870" rx="110" ry="74" fill={leafFill} stroke={INK} strokeWidth={6} />
