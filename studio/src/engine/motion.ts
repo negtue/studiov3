@@ -20,6 +20,138 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+export function easeInOutCubic(t: number): number {
+  const c = clamp(t, 0, 1);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+}
+
+export function easeOutCubic(t: number): number {
+  const c = clamp(t, 0, 1);
+  return 1 - Math.pow(1 - c, 3);
+}
+
+export function easeOutBack(t: number, overshoot = 1.15): number {
+  const c = clamp(t, 0, 1);
+  const c1 = overshoot;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+}
+
+export function mixHexColor(hexA: string, hexB: string, t: number): string {
+  const u = clamp(t, 0, 1);
+  const parse = (h: string) => {
+    const clean = h.replace("#", "");
+    const n = parseInt(clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const [r1, g1, b1] = parse(hexA);
+  const [r2, g2, b2] = parse(hexB);
+  const r = Math.round(lerp(r1, r2, u));
+  const g = Math.round(lerp(g1, g2, u));
+  const b = Math.round(lerp(b1, b2, u));
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1).toUpperCase()}`;
+}
+
+export function computeCameraPanForTarget(params: {
+  targetX: number;
+  targetY: number;
+  screenX?: number;
+  screenY?: number;
+  zoom: number;
+}): { panX: number; panY: number } {
+  const { targetX, targetY, screenX = 540, screenY = 960, zoom } = params;
+  return {
+    panX: (targetX - 540) * zoom - (screenX - 540),
+    panY: (targetY - 960) * zoom - (screenY - 960),
+  };
+}
+
+export function blinkAmountAt(
+  timeSec: number,
+  blinkTimes: number[],
+  durationSec = 0.18,
+): number {
+  let maxBlink = 0;
+  for (const t0 of blinkTimes) {
+    const dt = timeSec - t0;
+    if (dt >= 0 && dt <= durationSec) {
+      const u = dt / durationSec;
+      const val = u < 0.4 ? smoothstep(u / 0.4) : 1 - smoothstep((u - 0.4) / 0.6);
+      if (val > maxBlink) maxBlink = val;
+    }
+  }
+  return maxBlink;
+}
+
+const VISEME_JAW_WEIGHT: Record<Viseme, number> = {
+  X: 0,
+  A: 0,
+  B: 0.34,
+  C: 0.72,
+  D: 1.0,
+  E: 0.5,
+  F: 0.24,
+  G: 0.28,
+  H: 0.65,
+};
+
+export function activeVisemeSmoothed(
+  timeSec: number,
+  cues: VisemeCue[],
+): { viseme: Viseme; jawOpen: number } {
+  let activeIdx = -1;
+  for (let i = 0; i < cues.length; i++) {
+    if (timeSec >= cues[i].start && timeSec < cues[i].end) {
+      activeIdx = i;
+      break;
+    }
+  }
+
+  let viseme: Viseme = activeIdx >= 0 ? cues[activeIdx].value : "X";
+  if (activeIdx >= 0) {
+    const cue = cues[activeIdx];
+    const dur = cue.end - cue.start;
+    if (dur < 0.045 && cue.value !== "A" && cue.value !== "X") {
+      const prev = cues[activeIdx - 1];
+      const next = cues[activeIdx + 1];
+      const prevDur = prev ? prev.end - prev.start : -1;
+      const nextDur = next ? next.end - next.start : -1;
+      if (prev && prevDur >= nextDur && prevDur > 0) {
+        viseme = prev.value;
+      } else if (next && nextDur > 0) {
+        viseme = next.value;
+      }
+    }
+  }
+
+  const wPrev = VISEME_JAW_WEIGHT[activeVisemeAt(timeSec - 0.033, cues)];
+  const wCurr = VISEME_JAW_WEIGHT[viseme];
+  const wNext = VISEME_JAW_WEIGHT[activeVisemeAt(timeSec + 0.033, cues)];
+  const jawOpen = 0.25 * wPrev + 0.5 * wCurr + 0.25 * wNext;
+
+  return { viseme, jawOpen };
+}
+
+export function speechEnvelopeAt(
+  timeSec: number,
+  words: WordTiming[],
+  padSec = 0.08,
+): number {
+  let best = 0;
+  for (const w of words) {
+    if (timeSec >= w.start - padSec && timeSec <= w.end + padSec) {
+      if (timeSec < w.start) {
+        best = Math.max(best, smoothstep((timeSec - (w.start - padSec)) / padSec));
+      } else if (timeSec > w.end) {
+        best = Math.max(best, 1 - smoothstep((timeSec - w.end) / padSec));
+      } else {
+        best = 1;
+      }
+    }
+  }
+  return best;
+}
+
 export function activeVisemeAt(timeSec: number, cues: VisemeCue[]): Viseme {
   for (const cue of cues) {
     if (timeSec >= cue.start && timeSec < cue.end) {

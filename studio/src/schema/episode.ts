@@ -33,6 +33,28 @@ export type Expression = z.infer<typeof ExpressionSchema>;
 export const CharacterViewSchema = z.enum(["frontal", "3q", "perfil"]);
 export type CharacterView = z.infer<typeof CharacterViewSchema>;
 
+export interface CharacterActingOverrides {
+  armLDeg?: number;
+  elbowLDeg?: number;
+  armRDeg?: number;
+  elbowRDeg?: number;
+  headTiltDeg?: number;
+  headNodPx?: number;
+  headTurnX?: number;
+  leanDeg?: number;
+  shoulderDropPx?: number;
+  bodyDyPx?: number;
+  eyelidClose?: number;
+  browLiftPx?: number;
+  jawDropPx?: number;
+  pupilScale?: number;
+  softMouth?: boolean;
+  sitFacing?: "side" | "front";
+  legSwingDeg?: number;
+  starGlow?: number;
+  hideContactShadow?: boolean;
+}
+
 export interface CharacterRigProps {
   view: CharacterView;
   expression: Expression;
@@ -46,11 +68,17 @@ export interface CharacterRigProps {
     | "maos-rosto"
     | "ombros-caidos"
     | "comemora"
-    | "corre";
+    | "corre"
+    | "recolhido"
+    | "maos-peito"
+    | "mao-estrela"
+    | "acolhe"
+    | "ouvinte";
   lookAt?: { x: number; y: number };
   propState?: "normal" | "acesa" | "apagada" | "tremendo" | "gigante";
   blink: boolean;
   frame: number;
+  acting?: CharacterActingOverrides;
 }
 
 export const WordTimingSchema = z.object({

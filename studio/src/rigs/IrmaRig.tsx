@@ -31,97 +31,232 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
   lookAt = { x: 0, y: 0 },
   blink,
   frame,
+  acting,
 }) => {
   const m = computeRigMotion({ frame, pose, gesture, view, expression });
-  const groundY = 760 + m.crouchY;
+  const sitFront = pose === "sit" && acting?.sitFacing === "front";
+  const bodyDy = acting?.bodyDyPx ?? (sitFront ? -42 : m.crouchY);
+  const groundY = 760 + bodyDy + (sitFront ? 0 : m.bobY);
+
+  let armL = m.leftArmDeg;
+  let elbowL = gesture === "abre" ? -10 : -8;
+  let armR = m.rightArmDeg;
+  let elbowR = gesture === "abre" ? 10 : 8;
+
+  if (gesture === "maos-peito") {
+    armL = 16;
+    elbowL = -104;
+    armR = -16;
+    elbowR = 104;
+  } else if (gesture === "recolhido" || gesture === "ouvinte") {
+    armL = 10;
+    elbowL = -56;
+    armR = -10;
+    elbowR = 56;
+  }
+
+  if (acting?.armLDeg !== undefined) armL = acting.armLDeg;
+  if (acting?.elbowLDeg !== undefined) elbowL = acting.elbowLDeg;
+  if (acting?.armRDeg !== undefined) armR = acting.armRDeg;
+  if (acting?.elbowRDeg !== undefined) elbowR = acting.elbowRDeg;
+
+  const leanDeg = acting?.leanDeg ?? m.leanDeg;
+  const shoulderDropPx = acting?.shoulderDropPx ?? m.shoulderDropY;
+  const headTiltDeg = acting?.headTiltDeg ?? 0;
+  const headNodPx = acting?.headNodPx ?? m.headNodDeg * 0.8;
+  const headTurnX = acting?.headTurnX ?? 0;
+  const legSwingDeg = acting?.legSwingDeg ?? 0;
+  const leftArmFront =
+    acting !== undefined || gesture === "maos-peito" || gesture === "recolhido" || gesture === "ouvinte";
+
+  const leftArmNode = (
+    <g transform={`translate(-58 -148) rotate(${armL.toFixed(2)})`}>
+      <path
+        d="M -12 2 A 12 12 0 0 1 12 2 L 12 56 L -12 56 Z"
+        fill={TEE}
+        stroke={INK}
+        strokeWidth={5}
+        strokeLinejoin="round"
+      />
+      {leftArmFront ? <circle cx={0} cy={4} r={9.5} fill={TEE} /> : null}
+      <g transform={`translate(0 54) rotate(${elbowL.toFixed(2)})`}>
+        <path
+          d="M -11 -4 L -10 48 L 10 48 L 11 -4"
+          fill={TEE}
+          stroke={INK}
+          strokeWidth={5}
+          strokeLinejoin="round"
+        />
+        <circle cx={0} cy={0} r={8} fill={TEE} />
+        <g transform="translate(0 58) scale(0.80)">
+          <CartoonHand skin={SKIN} />
+        </g>
+      </g>
+    </g>
+  );
 
   return (
-    <svg viewBox="0 80 600 920" width="100%" height="100%">
-      <ContactShadow width={190} cx={300} cy={890} />
-      <g transform={`translate(300 ${groundY + m.bobY}) rotate(${m.leanDeg})`}>
-        {/* Left Leg */}
-        <g transform={`translate(-26 -14) rotate(${m.leftLegDeg})`}>
-          <path
-            d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
-            fill={SHORTS}
-            stroke={INK}
-            strokeWidth={5.2}
-            strokeLinejoin="round"
-          />
-          <g transform="translate(-2 124)">
-            <path
-              d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
-              fill={DRESS}
-              stroke={INK}
-              strokeWidth={4.8}
-              strokeLinejoin="round"
-            />
-            <path
-              d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
-              fill="#FFFDF8"
-              stroke={INK}
-              strokeWidth={3.6}
-              strokeLinejoin="round"
-            />
-          </g>
-        </g>
+    <svg
+      viewBox="0 80 600 920"
+      width="100%"
+      height="100%"
+      style={{ overflow: "visible" }}
+    >
+      {!acting?.hideContactShadow ? (
+        <ContactShadow width={190} cx={300} cy={890} />
+      ) : null}
+      <g transform={`translate(300 ${(groundY + (sitFront ? m.breatheY * 0.6 : 0)).toFixed(2)})`}>
+        {sitFront ? (
+          <>
+            {/* Left Leg seated on bed edge */}
+            <g transform={`translate(-28 -10) rotate(${(6 + legSwingDeg * 0.2).toFixed(2)})`}>
+              <path
+                d="M -17 0 L 16 0 L 15 48 L -16 48 Z"
+                fill={SHORTS}
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform={`translate(0 44) rotate(${legSwingDeg.toFixed(2)})`}>
+                <path
+                  d="M -15 -6 L -14 88 L 13 88 L 14 -6 Z"
+                  fill={SHORTS}
+                  stroke={INK}
+                  strokeWidth={5.2}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -14 2 Q 0 12 14 2"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                />
+                <g transform="translate(-2 92) rotate(13)">
+                  <path
+                    d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                    fill={DRESS}
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.6}
+                    strokeLinejoin="round"
+                  />
+                </g>
+              </g>
+            </g>
 
-        {/* Right Leg */}
-        <g transform={`translate(26 -14) rotate(${m.rightLegDeg})`}>
-          <path
-            d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
-            fill={SHORTS}
-            stroke={INK}
-            strokeWidth={5.2}
-            strokeLinejoin="round"
-          />
-          <g transform="translate(2 124)">
-            <path
-              d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
-              fill={DRESS}
-              stroke={INK}
-              strokeWidth={4.8}
-              strokeLinejoin="round"
-            />
-            <path
-              d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
-              fill="#FFFDF8"
-              stroke={INK}
-              strokeWidth={3.6}
-              strokeLinejoin="round"
-            />
-          </g>
-        </g>
+            {/* Right Leg seated on bed edge */}
+            <g transform={`translate(28 -10) rotate(${(-6 - legSwingDeg * 0.2).toFixed(2)})`}>
+              <path
+                d="M -16 0 L 17 0 L 16 48 L -15 48 Z"
+                fill={SHORTS}
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform={`translate(0 44) rotate(${(-legSwingDeg * 0.8).toFixed(2)})`}>
+                <path
+                  d="M -14 -6 L -13 88 L 14 88 L 15 -6 Z"
+                  fill={SHORTS}
+                  stroke={INK}
+                  strokeWidth={5.2}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -14 2 Q 0 12 14 2"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                />
+                <g transform="translate(2 92) rotate(-13)">
+                  <path
+                    d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                    fill={DRESS}
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.6}
+                    strokeLinejoin="round"
+                  />
+                </g>
+              </g>
+            </g>
+          </>
+        ) : (
+          <>
+            {/* Left Leg */}
+            <g transform={`translate(-26 -14) rotate(${m.leftLegDeg})`}>
+              <path
+                d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
+                fill={SHORTS}
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform="translate(-2 124)">
+                <path
+                  d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                  fill={DRESS}
+                  stroke={INK}
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                  fill="#FFFDF8"
+                  stroke={INK}
+                  strokeWidth={3.6}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+
+            {/* Right Leg */}
+            <g transform={`translate(26 -14) rotate(${m.rightLegDeg})`}>
+              <path
+                d="M -16 0 L 16 0 L 14 114 L -14 114 Z"
+                fill={SHORTS}
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform="translate(2 124)">
+                <path
+                  d="M -22 6 C -24 -8 -10 -15 6 -13 C 20 -11 28 -2 28 8 C 28 15 22 17 14 17 L -18 17 C -22 17 -22 12 -22 6 Z"
+                  fill={DRESS}
+                  stroke={INK}
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -21 10 Q 3 14 27 10 L 26 17 Q 3 20 -19 17 Z"
+                  fill="#FFFDF8"
+                  stroke={INK}
+                  strokeWidth={3.6}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+          </>
+        )}
 
         {/* Arms + Torso */}
-        <g transform={`translate(0 ${m.breatheY + m.shoulderDropY})`}>
-          {/* Left Arm (seamless shoulder) */}
-          <g transform={`translate(-60 -150) rotate(${m.leftArmDeg})`}>
-            <path
-              d="M -12 -6 C -20 34 -18 76 -12 104 L 12 104 C 16 72 14 32 10 -6 Z"
-              fill={TEE}
-              stroke={INK}
-              strokeWidth={5}
-              strokeLinejoin="round"
-            />
-            <g transform="translate(0 118)">
-              <CartoonHand skin={SKIN} />
-            </g>
-          </g>
-
-          {/* Right Arm (seamless shoulder) */}
-          <g transform={`translate(60 -150) rotate(${m.rightArmDeg})`}>
-            <path
-              d="M -10 -6 C -14 32 -16 72 -12 104 L 12 104 C 18 76 20 34 12 -6 Z"
-              fill={TEE}
-              stroke={INK}
-              strokeWidth={5}
-              strokeLinejoin="round"
-            />
-            <g transform="translate(0 118)">
-              <CartoonHand skin={SKIN} flip />
-            </g>
-          </g>
+        <g
+          transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${((sitFront ? 0 : m.breatheY) + shoulderDropPx).toFixed(2)})`}
+        >
+          {!leftArmFront ? leftArmNode : null}
 
           {/* Yellow Under-Tee */}
           <path
@@ -163,7 +298,9 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -304) rotate(${m.headNodDeg}) scale(0.86)`}>
+          <g
+            transform={`translate(0 ${(-304 + headNodPx).toFixed(2)}) rotate(${headTiltDeg.toFixed(2)}) scale(0.86)`}
+          >
             {/* Side Pigtail Buns + Yellow Bows */}
             <circle cx="-126" cy="-58" r="32" fill={HAIR} stroke={INK} strokeWidth={5.2} />
             <circle cx="126" cy="-58" r="32" fill={HAIR} stroke={INK} strokeWidth={5.2} />
@@ -184,15 +321,15 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
             />
 
             {/* Cheeks & Freckles */}
-            <ellipse cx={-66 + m.faceShiftX * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
-            <ellipse cx={66 + m.faceShiftX * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
-            <circle cx={-74 + m.faceShiftX * 0.4} cy="28" r="2.6" fill={SKIN_SHADOW} />
-            <circle cx={-62 + m.faceShiftX * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
-            <circle cx={62 + m.faceShiftX * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
-            <circle cx={74 + m.faceShiftX * 0.4} cy="28" r="2.6" fill={SKIN_SHADOW} />
+            <ellipse cx={-66 + (m.faceShiftX + headTurnX) * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
+            <ellipse cx={66 + (m.faceShiftX + headTurnX) * 0.4} cy="38" rx="20" ry="11" fill={CHEEK} opacity={0.45} />
+            <circle cx={-74 + (m.faceShiftX + headTurnX) * 0.4} cy="28" r="2.6" fill={SKIN_SHADOW} />
+            <circle cx={-62 + (m.faceShiftX + headTurnX) * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
+            <circle cx={62 + (m.faceShiftX + headTurnX) * 0.4} cy="31" r="2.6" fill={SKIN_SHADOW} />
+            <circle cx={74 + (m.faceShiftX + headTurnX) * 0.4} cy="28" r="2.6" fill={SKIN_SHADOW} />
 
             {/* Eyes (strictly scaleRight=1) */}
-            <g transform={`translate(${m.faceShiftX} 0)`}>
+            <g transform={`translate(${(m.faceShiftX + headTurnX).toFixed(2)} 0)`}>
               <Eyes
                 blink={blink}
                 expression={expression}
@@ -201,6 +338,9 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
                 rightX={48}
                 y={-8}
                 scaleRight={1}
+                eyelidClose={acting?.eyelidClose}
+                pupilScale={acting?.pupilScale}
+                skinColor={SKIN}
               />
               {/* Hair Bangs */}
               <path
@@ -217,9 +357,44 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
                 rightX={48}
                 baseY={-60}
                 strokeWidth={6.8}
+                liftPx={acting?.browLiftPx}
               />
               <ellipse cx="0" cy="30" rx="9" ry="6" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
-              <MouthViseme viseme={viseme} expression={expression} x={0} y={68} />
+              <MouthViseme
+                viseme={viseme}
+                expression={expression}
+                x={0}
+                y={68}
+                jawDropPx={acting?.jawDropPx}
+                softMouth={acting?.softMouth}
+              />
+            </g>
+          </g>
+
+          {leftArmFront ? leftArmNode : null}
+
+          {/* Right Arm (seamless shoulder + elbow articulation) */}
+          <g transform={`translate(58 -148) rotate(${armR.toFixed(2)})`}>
+            <path
+              d="M -12 2 A 12 12 0 0 1 12 2 L 12 56 L -12 56 Z"
+              fill={TEE}
+              stroke={INK}
+              strokeWidth={5}
+              strokeLinejoin="round"
+            />
+            <circle cx={0} cy={4} r={9.5} fill={TEE} />
+            <g transform={`translate(0 54) rotate(${elbowR.toFixed(2)})`}>
+              <path
+                d="M -11 -4 L -10 48 L 10 48 L 11 -4"
+                fill={TEE}
+                stroke={INK}
+                strokeWidth={5}
+                strokeLinejoin="round"
+              />
+              <circle cx={0} cy={0} r={8} fill={TEE} />
+              <g transform="translate(0 58) scale(0.80)">
+                <CartoonHand skin={SKIN} flip />
+              </g>
             </g>
           </g>
         </g>

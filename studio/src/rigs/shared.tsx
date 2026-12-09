@@ -36,6 +36,9 @@ export const Eyes: React.FC<{
   rightX?: number;
   y?: number;
   scaleRight?: number;
+  eyelidClose?: number;
+  pupilScale?: number;
+  skinColor?: string;
 }> = ({
   blink,
   expression,
@@ -44,16 +47,37 @@ export const Eyes: React.FC<{
   rightX = 52,
   y = -8,
   scaleRight = 1,
+  eyelidClose,
+  pupilScale = 1,
+  skinColor = "#C79674",
 }) => {
   const lx = Math.max(-9, Math.min(9, lookAt?.x ?? 0));
   const ly = Math.max(-7, Math.min(7, lookAt?.y ?? 0));
-  const eyeScaleY = blink
-    ? 0.08
-    : expression === "culpa" || expression === "triste"
-      ? 0.78
-      : expression === "surpresa" || expression === "medo"
-        ? 1.08
-        : 1.0;
+  const ec =
+    eyelidClose !== undefined ? Math.max(0, Math.min(1, eyelidClose)) : undefined;
+  const isClosed = blink || (ec !== undefined && ec >= 0.85);
+  const eyeScaleY =
+    ec !== undefined
+      ? isClosed
+        ? 1.0
+        : expression === "surpresa" || expression === "medo"
+          ? 1.06
+          : 1 - ec * 0.14
+      : blink
+        ? 0.08
+        : expression === "culpa" || expression === "triste"
+          ? 0.78
+          : expression === "surpresa" || expression === "medo"
+            ? 1.08
+            : 1.0;
+
+  // Coordenadas exatas da pálpebra superior expressiva (quando ec entre 0.06 e 0.85)
+  const lidY = ec !== undefined ? -38 + ec * 68 : -38;
+  const lidNorm = Math.max(-0.98, Math.min(0.98, lidY / 38));
+  const lidEdgeX = 34 * Math.sqrt(1 - lidNorm * lidNorm);
+  const largeArc = lidY > 0 ? 1 : 0;
+  const lidPath = `M ${(-lidEdgeX).toFixed(2)} ${lidY.toFixed(2)} A 34 38 0 ${largeArc} 1 ${lidEdgeX.toFixed(2)} ${lidY.toFixed(2)} Q 0 ${(lidY + 5).toFixed(2)} ${(-lidEdgeX).toFixed(2)} ${lidY.toFixed(2)} Z`;
+  const lidLine = `M ${(-lidEdgeX).toFixed(2)} ${lidY.toFixed(2)} Q 0 ${(lidY + 5).toFixed(2)} ${lidEdgeX.toFixed(2)} ${lidY.toFixed(2)}`;
 
   return (
     <g transform={`translate(0 ${y})`}>
@@ -65,23 +89,69 @@ export const Eyes: React.FC<{
           key={idx}
           transform={`translate(${eye.cx} 0) scale(${eye.s} ${(eye.s * eyeScaleY).toFixed(3)})`}
         >
-          <ellipse
-            cx={0}
-            cy={0}
-            rx={34}
-            ry={38}
-            fill="#FFFDF8"
-            stroke={INK}
-            strokeWidth={5.5}
-          />
-          {!blink ? (
-            <g transform={`translate(${lx} ${ly})`}>
-              <circle cx={0} cy={2} r={19} fill="#3A251B" />
-              <circle cx={0} cy={2} r={10.5} fill={INK} />
-              <circle cx={-6.5} cy={-6.5} r={6} fill="#FFFFFF" />
-              <circle cx={6.5} cy={7.5} r={3.2} fill="#FFFFFF" opacity={0.9} />
+          {ec !== undefined && isClosed ? (
+            <g>
+              <ellipse
+                cx={0}
+                cy={0}
+                rx={34}
+                ry={38}
+                fill={skinColor}
+                stroke={INK}
+                strokeWidth={5.2}
+              />
+              <path
+                d="M -29 4 Q 0 15 29 4"
+                fill="none"
+                stroke={INK}
+                strokeWidth={5.6}
+                strokeLinecap="round"
+              />
             </g>
-          ) : null}
+          ) : (
+            <>
+              <ellipse
+                cx={0}
+                cy={0}
+                rx={34}
+                ry={38}
+                fill="#FFFDF8"
+                stroke={INK}
+                strokeWidth={5.5}
+              />
+              {!isClosed ? (
+                <g
+                  transform={`translate(${lx} ${ly}) scale(${pupilScale.toFixed(3)})`}
+                >
+                  <circle cx={0} cy={2} r={19} fill="#3A251B" />
+                  <circle cx={0} cy={2} r={10.5} fill={INK} />
+                  <circle cx={-6.5} cy={-6.5} r={6} fill="#FFFFFF" />
+                  <circle cx={6.5} cy={7.5} r={3.2} fill="#FFFFFF" opacity={0.9} />
+                </g>
+              ) : null}
+              {ec !== undefined && ec > 0.06 && !isClosed ? (
+                <g>
+                  <path d={lidPath} fill={skinColor} />
+                  <path
+                    d={lidLine}
+                    fill="none"
+                    stroke={INK}
+                    strokeWidth={4.6}
+                    strokeLinecap="round"
+                  />
+                  <ellipse
+                    cx={0}
+                    cy={0}
+                    rx={34}
+                    ry={38}
+                    fill="none"
+                    stroke={INK}
+                    strokeWidth={5.5}
+                  />
+                </g>
+              ) : null}
+            </>
+          )}
         </g>
       ))}
     </g>
@@ -98,12 +168,14 @@ export const Eyebrows: React.FC<{
   rightX?: number;
   baseY?: number;
   strokeWidth?: number;
+  liftPx?: number;
 }> = ({
   expression,
   leftX = -52,
   rightX = 52,
   baseY = -62,
   strokeWidth = 7.5,
+  liftPx = 0,
 }) => {
   let leftD = `M ${leftX - 28} ${baseY} Q ${leftX} ${baseY - 12} ${leftX + 28} ${baseY + 2}`;
   let rightD = `M ${rightX - 28} ${baseY + 2} Q ${rightX} ${baseY - 12} ${rightX + 28} ${baseY}`;
@@ -128,7 +200,7 @@ export const Eyebrows: React.FC<{
   }
 
   return (
-    <g>
+    <g transform={liftPx !== 0 ? `translate(0 ${(-liftPx).toFixed(2)})` : undefined}>
       <path
         d={leftD}
         fill="none"
@@ -156,13 +228,15 @@ export const MouthViseme: React.FC<{
   expression: Expression;
   x?: number;
   y?: number;
-}> = ({ viseme, expression, x = 0, y = 72 }) => {
+  jawDropPx?: number;
+  softMouth?: boolean;
+}> = ({ viseme, expression, x = 0, y = 72, jawDropPx = 0, softMouth = false }) => {
   const neg = isNegativeMood(expression);
+  const calmNeutral = softMouth && expression === "neutro";
 
   const renderMouth = () => {
     switch (viseme) {
       case "X":
-      case "A":
         if (neg) {
           return (
             <path
@@ -187,10 +261,43 @@ export const MouthViseme: React.FC<{
         }
         return (
           <path
-            d="M -24 2 Q 0 6 24 2"
+            d={calmNeutral ? "M -22 3 Q 0 4 22 3" : "M -24 2 Q 0 6 24 2"}
             fill="none"
             stroke={INK}
             strokeWidth={5.5}
+            strokeLinecap="round"
+          />
+        );
+
+      case "A":
+        if (neg) {
+          return (
+            <path
+              d="M -23 5 Q 0 -1 23 5"
+              fill="none"
+              stroke={INK}
+              strokeWidth={6.4}
+              strokeLinecap="round"
+            />
+          );
+        }
+        if (expression === "feliz" || expression === "carinho") {
+          return (
+            <path
+              d="M -24 1 Q 0 10 24 1"
+              fill="none"
+              stroke={INK}
+              strokeWidth={6.4}
+              strokeLinecap="round"
+            />
+          );
+        }
+        return (
+          <path
+            d="M -22 3 L 22 3"
+            fill="none"
+            stroke={INK}
+            strokeWidth={6.4}
             strokeLinecap="round"
           />
         );
@@ -199,7 +306,13 @@ export const MouthViseme: React.FC<{
         return (
           <g>
             <path
-              d={neg ? "M -28 8 Q 0 -6 28 8 Q 0 18 -28 8 Z" : "M -28 -2 Q 0 16 28 -2 Q 0 -8 -28 -2 Z"}
+              d={
+                neg
+                  ? "M -28 8 Q 0 -6 28 8 Q 0 18 -28 8 Z"
+                  : calmNeutral
+                    ? "M -26 2 Q 0 4 26 2 Q 0 15 -26 2 Z"
+                    : "M -28 -2 Q 0 16 28 -2 Q 0 -8 -28 -2 Z"
+              }
               fill="#59221F"
               stroke={INK}
               strokeWidth={4.5}
@@ -216,14 +329,16 @@ export const MouthViseme: React.FC<{
               d={
                 neg
                   ? "M -30 12 Q 0 -10 30 12 Q 0 26 -30 12 Z"
-                  : "M -32 -4 Q 0 28 32 -4 Q 0 4 -32 -4 Z"
+                  : calmNeutral
+                    ? "M -28 2 Q 0 5 28 2 Q 0 24 -28 2 Z"
+                    : "M -32 -4 Q 0 28 32 -4 Q 0 4 -32 -4 Z"
               }
               fill="#59221F"
               stroke={INK}
               strokeWidth={4.5}
               strokeLinejoin="round"
             />
-            {!neg ? (
+            {!neg && !calmNeutral ? (
               <path
                 d="M -16 10 Q 0 3 16 10 Q 0 17 -16 10 Z"
                 fill="#E07A7A"
@@ -237,8 +352,8 @@ export const MouthViseme: React.FC<{
           <g>
             <path
               d={
-                neg
-                  ? "M -30 10 Q 0 -12 30 10 C 26 32 -26 32 -30 10 Z"
+                neg || calmNeutral
+                  ? "M -28 8 Q 0 -6 28 8 C 24 30 -24 30 -28 8 Z"
                   : "M -32 -6 Q 0 38 32 -6 Z"
               }
               fill="#59221F"
@@ -257,9 +372,9 @@ export const MouthViseme: React.FC<{
         return (
           <ellipse
             cx={0}
-            cy={6}
-            rx={17}
-            ry={18}
+            cy={neg || calmNeutral ? 8 : 6}
+            rx={neg || calmNeutral ? 15 : 17}
+            ry={neg || calmNeutral ? 16 : 18}
             fill="#59221F"
             stroke={INK}
             strokeWidth={4.5}
@@ -270,9 +385,9 @@ export const MouthViseme: React.FC<{
         return (
           <ellipse
             cx={0}
-            cy={6}
-            rx={11}
-            ry={13}
+            cy={neg || calmNeutral ? 8 : 6}
+            rx={neg || calmNeutral ? 10 : 11}
+            ry={neg || calmNeutral ? 12 : 13}
             fill="#59221F"
             stroke={INK}
             strokeWidth={4.5}
@@ -306,7 +421,7 @@ export const MouthViseme: React.FC<{
         return (
           <g>
             <path
-              d="M -28 -2 Q 0 24 28 -2 Z"
+              d={calmNeutral ? "M -26 2 Q 0 22 26 2 Z" : "M -28 -2 Q 0 24 28 -2 Z"}
               fill="#59221F"
               stroke={INK}
               strokeWidth={4.5}
@@ -321,7 +436,11 @@ export const MouthViseme: React.FC<{
     }
   };
 
-  return <g transform={`translate(${x} ${y})`}>{renderMouth()}</g>;
+  return (
+    <g transform={`translate(${x} ${(y + jawDropPx).toFixed(2)})`}>
+      {renderMouth()}
+    </g>
+  );
 };
 
 /** Mão cartoon com 4 dedos + polegar no padrão visual unificado da Bíblia. */

@@ -14,6 +14,8 @@ export interface Camera25DProps {
   midLayer: React.ReactNode;
   /** Primeiro plano (parallax 1.15x — moldura/bokeh próximo à lente). */
   fgLayer?: React.ReactNode;
+  /** Rotação sutil da câmera (graus, opcional). */
+  rotateDeg?: number;
 }
 
 /**
@@ -28,15 +30,19 @@ export const Camera25D: React.FC<Camera25DProps> = ({
   farLayer,
   midLayer,
   fgLayer,
+  rotateDeg = 0,
 }) => {
   const farZoom = 1 + (zoom - 1) * 0.6;
   const fgZoom = 1 + (zoom - 1) * 1.15;
+  const farRot = rotateDeg !== 0 ? ` rotate(${(rotateDeg * 0.6).toFixed(3)}deg)` : "";
+  const midRot = rotateDeg !== 0 ? ` rotate(${rotateDeg.toFixed(3)}deg)` : "";
+  const fgRot = rotateDeg !== 0 ? ` rotate(${(rotateDeg * 1.1).toFixed(3)}deg)` : "";
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#140F0C" }}>
       <AbsoluteFill
         style={{
-          transform: `translate3d(${(-panX * 0.6).toFixed(2)}px, ${(-panY * 0.6).toFixed(2)}px, 0) scale(${farZoom.toFixed(4)})`,
+          transform: `translate3d(${(-panX * 0.6).toFixed(2)}px, ${(-panY * 0.6).toFixed(2)}px, 0) scale(${farZoom.toFixed(4)})${farRot}`,
           transformOrigin: "50% 50%",
         }}
       >
@@ -45,7 +51,7 @@ export const Camera25D: React.FC<Camera25DProps> = ({
 
       <AbsoluteFill
         style={{
-          transform: `translate3d(${(-panX).toFixed(2)}px, ${(-panY).toFixed(2)}px, 0) scale(${zoom.toFixed(4)})`,
+          transform: `translate3d(${(-panX).toFixed(2)}px, ${(-panY).toFixed(2)}px, 0) scale(${zoom.toFixed(4)})${midRot}`,
           transformOrigin: "50% 50%",
         }}
       >
@@ -56,7 +62,7 @@ export const Camera25D: React.FC<Camera25DProps> = ({
         <AbsoluteFill
           style={{
             pointerEvents: "none",
-            transform: `translate3d(${(-panX * 1.15).toFixed(2)}px, ${(-panY * 1.15).toFixed(2)}px, 0) scale(${fgZoom.toFixed(4)})`,
+            transform: `translate3d(${(-panX * 1.15).toFixed(2)}px, ${(-panY * 1.15).toFixed(2)}px, 0) scale(${fgZoom.toFixed(4)})${fgRot}`,
             transformOrigin: "50% 50%",
           }}
         >

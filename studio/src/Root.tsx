@@ -6,6 +6,10 @@ import smokeManifest from "../public/smoke/audio-manifest.json";
 import { KitShowcase } from "./compositions/KitShowcase";
 import { PilotoV3, type PilotoCut } from "./compositions/PilotoV3";
 import { ProvaFase2, type ProvaSegment } from "./compositions/ProvaFase2";
+import {
+  CLIP_DURATION_FRAMES,
+  RefinamentoCenaTeste,
+} from "./compositions/RefinamentoCenaTeste";
 import { TechSmokeTest } from "./compositions/TechSmokeTest";
 import { AudioManifestSchema } from "./schema/episode";
 
@@ -67,6 +71,18 @@ export const RemotionRoot: React.FC = () => {
         id="PilotoV3"
         component={PilotoV3}
         durationInFrames={pilotoDurationFrames}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          audio: parsedPilotoAudio,
+          cuts: pilotoCuts,
+        }}
+      />
+      <Composition
+        id="RefinamentoCenaTeste"
+        component={RefinamentoCenaTeste}
+        durationInFrames={CLIP_DURATION_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}
