@@ -1,0 +1,116 @@
+{
+  "_nota": "Registro de histórias do Guto — o sistema anti-repetição. Cada história nova é validada contra este arquivo por `build_manifest.py base` (e pelo subcomando `register`): premissa, regra mágica, OBJETO MÁGICO e conjunto de cenários têm que ser diferentes dos registrados. A estrela da camisa é a IDENTIDADE do Guto (sempre presente), mas NÃO pode ser o objeto mágico/clímax de toda história: o piloto e a demo já repetiram esse final (ver notas) — a partir daqui, uma história cujo clímax é de novo 'a estrela acende/apaga' é RECUSADA. Template é a ESTRUTURA (vertical, Guto narra, legendas, história curta com regra); a história, a regra, o objeto e os cenários nunca se repetem (regra da avó do Vitinho: 'nunca repetir uma história'). STATUS: uma entrada com status 'teste' NÃO é uma história válida entregue — é só artefato de teste do sistema e NÃO serve de modelo para histórias novas (ver 'carta-esquecida'). Só o piloto (sem status) e as histórias registradas depois dele pelo subcomando `register` contam como histórias reais.",
+  "stories": [
+    {
+      "characters": [
+        "guto",
+        "irma",
+        "mae",
+        "pai",
+        "vo_dalva"
+      ],
+      "emotion": "culpa",
+      "episodeId": "piloto-v3",
+      "moral": "Uma promessa quebrada apaga a estrela — e só cumprir a promessa a acende de novo.",
+      "nota": "Piloto original (50 cortes, 137,3 s). Entrada reconstruída a partir do manifesto — o piloto é anterior ao formulário, então premissa/virada/perguntaFinal são a leitura documentada da história, não campos preenchidos na época.",
+      "object": "estrela",
+      "perguntaFinal": null,
+      "premissa": "Guto quebra as promessas que faz e a estrela do seu peito vai apagando.",
+      "primaryScenario": "quarto",
+      "rule": "toda promessa quebrada apaga a estrela",
+      "scenarios": [
+        "cozinha",
+        "quarto",
+        "rua",
+        "sala"
+      ],
+      "sfxSounds": [
+        "chuva",
+        "estrela",
+        "porta",
+        "trovao",
+        "whoosh"
+      ],
+      "starClimax": true,
+      "title": "Nesta casa, toda promessa quebrada apaga a estrela",
+      "virada": "A estrela só volta a acender quando ele cumpre a promessa."
+    },
+    {
+      "characters": [
+        "guto",
+        "vo_dalva"
+      ],
+      "emotion": "saudade",
+      "episodeId": "carta-esquecida",
+      "moral": "O que ficou esquecido só espera alguém lembrar.",
+      "nota": "TESTE APENAS (Adeni 2026-12-10) — NÃO é uma história válida entregue e NÃO serve de modelo para histórias novas. Demo do item 6 (9 cortes, 26,45 s). REPETIÇÃO RECONHECIDA: o clímax é de novo a estrela acendendo, igual ao piloto — mesmo objeto de fechamento, mesmo final. Por isso esta entrada fica marcada com starClimax: true E status: 'teste', e a validação continua RECUSANDO a próxima história com clímax de estrela. O vídeo fica guardado como artefato de teste com o nome carta-esquecida-TESTE. A prova do sistema passa a ser 'O relógio parado' (relogio-parado).",
+      "object": "carta",
+      "perguntaFinal": "E você, tem alguma carta esquecida para entregar?",
+      "premissa": "Guto encontra uma carta esquecida há anos na caixa de correio do bairro e decide entregá-la à Vó Dalva.",
+      "primaryScenario": "bairro",
+      "rule": "carta esquecida, quando é entregue, acende uma estrela",
+      "scenarios": [
+        "bairro",
+        "rua",
+        "sala"
+      ],
+      "sfxSounds": [],
+      "starClimax": true,
+      "status": "teste",
+      "title": "A carta esquecida",
+      "virada": "A carta era esperada a vida inteira — entregar o esquecido acende a estrela."
+    },
+    {
+      "episodeId": "relogio-parado",
+      "title": "O relógio parado",
+      "premissa": "O relógio da torre parou no aniversário da vó Dalva e o dia recomeça sem fim, até o Guto agradecer.",
+      "rule": "Nesta praça, o relógio parado só volta a andar com um obrigado.",
+      "object": "relógio da torre",
+      "emotion": "amor-nao-dito",
+      "moral": "Um obrigado dito na hora faz o dia andar.",
+      "virada": "O relógio não estava quebrado: esperava o obrigado que o Guto devia à vó Dalva.",
+      "perguntaFinal": "E você, já disse obrigado hoje?",
+      "starClimax": false,
+      "scenarios": [
+        "praca",
+        "sala"
+      ],
+      "primaryScenario": "praca",
+      "characters": [
+        "guto",
+        "vo_dalva"
+      ],
+      "sfxSounds": []
+    },
+    {
+      "episodeId": "semente-da-saudade",
+      "title": "A semente plantada à noite",
+      "premissa": "Guto planta sua bolinha favorita no quintal à noite e de manhã encontra a bola perdida.",
+      "rule": "Toda semente plantada à noite nasce de manhã.",
+      "object": "semente",
+      "emotion": "saudade",
+      "moral": "A semente cresce o que você sente falta.",
+      "virada": "A semente não cresce planta — cresce o que você sente falta.",
+      "perguntaFinal": "E você, o que plantaria hoje à noite?",
+      "starClimax": false,
+      "scenarios": [
+        "cozinha",
+        "quintal"
+      ],
+      "primaryScenario": "quintal",
+      "characters": [
+        "guto",
+        "mae",
+        "vizinho"
+      ],
+      "sfxSounds": [
+        "agua",
+        "pa",
+        "passaros",
+        "pop"
+      ],
+      "status": "teste",
+      "nota": "TESTE APENAS (20s, sistema item 6) — história nova com voz real Piper local + SFX sintetizados próprios. Não é uma história válida entregue. Regra/objeto/cenários novos (semente; cozinha/quintal); estrela sempre apagada, nunca o clímax."
+    }
+  ]
+}

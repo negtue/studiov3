@@ -1,14 +1,15 @@
 # Extensões de cenário — caminhada (WalkStrip)
 
-Quando a história mostra o Guto **andando** pela cidade ou pelo bairro, o fundo
-não pode ficar parado: os prédios/casas precisam passar. Este sistema monta
-uma rua longa com vários trechos (`far.png`) lado a lado e faz a câmera
-acompanhar o Guto enquanto ele anda.
+Quando a história mostra o Guto **andando** pela cidade, pelo bairro ou
+pela praça, o fundo não pode ficar parado: os prédios/casas/árvores
+precisam passar. Este sistema monta uma rua longa com vários trechos
+(`far.png`) lado a lado e faz a câmera acompanhar o Guto enquanto ele anda.
 
 ## O que existe hoje
 
 | Cenário | Trechos (em ordem) | O que muda |
 | --- | --- | --- |
+| `praca` | `praca` (base) → `praca-b` | O mesmo banco no mesmo lugar, árvores/flores diferentes, sem chafariz: a caminhada passa duas vezes pelo mesmo banco (o dia recomeça) |
 | `cidade` | `cidade` (base) → `cidade-b` → `cidade-c` | Prédios diferentes: alturas, cores, janelas, toldo/loja |
 | `bairro` | `bairro` (base) → `bairro-b` → `bairro-c` | Casas diferentes: telhado, formato, porta/janela, árvore/cerca |
 
@@ -101,6 +102,28 @@ npx remotion still WalkShowcaseBairro --frame=0
 - O `WalkShowcase` usa 180 frames. Para um uso numa história, monte a
   composição com a duração que o roteiro pedir e passe
   `durationInFrames` no `WalkStrip`.
+
+## Caminhada dentro de um episódio (corte com pose "walk")
+
+Desde "O relógio parado", um corte com `pose: "walk"` num cenário com
+extensões NÃO anda no lugar: o `PilotoV3` renderiza esse corte com o
+`WalkStrip` dentro de uma `<Sequence>` (o frame local da Sequence é o
+frame da caminhada), com o `zoom`/`panY` do corte (mesma regra de legenda
+fora das pernas dos cortes normais) e a legenda por cima. Regras:
+
+- Só vale para o Guto sozinho em cena (o `WalkStrip` só desenha o Guto);
+  qualquer outro elenco cai no caminho normal (pose walk, cenário parado).
+- O `panX` do corte fica em `0 → 0`: o pan é do próprio `WalkStrip`.
+- O gesto do corte deve ser `"none"` (braços balançando com a passada);
+  sem ele, o gesto derivado de quem fala (`"abre"`) trava os braços
+  abertos enquanto as pernas andam.
+- A duração do corte é a duração da caminhada: ~2s por trecho
+  (a caminhada da praça tem 2 trechos e 4,8s no plano de cortes do
+  relógio). O relógio da história (`clockRunning`) passa pelo corte
+  como nos cortes normais.
+- Isso resolve a lacuna 4 do vocabulário de encenação
+  ("andar-com-cenário-rolando", agora ação `andar-com-cenario-rolando`
+  em `src/engine/staging.ts` / `staging-map.json`).
 
 ## O que NÃO fazer
 

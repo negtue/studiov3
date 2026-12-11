@@ -1,0 +1,302 @@
+{
+  "$defs": {
+    "characterId": {
+      "description": "Personagens com rig registrado. Guto é sempre o protagonista/narrador; os outros são coadjuvantes.",
+      "enum": [
+        "guto",
+        "guto_adolescente",
+        "guto_adulto",
+        "irma",
+        "mae",
+        "pai",
+        "vo_dalva",
+        "vizinho",
+        "colega"
+      ],
+      "type": "string"
+    },
+    "sceneId": {
+      "description": "Cenários existentes. Se a história pedir um lugar novo, criar o cenário antes (ver 'Se a história pedir um cenário novo' em docs/ITEM6-FERRAMENTA-EPISODIO.md) — não inventar sceneId aqui.",
+      "enum": [
+        "sala",
+        "cozinha",
+        "quarto",
+        "rua",
+        "escola",
+        "praca",
+        "banheiro",
+        "quintal",
+        "bairro",
+        "cidade"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "https://studiov3.local/schemas/story-form.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Entrada da ferramenta de montar episódio. Quem preenche é a IA (não o Adeni): TODOS os campos são obrigatórios, para a história nunca chegar incompleta. A regra mágica tem no máximo 12 palavras. Cada linha tem que trazer a AÇÃO VISÍVEL na tela — tudo que é falado tem que acontecer (Vitinho). Os cortes NÃO são decididos aqui — o Antigravity decide os limites depois de gerar o áudio (ver docs/ITEM6-FERRAMENTA-EPISODIO.md). A tabela de SFX começa vazia: cada história cria a sua, nunca copiar a do piloto.",
+  "properties": {
+    "episodeId": {
+      "description": "Slug minúsculo com hífens. Ex.: carta-esquecida. Vira o nome da pasta em public/.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "lines": {
+      "description": "As falas, na ordem. lineId sequencial a partir de 1. O falante pode NÃO estar no elenco: é o narrador fora de cena (ex.: Guto narra e só a Vó Dalva aparece — ela ouve a narração).",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cast": {
+            "description": "Quem está EM CENA nesta fala (1 ou 2 personagens).",
+            "items": {
+              "$ref": "#/$defs/characterId"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "expression": {
+            "enum": [
+              "neutro",
+              "feliz",
+              "triste",
+              "medo",
+              "surpresa",
+              "choro",
+              "tensao",
+              "culpa",
+              "carinho"
+            ],
+            "type": "string"
+          },
+          "lineId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "mood": {
+            "description": "Luz/atmosfera da cena: warm (dia/aquecido), night (noite), tense (tensão). Não confundir com a expressão do rosto.",
+            "enum": [
+              "warm",
+              "night",
+              "tense"
+            ],
+            "type": "string"
+          },
+          "prop": {
+            "description": "Adereço em cena. 'caixa-correio' já existe como adereço do cenário bairro (não desenha nada extra). 'carta' é o envelope fechado; 'carta-aberta' é a carta aberta para leitura (geralmente prop de corte). Novo prop = novo desenho no DiegeticProp (PilotoV3.tsx) — avisar o Antigravity.",
+            "enum": [
+              "none",
+              "close_estrela",
+              "bolo",
+              "bolo_queimado",
+              "cobertor",
+              "cartaz",
+              "carta",
+              "caixa-correio",
+              "carta-aberta"
+            ],
+            "type": "string"
+          },
+          "sceneId": {
+            "$ref": "#/$defs/sceneId"
+          },
+          "speaker": {
+            "$ref": "#/$defs/characterId"
+          },
+          "starState": {
+            "description": "Estado da estrela no peito do Guto nesta fala.",
+            "enum": [
+              "acesa",
+              "apagada",
+              "tremendo",
+              "gigante"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "description": "A fala exata, como vai ser narrada. Uma fala por linha do formulário.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "acao": {
+            "description": "Ação VISÍVEL na tela nesta fala — o que o personagem FAZ, o que muda na tela, o que aparece. REGRA DO VITINHO: tudo que é falado tem que acontecer. Sem ação visível a fala não entra. Ex.: 'Guto aponta para a caixa de correio trancada com cadeado'.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "view": {
+            "description": "Ângulo da câmera nesta fala (opcional; padrão \"frontal\"). \"3q\" é o 3/4 usado nos cortes de dois personagens. Os personagens são sempre de frente (Vitinho); a variedade de plano vem do enquadramento (close, porta-moldura, plano aberto, dia/noite) — não de girar o personagem.",
+            "enum": [
+              "frontal",
+              "3q"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "lineId",
+          "speaker",
+          "text",
+          "sceneId",
+          "mood",
+          "cast",
+          "expression",
+          "starState",
+          "prop",
+          "acao"
+        ],
+        "type": "object"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "type": "array"
+    },
+    "sfx": {
+      "additionalProperties": false,
+      "description": "Tabela de SFX DESTA história. Começa VAZIA por padrão. Só entra som que a história pede — uma história sem chuva não tem chuva, trovão só quando a história fala de trovão. Nunca copiar a tabela do piloto.",
+      "properties": {
+        "events": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "atSec": {
+                "description": "Segundo (na linha) em que o som entra; omitido = início da linha.",
+                "minimum": 0,
+                "type": "number"
+              },
+              "lineId": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sound": {
+                "enum": [
+                  "chuva",
+                  "trovao",
+                  "porta",
+                  "estrela",
+                  "whoosh"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "lineId",
+              "sound"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rainLines": {
+          "description": "Linhas com cama de chuva contínua (só se a história tem chuva).",
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "events",
+        "rainLines"
+      ],
+      "type": "object"
+    },
+    "story": {
+      "additionalProperties": false,
+      "properties": {
+        "emotion": {
+          "description": "A emoção social que vira regra física (formato Vitinho).",
+          "enum": [
+            "vergonha",
+            "luto",
+            "medo",
+            "saudade",
+            "aparencia",
+            "culpa",
+            "amor-nao-dito"
+          ],
+          "type": "string"
+        },
+        "moral": {
+          "description": "A moral em uma frase só — o que o episódio prova no fim.",
+          "maxLength": 140,
+          "minLength": 1,
+          "type": "string"
+        },
+        "narrator": {
+          "$ref": "#/$defs/characterId",
+          "description": "Quem conta a história. Quase sempre o Guto."
+        },
+        "object": {
+          "description": "Objeto físico visível que carrega a regra. REGRA ANTI-REPETIÇÃO: tem que ser DIFERENTE do objeto de todas as histórias do registro — e a estrela da camisa é identidade do Guto, não objeto mágico: o piloto e a demo já repetiram o clímax 'a estrela acende/apaga', e a validação recusa a próxima história com clímax de estrela. Ex.: carta, relógio, porta, semente.",
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+        },
+        "protagonist": {
+          "$ref": "#/$defs/characterId",
+          "description": "Quem vive a história. Quase sempre o Guto (ele é o protagonista e narrador)."
+        },
+        "rule": {
+          "description": "A regra mágica em UMA frase, no máximo 12 palavras. Ex.: 'carta esquecida, quando é entregue, acende uma estrela' (8 palavras).",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "premissa": {
+          "description": "A história em uma frase — o que acontece, com quem, onde. Tem que ser DIFERENTE da premissa de todas as histórias do registro (registry.json). Ex.: 'Guto encontra uma carta esquecida há anos na caixa de correio do bairro e decide entregá-la à Vó Dalva.'",
+          "maxLength": 140,
+          "minLength": 1,
+          "type": "string"
+        },
+        "virada": {
+          "description": "A revelação que reenquadra tudo (Vitinho). Ex.: 'A carta era esperada a vida inteira'.",
+          "maxLength": 140,
+          "minLength": 1,
+          "type": "string"
+        },
+        "perguntaFinal": {
+          "description": "A pergunta direta ao espectador no fechamento, que ativa os comentários. Ex.: 'E você, tem alguma carta esquecida para entregar?'",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "emotion",
+        "object",
+        "moral",
+        "protagonist",
+        "narrator",
+        "premissa",
+        "virada",
+        "perguntaFinal"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "description": "Título de trabalho da história (não é o título do vídeo).",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "voice": {
+      "description": "PARÂMETRO — voz da narração. Pode ficar vazio: o Voice Studio é o item 7 e decide depois. Ex. do piloto: 'mixed(pt-BR-ThalitaMultilingual + pt-BR-Francisca)'.",
+      "maxLength": 120,
+      "type": "string"
+    }
+  },
+  "required": [
+    "episodeId",
+    "title",
+    "story",
+    "voice",
+    "lines",
+    "sfx"
+  ],
+  "title": "Formulário guiado de história — item 6",
+  "type": "object"
+}

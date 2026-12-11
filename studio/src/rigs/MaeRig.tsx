@@ -7,6 +7,7 @@ import {
   Eyes,
   INK,
   MouthViseme,
+  SweatDrops,
 } from "./shared";
 
 /**
@@ -23,8 +24,9 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
   lookAt,
   blink,
   frame,
+  acting,
 }) => {
-  const breatheY = Math.sin(frame * 0.1 + 1.2) * 1.6;
+  const breatheY = Math.sin(frame * 0.1 + 1.2) * 2.6;
   const is3q = view === "3q";
 
   let armL = 9;
@@ -35,18 +37,58 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
   let headNod = 0;
 
   if (gesture === "aponta") {
-    armR = -56;
+    // Apontar: a mão balança de leve (apresentando o objeto) — antes era
+    // um ângulo fixo e o gesto lia como pose parada (Vizinho, 2026-12-10).
+    armR = -56 + Math.sin(frame * 0.16) * 7;
     elbowR = -14;
+  } else if (gesture === "aponta-esq") {
+    // Apontar para a esquerda da tela (espelho do "aponta": o cotovelo
+    // espelha o sinal — "aponta" usa elbowR -14, aqui elbowL +14).
+    armL = 56 + Math.sin(frame * 0.16) * 7;
+    elbowL = 14;
   } else if (gesture === "abre") {
-    armL = 42;
+    // Braços abertos pulsam (abrem/fecham ±8° juntos) — antes era um
+    // ângulo fixo e o personagem congelava em pose no meio do corte.
+    armL = 42 + Math.sin(frame * 0.14) * 8;
     elbowL = -12;
-    armR = -42;
+    armR = -42 - Math.sin(frame * 0.14) * 8;
     elbowR = 12;
   } else if (gesture === "segura") {
-    armL = 28;
+    // Segura algo: as mãos balançam o objeto de leve (±4°) — antes era
+    // ângulo fixo e o gesto mais comum congelava no meio do corte.
+    armL = 28 + Math.sin(frame * 0.12) * 4;
     elbowL = -46;
-    armR = -28;
+    armR = -28 - Math.sin(frame * 0.12) * 4;
     elbowR = 46;
+  } else if (gesture === "plantar") {
+    // Plantar/cavar (com a pose "kneel"): braços estendidos para baixo,
+    // mãos juntas na terra, cabeça curvada. Sinal: no braço esquerdo,
+    // ângulo NEGATIVO aproxima a mão do centro (positivo afasta); no
+    // direito é o espelho. (A v1 tinha o sinal trocado e as mãos ficavam
+    // ao lado do corpo, fora do monte.)
+    armL = -10;
+    elbowL = -20;
+    armR = 10;
+    elbowR = 20;
+    headNod = 18;
+    headTilt = 8;
+  } else if (gesture === "tocar") {
+    // Alcançar/tocar: braço direito estendido reto até o objeto, cabeça
+    // virada para a mão (âncora do prop: palco (730, 1241), stageLeft 260).
+    armL = 12;
+    elbowL = -6;
+    armR = -88 + Math.sin(frame * 0.14) * 4;
+    elbowR = 0;
+    headTilt = -3;
+  } else if (gesture === "olhar-baixo") {
+    // Ler/olhar para baixo: mãos juntas segurando o que se lê (como
+    // "segura"), cabeça inclinada para baixo de verdade.
+    armL = 28 + Math.sin(frame * 0.12) * 3;
+    elbowL = -46;
+    armR = -28 - Math.sin(frame * 0.12) * 3;
+    elbowR = 46;
+    headNod = 18;
+    headTilt = -2;
   }
 
   if (expression === "tensao") {
@@ -57,12 +99,36 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
     headNod = 5;
   }
 
+  // VIDA PARADA + envelope do gesto (lote vida, A6a/A6b): mesmos princípios
+  // do GutoRig — peso, cabeça e braços nunca congelam; as pernas ficam
+  // plantadas. O grupo externo inclui as pernas, então o peso aqui é só
+  // rotação de ±1° em torno do quadril (os pés não saem do lugar).
+  const gs = acting?.gestureScale ?? 1;
+  const idleArm = Math.sin(frame * 0.05 + 0.7) * 3.5;
+  armL = 9 + (armL - 9) * gs + idleArm;
+  elbowL = -6 + (elbowL + 6) * gs;
+  armR = -9 + (armR + 9) * gs - idleArm;
+  elbowR = 6 + (elbowR - 6) * gs;
+  headTilt += Math.sin(frame * 0.03 + 0.9) * 2.2;
+  headNod += Math.sin(frame * 0.06 + 0.4) * 1.8;
+  const idleLean = Math.sin(frame * 0.045) * 1.8;
+
   const walkPhase = pose === "walk" ? Math.sin(frame * 0.35) : 0;
   const legL = pose === "sit" ? 76 : pose === "walk" ? walkPhase * 18 : 0;
   const kneeL = pose === "sit" ? -86 : pose === "walk" ? Math.max(0, -walkPhase) * -22 : 0;
   const legR = pose === "sit" ? 70 : pose === "walk" ? -walkPhase * 18 : 0;
   const kneeR = pose === "sit" ? -82 : pose === "walk" ? Math.max(0, walkPhase) * -22 : 0;
-  const bodyDy = pose === "sit" ? -44 : 0;
+  // Ajoelhar ("kneel", com o gesto "plantar"): mesmo desenho do GutoRig —
+  // quadril desce ~95 px, joelho de trás no chão, pé da frente plantado.
+  const kneelFront = pose === "kneel";
+  const bodyDy = pose === "sit" ? -44 : kneelFront ? 95 : 0;
+  // Plantar: o tronco desce para a terra (ombros para baixo) e as mãos
+  // "amassam" a terra num vai-e-vem lento (K2: movimento contínuo).
+  const plantDropPx = gesture === "plantar" ? 30 : 0;
+  const plantPress = gesture === "plantar" ? Math.sin(frame * 0.25) * 4 : 0;
+  // Amassar a terra (gesto "plantar"): vai-e-vem lento e simétrico (K2).
+  armL += plantPress;
+  armR -= plantPress;
 
   return (
     <svg
@@ -73,6 +139,59 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
     >
       <ContactShadow cx={300} cy={946} width={205} />
       <g transform={`translate(300 ${680 + bodyDy + breatheY})`}>
+        {kneelFront ? (
+          <>
+            {/* Pernas ajoelhadas (pose "kneel", com o gesto "plantar"):
+                joelho esquerdo no chão atrás, canela rente ao chão; perna
+                direita na frente, coxa quase horizontal, pé plantado.
+                Mesmo desenho do GutoRig; o chão continua em y local ≈ 120. */}
+            <g>
+              <path d="M -24 0 L -110 95" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M -24 0 L -110 95" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <path d="M -110 95 L -190 100" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M -110 95 L -190 100" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <g transform="translate(-190 100) scale(-1 1)">
+                <path
+                  d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z"
+                  fill="#E07A5F"
+                  stroke={INK}
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z"
+                  fill="#FFFDF8"
+                  stroke={INK}
+                  strokeWidth={3.8}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+            <g>
+              <path d="M 24 0 L 108 30" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M 24 0 L 108 30" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <path d="M 108 30 L 125 100" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M 108 30 L 125 100" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <g transform="translate(125 100)">
+                <path
+                  d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z"
+                  fill="#E07A5F"
+                  stroke={INK}
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z"
+                  fill="#FFFDF8"
+                  stroke={INK}
+                  strokeWidth={3.8}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+          </>
+        ) : (
+          <>
         {/* Perna esquerda */}
         <g transform={`translate(-26 -8) rotate(${legL.toFixed(2)})`}>
           <path
@@ -144,9 +263,11 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
             </g>
           </g>
         </g>
+          </>
+        )}
 
-        {/* Tronco esguio + Braços */}
-        <g>
+        {/* Tronco esguio + Braços (o peso balança só o tronco; as pernas ficam plantadas) */}
+        <g transform={`translate(0 ${plantDropPx}) rotate(${idleLean.toFixed(2)})`}>
           {/* Braço esquerdo */}
           <g transform={`translate(-64 -188) rotate(${armL.toFixed(2)})`}>
             <path
@@ -266,6 +387,12 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               leftX={is3q ? -40 : -46}
               rightX={is3q ? 38 : 46}
               scaleRight={1}
+              // A expressão da linha manda no rosto: tensao aperta os
+              // olhos (squint) — o acting explícito tem precedência.
+              eyelidClose={
+                acting?.eyelidClose ??
+                (expression === "tensao" ? 0.55 : undefined)
+              }
             />
 
             <ellipse
@@ -282,6 +409,8 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               expression={expression}
               x={is3q ? -4 : 0}
               y={65}
+              // Surpresa abre a mandíbula junto com o "O" da boca.
+              jawDropPx={acting?.jawDropPx ?? (expression === "surpresa" ? 8 : 0)}
             />
 
             <path
@@ -298,6 +427,9 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               baseY={-56}
               strokeWidth={6.5}
             />
+            {(expression === "tensao" || expression === "medo") && (
+              <SweatDrops frame={frame} />
+            )}
           </g>
 
           {/* Braço direito em primeiro plano sem costura/bolinha */}

@@ -8,6 +8,9 @@
     "build:smoke": "npx remotion render src/index.ts TechSmokeTest out/tech-smoke-test.mp4",
     "build:prova": "npx remotion render src/index.ts ProvaFase2 out/prova-fase2.mp4",
     "build:piloto": "npx remotion render src/index.ts PilotoV3 out/piloto-v3.mp4",
+    "build:carta": "npx remotion render src/index.ts CartaEsquecida out/carta-esquecida-TESTE.mp4",
+    "build:relogio": "npx remotion render src/index.ts RelogioParado out/relogio-parado.mp4",
+    "build:semente": "npx remotion render src/index.ts SementeDaSaudade out/semente-da-saudade-TESTE.mp4",
     "typecheck": "npx tsc --noEmit",
     "qa": "node packages/qa/run_qa.mjs"
   },

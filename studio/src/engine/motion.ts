@@ -37,6 +37,37 @@ export function easeOutBack(t: number, overshoot = 1.15): number {
   return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
 }
 
+/**
+ * Envelope do gesto dentro de um corte (A6b — antecipação e continuação).
+ * O gesto NUNCA começa do nada nem para seco:
+ * - 0–10% do corte: ANTECIPAÇÃO — o braço fica quase neutro (scale 0,25)
+ *   e o corpo recua levemente (o rig inclina para trás quando scale < 0,6).
+ * - 10–30%: o gesto entra com easeOutBack — ACELERA e passa um pouco do
+ *   alvo (overshoot 1,06) antes de assentar (A6a: aceleração, nunca
+ *   velocidade constante).
+ * - 30–80%: gesto cheio (scale 1,0).
+ * - 80–100%: CONTINUAÇÃO — o gesto relaxa um pouco (scale → 0,92) em
+ *   vez de congelar no alvo até o corte seco; o próximo corte tem o seu
+ *   próprio envelope, então não há salto.
+ * `localU` é o progresso 0→1 do corte. Devolve a escala 0..~1,06 a aplicar
+ * aos ângulos do gesto (do neutro até o gesto cheio).
+ */
+export function gestureEnvelope(localU: number): { scale: number } {
+  const u = clamp(localU, 0, 1);
+  if (u < 0.1) return { scale: 0.25 };
+  if (u < 0.3) {
+    const v = easeOutBack((u - 0.1) / 0.2, 1.4);
+    return { scale: 0.25 + (1.06 - 0.25) * v };
+  }
+  if (u < 0.45) {
+    // Assentamento do overshoot: 1,06 → 1,0.
+    return { scale: 1.06 - 0.06 * smoothstep((u - 0.3) / 0.15) };
+  }
+  if (u < 0.8) return { scale: 1 };
+  // Continuação: relaxa para 0,92 até o fim do corte.
+  return { scale: 1 - 0.08 * smoothstep((u - 0.8) / 0.2) };
+}
+
 export function mixHexColor(hexA: string, hexB: string, t: number): string {
   const u = clamp(t, 0, 1);
   const parse = (h: string) => {

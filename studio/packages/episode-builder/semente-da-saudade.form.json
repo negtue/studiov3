@@ -1,0 +1,185 @@
+{
+  "_nota": "Formulário de 'A semente plantada à noite' — REVISÃO 2026-12-10 (veredito do Adeni 21:39 + ritmo K2 21:47). Duas linhas novas mostram o que antes era só dito: L3 Mãe PLANTA a erva no quintal à noite (pose kneel + gesto plantar, prop erva) e L6 Guto PLANTA a bolinha (kneel + plantar, prop bolinha). A L3 antiga foi dividida: plantar (L3, noite) e fazer o chá (L4, manhã). A L4 antiga foi dividida: culpa segurando a bolinha (L5) e plantar a bolinha (L6). SFX: 'pa' agora em L3 e L6 (cavar/plantar). O ritmo (K2 endurecido) é feito no plano de cortes: linhas longas viram 2 planos. REVISÃO vizinho 2026-12-10: L2 virou \"aponta-esq\" (braço esquerdo, vaso à esquerda dele) — o gesto \"abre\" era uma pose parada.",
+  "episodeId": "semente-da-saudade",
+  "lines": [
+    {
+      "acao": "Guto segura o pacotinho de sementes no quintal à noite",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 1,
+      "mood": "noite",
+      "prop": "semente",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Toda semente plantada à noite nasce de manhã."
+    },
+    {
+      "acao": "Vizinho e Guto apontam juntos para o vaso com a flor nascida no quintal",
+      "cast": [
+        "vizinho",
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 2,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "O vizinho plantou flor e acordou com flor."
+    },
+    {
+      "acao": "Mãe ajoelhada planta a mudinha de erva no monte de terra no quintal",
+      "cast": [
+        "mae"
+      ],
+      "expression": "neutro",
+      "lineId": 3,
+      "mood": "noite",
+      "prop": "erva",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "A mãe plantou erva no quintal."
+    },
+    {
+      "acao": "Mãe aponta para o vapor subindo da panela na cozinha",
+      "cast": [
+        "mae"
+      ],
+      "expression": "neutro",
+      "lineId": 4,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "cozinha",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "De manhã, fez chá com ela."
+    },
+    {
+      "acao": "Guto segura a bolinha de gude com cara de culpa",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "lineId": 5,
+      "mood": "noite",
+      "prop": "bolinha",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Eu não tinha semente."
+    },
+    {
+      "acao": "Guto ajoelhado planta a bolinha no monte de terra no quintal",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "lineId": 6,
+      "mood": "noite",
+      "prop": "bolinha",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Plantei minha bolinha."
+    },
+    {
+      "acao": "Guto esperou com os ombros caídos diante da terra vazia",
+      "cast": [
+        "guto"
+      ],
+      "expression": "triste",
+      "lineId": 7,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "De manhã, nada nasceu. Só terra."
+    },
+    {
+      "acao": "Guto passa pelo quintal com o regador na mão",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 8,
+      "mood": "warm",
+      "prop": "regador",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Peguei o regador e atravessei o quintal."
+    },
+    {
+      "acao": "Guto segura a bola perdida que achou cavando na terra",
+      "cast": [
+        "guto"
+      ],
+      "expression": "surpresa",
+      "lineId": 9,
+      "mood": "warm",
+      "prop": "bola",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Cavei e achei minha bola perdida."
+    },
+    {
+      "acao": "Guto segura a bola contra o peito, sorrindo",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "lineId": 10,
+      "mood": "noite",
+      "prop": "bola",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "A semente cresce o que você sente falta."
+    }
+  ],
+  "sfx": {
+    "events": [
+      {
+        "lineId": 3,
+        "sound": "pa"
+      },
+      {
+        "lineId": 6,
+        "sound": "pa"
+      },
+      {
+        "lineId": 7,
+        "sound": "passaros"
+      },
+      {
+        "lineId": 8,
+        "sound": "agua"
+      },
+      {
+        "lineId": 9,
+        "sound": "pop"
+      }
+    ],
+    "rainLines": []
+  },
+  "story": {
+    "emotion": "saudade",
+    "moral": "A semente cresce o que você sente falta.",
+    "narrator": "guto",
+    "object": "semente",
+    "perguntaFinal": "E você, o que plantaria hoje à noite?",
+    "premissa": "Guto planta sua bolinha favorita no quintal à noite e de manhã encontra a bola perdida.",
+    "protagonist": "guto",
+    "rule": "Toda semente plantada à noite nasce de manhã.",
+    "virada": "A semente não cresce planta — cresce o que você sente falta."
+  },
+  "title": "A semente plantada à noite",
+  "voice": "piper pt_BR-faber-medium (local, VM)"
+}

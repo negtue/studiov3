@@ -35,7 +35,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
   frame,
   acting,
 }) => {
-  const m = computeRigMotion({ frame, pose, gesture, view, expression });
+  const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
   const is3q = view === "3q";
   const sitFront = pose === "sit"; // "side" não existe mais no schema: todo sentar é frontal.
   const bodyDy = acting?.bodyDyPx ?? (sitFront ? -88 : m.crouchY);

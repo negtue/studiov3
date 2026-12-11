@@ -1,0 +1,137 @@
+{
+  "episodeId": "carta-esquecida",
+  "title": "A carta esquecida",
+  "story": {
+    "emotion": "saudade",
+    "moral": "O que ficou esquecido só espera alguém lembrar.",
+    "narrator": "guto",
+    "object": "carta",
+    "protagonist": "guto",
+    "rule": "carta esquecida, quando é entregue, acende uma estrela",
+    "premissa": "Guto encontra uma carta esquecida há anos na caixa de correio do bairro e decide entregá-la à Vó Dalva.",
+    "virada": "A carta era esperada a vida inteira — entregar o esquecido acende a estrela.",
+    "perguntaFinal": "E você, tem alguma carta esquecida para entregar?"
+  },
+  "voice": "",
+  "lines": [
+    {
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 1,
+      "mood": "warm",
+      "prop": "caixa-correio",
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Na nossa rua, a caixa de correio estava fechada há anos.",
+      "acao": "Guto aponta para a caixa de correio trancada com cadeado",
+      "wordCount": 11,
+      "estimatedDurationSec": 4.4,
+      "estimatedStartSec": 0.0,
+      "estimatedEndSec": 4.4
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "expression": "surpresa",
+      "lineId": 2,
+      "mood": "warm",
+      "prop": "carta",
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Hoje eu abri. Lá dentro, uma carta só, para a vó Dalva.",
+      "acao": "Guto abre a caixa e tira a carta de dentro, trazendo-a para a mão",
+      "wordCount": 12,
+      "estimatedDurationSec": 4.8,
+      "estimatedStartSec": 4.75,
+      "estimatedEndSec": 9.55
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 3,
+      "mood": "warm",
+      "prop": "carta",
+      "sceneId": "rua",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Levei até a casa dela, sem correr, sem parar.",
+      "acao": "Guto caminha pela rua segurando a carta",
+      "wordCount": 9,
+      "estimatedDurationSec": 3.6,
+      "estimatedStartSec": 9.9,
+      "estimatedEndSec": 13.5
+    },
+    {
+      "cast": [
+        "vo_dalva"
+      ],
+      "expression": "neutro",
+      "lineId": 4,
+      "mood": "warm",
+      "prop": "carta",
+      "sceneId": "sala",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Ela leu devagar, com as mãos tremendo um pouquinho.",
+      "acao": "Vó Dalva segura a carta aberta e lê, com a carta tremendo nas mãos",
+      "wordCount": 9,
+      "estimatedDurationSec": 3.6,
+      "estimatedStartSec": 13.85,
+      "estimatedEndSec": 17.45
+    },
+    {
+      "cast": [
+        "vo_dalva"
+      ],
+      "expression": "surpresa",
+      "lineId": 5,
+      "mood": "warm",
+      "prop": "carta",
+      "sceneId": "sala",
+      "speaker": "vo_dalva",
+      "starState": "apagada",
+      "text": "Essa carta... eu esperei por ela a vida inteira.",
+      "acao": "Vó Dalva aperta a carta aberta contra o peito, surpresa",
+      "wordCount": 9,
+      "estimatedDurationSec": 3.6,
+      "estimatedStartSec": 17.8,
+      "estimatedEndSec": 21.4
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "lineId": 6,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "sala",
+      "speaker": "guto",
+      "starState": "acesa",
+      "text": "Na nossa rua, carta esquecida, quando é entregue, acende uma estrela.",
+      "acao": "Close no Guto: a estrela do peito acende",
+      "wordCount": 11,
+      "estimatedDurationSec": 4.4,
+      "estimatedStartSec": 21.75,
+      "estimatedEndSec": 26.15
+    }
+  ],
+  "cuts": [],
+  "sfx": {
+    "events": [],
+    "rainLines": []
+  },
+  "status": "base — cortes pendentes (Antigravity)",
+  "stats": {
+    "lines": 6,
+    "words": 61,
+    "estimatedDurationSec": 26.15
+  }
+}

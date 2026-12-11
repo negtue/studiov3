@@ -166,7 +166,13 @@ export const Subtitles: React.FC<SubtitlesProps> = ({
         display: "flex",
         justifyContent: "center",
         flexWrap: "wrap",
-        gap: "12px 18px",
+        // Folga entre palavras 32 px (era 18 px): o traço de 13 px do
+        // contorno come 6,5 px de cada lado da palavra, e a palavra atual
+        // cresce com o scale — com 18 px a folga livre chegava a ~0 px e
+        // as palavras saíam grudadas ("plantouflor", "eacordoucom" no
+        // corte do Vizinho, 2026-12-10). Com 32 px a folga livre fica
+        // ≥ ~12 px mesmo com traço + scale.
+        gap: "12px 32px",
         pointerEvents: "none",
         fontFamily,
         fontWeight: 700,
@@ -185,7 +191,10 @@ export const Subtitles: React.FC<SubtitlesProps> = ({
               WebkitTextStroke: "13px #140F0C",
               paintOrder: "stroke fill",
               textShadow: "0 4px 0 #140F0C",
-              transform: isCurrent ? "scale(1.06)" : "scale(1)",
+              // Pop da palavra atual 1.03 (era 1.06): 1.06 crescia a palavra
+              // ~11 px de cada lado e fechava a folga entre palavras junto
+              // com o traço — parte da causa das palavras grudadas.
+              transform: isCurrent ? "scale(1.03)" : "scale(1)",
               display: "inline-block",
             }}
           >

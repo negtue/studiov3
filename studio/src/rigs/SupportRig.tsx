@@ -194,7 +194,7 @@ export function makeSupportRig(
   }) => {
     // Frontal apenas: 3q cai em frontal (coadjuvante não tem 3/4).
     void view;
-    const m = computeRigMotion({ frame, pose, gesture, view: "frontal", expression });
+    const m = computeRigMotion({ frame, pose, gesture, view: "frontal", expression, gestureScale: acting?.gestureScale });
     const isSitting = pose === "sit";
     const bodyDy = isSitting ? SIT_DY : 0;
     const sitFront = isSitting;

@@ -3,6 +3,14 @@
 Remixa o master.wav do piloto com SFX reais (Pixabay, gratuitos, sem Content ID),
 por cima da voz já aprovada — sem regenerar a narração.
 
+IMPORTANTE — SFX é por história, não é global:
+- Cada SFX só entra onde a tabela abaixo manda (SFX_EVENTS / RAIN_LINES).
+  Uma história sem chuva NÃO tem chuva; o trovão só toca quando a história
+  fala de trovão; a porta só toca quando alguém sai/entrar; o sino só toca
+  quando a estrela acende. Nada é aplicado no episódio inteiro.
+- Para uma história nova, crie uma NOVA tabela com só os SFX daquela
+  história. Não reutilize a tabela do piloto.
+
 Uso:
     python remix_sfx.py [master_in] [master_out]
 

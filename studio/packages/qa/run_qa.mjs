@@ -24,6 +24,10 @@ const REQUIRED_SCENES = [
   "rua",
   "escola",
   "praca",
+  "banheiro",
+  "quintal",
+  "bairro",
+  "cidade",
 ];
 
 const results = [];
@@ -109,7 +113,7 @@ record(
   "scenes-png",
   sceneFailures.length === 0,
   sceneFailures.length === 0
-    ? `${REQUIRED_SCENES.length}/6 far.png files verified at 1080x1920`
+    ? `${REQUIRED_SCENES.length}/${REQUIRED_SCENES.length} far.png files verified at 1080x1920`
     : sceneFailures.join("; "),
 );
 

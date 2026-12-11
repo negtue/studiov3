@@ -8,6 +8,7 @@ import {
   Eyes,
   INK,
   MouthViseme,
+  SweatDrops,
 } from "./shared";
 
 function starPath(cx: number, cy: number, re: number, ri: number): string {
@@ -24,6 +25,7 @@ function starPath(cx: number, cy: number, re: number, ri: number): string {
 const HANDLED_GESTURES = new Set([
   "none",
   "aponta",
+  "aponta-esq",
   "abre",
   "maos-rosto",
   "maos-peito",
@@ -35,6 +37,12 @@ const HANDLED_GESTURES = new Set([
   "segura",
   "corre",
   "ouvinte",
+  /** Plantar/cavar (pose "kneel"): mãos na terra. Tocar (alcançar/tocar):
+   * braço estendido até o objeto. Olhar-baixo (ler): cabeça inclinada
+   * para baixo, mãos segurando o que se lê. */
+  "plantar",
+  "tocar",
+  "olhar-baixo",
 ]);
 const warnedGestures = new Set<string>();
 
@@ -55,8 +63,16 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
   frame,
   acting,
 }) => {
-  const breatheY = Math.sin(frame * 0.11) * 1.8;
+  const breatheY = Math.sin(frame * 0.11) * 2.8;
   const is3q = view === "3q";
+  // VIDA PARADA (lote vida, A6a/A6b — amplitudes subidas no passe de
+  // movimento, 2026-12-10): peso, cabeça e braços nunca congelam.
+  // Tudo move só tronco/cabeça/braços — as pernas ficam fora do grupo do
+  // tronco e os pés continuam plantados (bar A1).
+  const swayX = Math.sin(frame * 0.045) * 6; // peso de um pé para o outro
+  const idleHeadTilt = Math.sin(frame * 0.03 + 0.9) * 2.2;
+  const idleHeadNod = Math.sin(frame * 0.06 + 0.4) * 1.8;
+  const idleArm = Math.sin(frame * 0.05 + 0.7) * 4;
 
   let armL = 10;
   let elbowL = -8;
@@ -66,25 +82,36 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
   let headNod = 0;
 
   if (gesture === "aponta") {
-    armR = -72;
+    // Apontar: a mão BALANÇA de leve (apresentando o objeto) — antes era
+    // um ângulo fixo e o gesto lia como pose parada (Vizinho, 2026-12-10).
+    armR = -72 + Math.sin(frame * 0.16) * 7;
     elbowR = -16;
     armL = 14;
     headTilt = -2.5;
+  } else if (gesture === "aponta-esq") {
+    // Apontar para a esquerda da tela (espelho do "aponta": o cotovelo
+    // espelha o sinal — "aponta" usa elbowR -16, aqui elbowL +16).
+    armL = 72 + Math.sin(frame * 0.16) * 7;
+    elbowL = 16;
+    armR = -14;
+    headTilt = 2.5;
   } else if (gesture === "abre") {
-    armL = 52;
+    // Braços abertos PULSAM (abrem/fecham ±8° juntos) — antes era um
+    // ângulo fixo e o personagem congelava em pose no meio do corte.
+    armL = 52 + Math.sin(frame * 0.14) * 8;
     elbowL = -12;
-    armR = -52;
+    armR = -52 - Math.sin(frame * 0.14) * 8;
     elbowR = 12;
     headTilt = 2;
   } else if (gesture === "maos-rosto") {
-    armL = 82;
+    armL = 82 + Math.sin(frame * 0.12) * 3;
     elbowL = 74;
-    armR = -82;
+    armR = -82 - Math.sin(frame * 0.12) * 3;
     elbowR = -74;
   } else if (gesture === "ombros-caidos" || gesture === "recolhido") {
-    armL = 5;
+    armL = 5 + Math.sin(frame * 0.12) * 3;
     elbowL = 6;
-    armR = -5;
+    armR = -5 - Math.sin(frame * 0.12) * 3;
     elbowR = -6;
     headNod = 6;
   } else if (gesture === "comemora") {
@@ -93,21 +120,23 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
     armR = -124;
     elbowR = 16;
   } else if (gesture === "mao-estrela") {
-    armL = 12;
+    armL = 12 + Math.sin(frame * 0.12) * 3;
     elbowL = -22;
-    armR = -24;
+    armR = -24 - Math.sin(frame * 0.12) * 3;
     elbowR = 116;
   } else if (gesture === "acolhe") {
-    armL = 18;
+    armL = 18 + Math.sin(frame * 0.12) * 3;
     elbowL = -26;
-    armR = -22;
+    armR = -22 - Math.sin(frame * 0.12) * 3;
     elbowR = 48;
   } else if (gesture === "segura") {
     // Segura algo na frente do corpo: braços voltados para dentro, mãos se
-    // encontram no centro da barriga (cotovelos dobram para dentro).
-    armL = -20;
+    // encontram no centro da barriga (cotovelos dobram para dentro). As
+    // mãos balançam o objeto de leve (±4°) — antes era ângulo fixo e o
+    // gesto mais comum do vídeo congelava no meio do corte.
+    armL = -20 + Math.sin(frame * 0.12) * 4;
     elbowL = -58;
-    armR = 20;
+    armR = 20 - Math.sin(frame * 0.12) * 4;
     elbowR = 58;
   } else if (gesture === "corre") {
     // Corrida: braços dobrados bombeando em oposição às pernas.
@@ -118,19 +147,62 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
     elbowR = 60;
   } else if (gesture === "maos-peito") {
     // Mãos no peito (promessa/sinceridade): mãos se encontram no peito.
-    armL = 40;
+    armL = 40 + Math.sin(frame * 0.12) * 3;
     elbowL = -95;
-    armR = -40;
+    armR = -40 - Math.sin(frame * 0.12) * 3;
     elbowR = 95;
   } else if (gesture === "ouvinte") {
     // Ouvinte: braços relaxados, cabeça levemente inclinada para quem fala.
-    armL = 8;
+    armL = 8 + Math.sin(frame * 0.12) * 3;
     elbowL = -10;
-    armR = -8;
+    armR = -8 - Math.sin(frame * 0.12) * 3;
     elbowR = 10;
     headTilt = 4;
     headNod = 2;
+  } else if (gesture === "plantar") {
+    // Plantar/cavar (com a pose "kneel"): braços estendidos para baixo,
+    // mãos juntas na frente, cabeça curvada para a terra. As mãos caem
+    // sobre o monte de terra que o DiegeticProp desenha no chão.
+    // ATENÇÃO ao sinal: no braço esquerdo, ângulo NEGATIVO aproxima a mão
+    // do centro (positivo afasta); no direito é o espelho.
+    armL = -18;
+    elbowL = -12;
+    armR = 18;
+    elbowR = 12;
+    headNod = 18;
+    headTilt = 8;
+  } else if (gesture === "tocar") {
+    // Alcançar/tocar: braço direito estendido reto até o objeto, cabeça
+    // virada para a mão. A mão cai no ponto que o DiegeticProp usa como
+    // âncora do prop (calibrado: palco (712, 1225) com stageLeft 260).
+    armL = 12;
+    elbowL = -6;
+    armR = -88;
+    elbowR = 0;
+    headTilt = -3;
+  } else if (gesture === "olhar-baixo") {
+    // Ler/olhar para baixo: mãos juntas segurando o que se lê (como
+    // "segura"), cabeça inclinada para baixo de verdade — o olhar desce
+    // junto (PilotoV3 passa lookAt para baixo neste gesto).
+    armL = -20;
+    elbowL = -58;
+    armR = 20;
+    elbowR = 58;
+    headNod = 18;
+    headTilt = -2;
   }
+
+  // Envelope do gesto (A6b): do neutro ao gesto cheio conforme a escala
+  // do corte (antecipação → entrada com overshoot → continuação). Sem
+  // escala vale o gesto cheio, como antes. O micro-balanço parado soma
+  // por cima, em oposição entre os braços.
+  const gs = acting?.gestureScale ?? 1;
+  armL = 10 + (armL - 10) * gs + idleArm;
+  elbowL = -8 + (elbowL + 8) * gs;
+  armR = -10 + (armR + 10) * gs - idleArm;
+  elbowR = 8 + (elbowR - 8) * gs;
+  headTilt += idleHeadTilt;
+  headNod += idleHeadNod;
 
   if (!HANDLED_GESTURES.has(gesture) && !warnedGestures.has(gesture)) {
     warnedGestures.add(gesture);
@@ -153,9 +225,23 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
   if (acting?.headTiltDeg !== undefined) headTilt = acting.headTiltDeg;
   if (acting?.headNodPx !== undefined) headNod = acting.headNodPx;
 
+  // Amassar a terra (gesto "plantar"): vai-e-vem lento e simétrico das
+  // duas mãos — o gesto trabalha o solo o corte inteiro (K2).
+  if (gesture === "plantar") {
+    const press = Math.sin(frame * 0.25) * 4;
+    armL += press;
+    armR -= press;
+  }
+
   let leanDeg = acting?.leanDeg ?? 0;
   // Corrida inclina o corpo para frente (salvo override de acting).
   if (gesture === "corre" && acting?.leanDeg === undefined) leanDeg = 7;
+  // Antecipação (A6b): com o gesto ainda recolhido o corpo recua 1,5°.
+  if (acting?.gestureScale !== undefined && acting.gestureScale < 0.6) {
+    leanDeg -= (0.6 - acting.gestureScale) * 2.5;
+  }
+  // Peso contínuo: ±1,8° lento, somado ao lean do gesto.
+  leanDeg += Math.sin(frame * 0.045) * 1.8;
   const shoulderDropPx = acting?.shoulderDropPx ?? 0;
   const headTurnX = acting?.headTurnX ?? 0;
   const legSwingDeg = acting?.legSwingDeg ?? 0;
@@ -170,13 +256,26 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
   const kneeL = pose === "sit" ? -86 : isMoving ? Math.max(0, -walkPhase) * kneeBend : 0;
   const legR = pose === "sit" ? 70 : isMoving ? -walkPhase * stride : 0;
   const kneeR = pose === "sit" ? -82 : isMoving ? Math.max(0, walkPhase) * kneeBend : 0;
+  // Ajoelhar ("kneel", com o gesto "plantar"): o quadril desce ~100 px
+  // (o joelho de trás vai ao chão e o pé da frente fica plantado — a
+  // linha do chão continua a mesma: pés/joelho em y local ≈ 120, que é o
+  // chão do palco; a regra da legenda usa o mesmo PÉ_NO_PALCO). As pernas
+  // são redesenhadas como no "sit": rotação de coxa/canela não faz
+  // ajoelhar — um joelho no chão pede desenho próprio, não ângulo.
+  const kneelFront = pose === "kneel";
   const defaultBodyDy =
     pose === "sit"
       ? -44
-      : isMoving
-        ? -Math.abs(Math.cos(frame * walkFreq)) * (gesture === "corre" ? 9 : 5)
-        : 0;
+      : kneelFront
+        ? 100
+        : isMoving
+          ? -Math.abs(Math.cos(frame * walkFreq)) * (gesture === "corre" ? 9 : 5)
+          : 0;
   const bodyDy = acting?.bodyDyPx ?? defaultBodyDy;
+  // Plantar: o tronco desce mais um pouco (ombros para a terra) e as mãos
+  // "amassam" a terra num vai-e-vem lento — o gesto nunca fica parado
+  // dentro do plano (régua K2: movimento contínuo dentro do corte).
+  const plantDropPx = gesture === "plantar" ? 26 : 0;
 
   // Precedência da estrela: `acting.starGlow` (0..1) é a única fonte quando
   // definido; `propState` só vale quando não há acting (caso do piloto).
@@ -219,7 +318,61 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
         <ContactShadow cx={300} cy={908} width={185} />
       ) : null}
       <g transform={`translate(300 ${675 + bodyDy})`}>
-        {sitFront ? (
+        {kneelFront ? (
+          <>
+            {/* Pernas ajoelhadas (pose "kneel", com o gesto "plantar"): o
+                joelho esquerdo vai ao chão atrás e a canela dobra para trás
+                rente ao chão; a perna direita fica na frente, coxa quase
+                horizontal e canela vertical, pé plantado. Desenho próprio
+                (traço grosso com contorno INK por baixo, como o "sit") —
+                a perna em pé girada não ajoelha. O chão continua em
+                y local ≈ 120 (joelho e pé encostam nele, bar A1). */}
+            <g>
+              <path d="M -24 0 L -110 95" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M -24 0 L -110 95" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <path d="M -110 95 L -190 100" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M -110 95 L -190 100" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <g transform="translate(-190 100) scale(-1 1)">
+                <path
+                  d="M -34 6 C -36 -8 -18 -16 4 -14 C 22 -12 32 -2 32 10 C 32 18 24 22 12 22 L -26 22 C -33 22 -35 16 -34 6 Z"
+                  fill="#F4EFE6"
+                  stroke={INK}
+                  strokeWidth={5}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -34 13 Q -2 19 31 13 L 31 22 Q -2 26 -33 22 Z"
+                  fill="#2A7B88"
+                  stroke={INK}
+                  strokeWidth={3.5}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+            <g>
+              <path d="M 24 0 L 108 30" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M 24 0 L 108 30" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <path d="M 108 30 L 125 100" fill="none" stroke={INK} strokeWidth={47} strokeLinecap="round" />
+              <path d="M 108 30 L 125 100" fill="none" stroke="#2B3A4A" strokeWidth={36} strokeLinecap="round" />
+              <g transform="translate(125 100)">
+                <path
+                  d="M -34 6 C -36 -8 -18 -16 4 -14 C 22 -12 32 -2 32 10 C 32 18 24 22 12 22 L -26 22 C -33 22 -35 16 -34 6 Z"
+                  fill="#F4EFE6"
+                  stroke={INK}
+                  strokeWidth={5}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -34 13 Q -2 19 31 13 L 31 22 Q -2 26 -33 22 Z"
+                  fill="#2A7B88"
+                  stroke={INK}
+                  strokeWidth={3.5}
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+          </>
+        ) : sitFront ? (
           <>
             {/* Perna esquerda sentada na beira da cama (perspectiva frontal/3q).
                 A coxa aponta para o espectador, então é desenhada encurtada
@@ -389,7 +542,7 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
         )}
 
         {/* Tronco compacto + braços contínuos (a respiração move só o tronco; as pernas ficam plantadas) */}
-        <g transform={`rotate(${leanDeg.toFixed(2)}) translate(0 ${(shoulderDropPx + breatheY).toFixed(2)})`}>
+        <g transform={`rotate(${leanDeg.toFixed(2)}) translate(${swayX.toFixed(2)} ${(shoulderDropPx + plantDropPx + breatheY).toFixed(2)})`}>
           {/* Braço esquerdo */}
           <g transform={`translate(-68 -148) rotate(${armL.toFixed(2)})`}>
             <path
@@ -530,7 +683,13 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
                 leftX={is3q ? -40 : -48}
                 rightX={is3q ? 36 : 48}
                 scaleRight={1}
-                eyelidClose={acting?.eyelidClose}
+                // A EXPRESSÃO DA LINHA manda no rosto, não só o visema:
+                // tensao aperta os olhos (squint, eyelidClose 0,55) — o
+                // acting explícito (cena-teste) continua tendo precedência.
+                eyelidClose={
+                  acting?.eyelidClose ??
+                  (expression === "tensao" ? 0.55 : undefined)
+                }
                 pupilScale={acting?.pupilScale}
                 skinColor="#C79674"
               />
@@ -549,7 +708,8 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
                 expression={expression}
                 x={is3q ? -5 : 0}
                 y={68}
-                jawDropPx={acting?.jawDropPx}
+                // Surpresa abre a mandíbula junto com o "O" da boca.
+                jawDropPx={acting?.jawDropPx ?? (expression === "surpresa" ? 8 : 0)}
                 softMouth={acting?.softMouth}
               />
             </g>
@@ -570,6 +730,9 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
                 liftPx={acting?.browLiftPx}
               />
             </g>
+            {(expression === "tensao" || expression === "medo") && (
+              <SweatDrops frame={frame} />
+            )}
           </g>
 
           {/* Braço direito em primeiro plano (encaixe contínuo sem linha no ombro) */}

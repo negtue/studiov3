@@ -8,6 +8,7 @@ import {
   Eyes,
   INK,
   MouthViseme,
+  SweatDrops,
 } from "./shared";
 
 const SKIN = "#D4AA8A";
@@ -31,8 +32,9 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
   lookAt = { x: 0, y: 0 },
   blink,
   frame,
+  acting,
 }) => {
-  const m = computeRigMotion({ frame, pose, gesture, view, expression });
+  const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
   const groundY = 710 + m.crouchY;
 
   return (
@@ -129,7 +131,11 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
           />
 
           {/* Head */}
-          <g transform={`translate(0 -360) rotate(${m.headNodDeg}) scale(0.80)`}>
+          {/* Cabeça — o "aceno" em px (headNodPx) desce a cabeça junto com
+              o giro (olhar-baixo: a cabeça curva PARA a carta, não só gira
+              de lado; sem a descida, ler lia como "cabeça inclinada
+              falando"). */}
+          <g transform={`translate(0 ${-360 + m.headNodPx}) rotate(${m.headNodDeg}) scale(0.80)`}>
             {/* Top Silver Bun (fits neatly below viewBox top y=80) */}
             <circle cx="0" cy="-142" r="46" fill={HAIR_WHITE} stroke={INK} strokeWidth={5.6} />
 
@@ -197,6 +203,13 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
 
               <ellipse cx="0" cy="30" rx="10" ry="6.5" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
               <MouthViseme viseme={viseme} expression={expression} x={0} y={68} />
+              {/* Suor (tensao/medo): o "O" da surpresa e os dentes da
+                  tensao já chegam pela MouthViseme compartilhada; o squint
+                  e a mandíbula não chegam aqui porque o rigMotion não tem
+                  eyelidClose/jawDrop — limite documentado. */}
+              {(expression === "tensao" || expression === "medo") && (
+                <SweatDrops frame={frame} />
+              )}
             </g>
           </g>
         </g>

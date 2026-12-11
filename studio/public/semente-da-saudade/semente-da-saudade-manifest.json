@@ -1,0 +1,1073 @@
+{
+  "episodeId": "semente-da-saudade",
+  "title": "A semente plantada à noite",
+  "audio": {
+    "text": "Toda semente plantada à noite nasce de manhã. O vizinho plantou flor e acordou com flor. A mãe plantou erva no quintal. De manhã, fez chá com ela. Eu não tinha semente. Plantei minha bolinha. De manhã, nada nasceu. Só terra. Peguei o regador e atravessei o quintal. Cavei e achei minha bola perdida. A semente cresce o que você sente falta.",
+    "voice": "piper pt_BR-faber-medium (local, VM)",
+    "audioFile": "master.wav",
+    "durationSec": 23.46,
+    "sampleRate": 48000,
+    "channels": 1,
+    "words": [
+      {
+        "text": "Toda",
+        "start": 0.0,
+        "end": 0.271
+      },
+      {
+        "text": "semente",
+        "start": 0.271,
+        "end": 0.704
+      },
+      {
+        "text": "plantada",
+        "start": 0.704,
+        "end": 1.192
+      },
+      {
+        "text": "à",
+        "start": 1.192,
+        "end": 1.3
+      },
+      {
+        "text": "noite",
+        "start": 1.3,
+        "end": 1.625
+      },
+      {
+        "text": "nasce",
+        "start": 1.625,
+        "end": 1.95
+      },
+      {
+        "text": "de",
+        "start": 1.95,
+        "end": 2.113
+      },
+      {
+        "text": "manhã.",
+        "start": 2.113,
+        "end": 2.438
+      },
+      {
+        "text": "O",
+        "start": 2.588,
+        "end": 2.716
+      },
+      {
+        "text": "vizinho",
+        "start": 2.716,
+        "end": 3.229
+      },
+      {
+        "text": "plantou",
+        "start": 3.229,
+        "end": 3.742
+      },
+      {
+        "text": "flor",
+        "start": 3.742,
+        "end": 4.063
+      },
+      {
+        "text": "e",
+        "start": 4.063,
+        "end": 4.191
+      },
+      {
+        "text": "acordou",
+        "start": 4.191,
+        "end": 4.704
+      },
+      {
+        "text": "com",
+        "start": 4.704,
+        "end": 4.961
+      },
+      {
+        "text": "flor.",
+        "start": 4.961,
+        "end": 5.282
+      },
+      {
+        "text": "A",
+        "start": 5.432,
+        "end": 5.556
+      },
+      {
+        "text": "mãe",
+        "start": 5.556,
+        "end": 5.805
+      },
+      {
+        "text": "plantou",
+        "start": 5.805,
+        "end": 6.304
+      },
+      {
+        "text": "erva",
+        "start": 6.304,
+        "end": 6.615
+      },
+      {
+        "text": "no",
+        "start": 6.615,
+        "end": 6.802
+      },
+      {
+        "text": "quintal.",
+        "start": 6.802,
+        "end": 7.301
+      },
+      {
+        "text": "De",
+        "start": 7.451,
+        "end": 7.69
+      },
+      {
+        "text": "manhã,",
+        "start": 7.69,
+        "end": 8.17
+      },
+      {
+        "text": "fez",
+        "start": 8.17,
+        "end": 8.489
+      },
+      {
+        "text": "chá",
+        "start": 8.489,
+        "end": 8.809
+      },
+      {
+        "text": "com",
+        "start": 8.809,
+        "end": 9.128
+      },
+      {
+        "text": "ela.",
+        "start": 9.128,
+        "end": 9.448
+      },
+      {
+        "text": "Eu",
+        "start": 9.598,
+        "end": 9.798
+      },
+      {
+        "text": "não",
+        "start": 9.798,
+        "end": 10.066
+      },
+      {
+        "text": "tinha",
+        "start": 10.066,
+        "end": 10.467
+      },
+      {
+        "text": "semente.",
+        "start": 10.467,
+        "end": 11.003
+      },
+      {
+        "text": "Plantei",
+        "start": 11.153,
+        "end": 11.655
+      },
+      {
+        "text": "minha",
+        "start": 11.655,
+        "end": 12.032
+      },
+      {
+        "text": "bolinha.",
+        "start": 12.032,
+        "end": 12.534
+      },
+      {
+        "text": "De",
+        "start": 12.684,
+        "end": 12.969
+      },
+      {
+        "text": "manhã,",
+        "start": 12.969,
+        "end": 13.537
+      },
+      {
+        "text": "nada",
+        "start": 13.537,
+        "end": 14.012
+      },
+      {
+        "text": "nasceu.",
+        "start": 14.012,
+        "end": 14.675
+      },
+      {
+        "text": "Só",
+        "start": 14.675,
+        "end": 14.96
+      },
+      {
+        "text": "terra.",
+        "start": 14.96,
+        "end": 15.529
+      },
+      {
+        "text": "Peguei",
+        "start": 15.679,
+        "end": 16.152
+      },
+      {
+        "text": "o",
+        "start": 16.152,
+        "end": 16.287
+      },
+      {
+        "text": "regador",
+        "start": 16.287,
+        "end": 16.828
+      },
+      {
+        "text": "e",
+        "start": 16.828,
+        "end": 16.964
+      },
+      {
+        "text": "atravessei",
+        "start": 16.964,
+        "end": 17.707
+      },
+      {
+        "text": "o",
+        "start": 17.707,
+        "end": 17.843
+      },
+      {
+        "text": "quintal.",
+        "start": 17.843,
+        "end": 18.384
+      },
+      {
+        "text": "Cavei",
+        "start": 18.534,
+        "end": 18.964
+      },
+      {
+        "text": "e",
+        "start": 18.964,
+        "end": 19.108
+      },
+      {
+        "text": "achei",
+        "start": 19.108,
+        "end": 19.538
+      },
+      {
+        "text": "minha",
+        "start": 19.538,
+        "end": 19.969
+      },
+      {
+        "text": "bola",
+        "start": 19.969,
+        "end": 20.328
+      },
+      {
+        "text": "perdida.",
+        "start": 20.328,
+        "end": 20.902
+      },
+      {
+        "text": "A",
+        "start": 21.052,
+        "end": 21.172
+      },
+      {
+        "text": "semente",
+        "start": 21.172,
+        "end": 21.653
+      },
+      {
+        "text": "cresce",
+        "start": 21.653,
+        "end": 22.074
+      },
+      {
+        "text": "o",
+        "start": 22.074,
+        "end": 22.194
+      },
+      {
+        "text": "que",
+        "start": 22.194,
+        "end": 22.434
+      },
+      {
+        "text": "você",
+        "start": 22.434,
+        "end": 22.734
+      },
+      {
+        "text": "sente",
+        "start": 22.734,
+        "end": 23.095
+      },
+      {
+        "text": "falta.",
+        "start": 23.095,
+        "end": 23.455
+      }
+    ],
+    "visemes": [
+      {
+        "start": 0.0,
+        "end": 0.271,
+        "value": "D"
+      },
+      {
+        "start": 0.271,
+        "end": 0.704,
+        "value": "E"
+      },
+      {
+        "start": 0.704,
+        "end": 1.192,
+        "value": "A"
+      },
+      {
+        "start": 1.192,
+        "end": 1.3,
+        "value": "A"
+      },
+      {
+        "start": 1.3,
+        "end": 1.625,
+        "value": "D"
+      },
+      {
+        "start": 1.625,
+        "end": 1.95,
+        "value": "A"
+      },
+      {
+        "start": 1.95,
+        "end": 2.113,
+        "value": "E"
+      },
+      {
+        "start": 2.113,
+        "end": 2.438,
+        "value": "A"
+      },
+      {
+        "start": 2.588,
+        "end": 2.716,
+        "value": "D"
+      },
+      {
+        "start": 2.716,
+        "end": 3.229,
+        "value": "C"
+      },
+      {
+        "start": 3.229,
+        "end": 3.742,
+        "value": "A"
+      },
+      {
+        "start": 3.742,
+        "end": 4.063,
+        "value": "D"
+      },
+      {
+        "start": 4.063,
+        "end": 4.191,
+        "value": "E"
+      },
+      {
+        "start": 4.191,
+        "end": 4.704,
+        "value": "A"
+      },
+      {
+        "start": 4.704,
+        "end": 4.961,
+        "value": "D"
+      },
+      {
+        "start": 4.961,
+        "end": 5.282,
+        "value": "D"
+      },
+      {
+        "start": 5.432,
+        "end": 5.556,
+        "value": "A"
+      },
+      {
+        "start": 5.556,
+        "end": 5.805,
+        "value": "A"
+      },
+      {
+        "start": 5.805,
+        "end": 6.304,
+        "value": "A"
+      },
+      {
+        "start": 6.304,
+        "end": 6.615,
+        "value": "E"
+      },
+      {
+        "start": 6.615,
+        "end": 6.802,
+        "value": "D"
+      },
+      {
+        "start": 6.802,
+        "end": 7.301,
+        "value": "B"
+      },
+      {
+        "start": 7.451,
+        "end": 7.69,
+        "value": "E"
+      },
+      {
+        "start": 7.69,
+        "end": 8.17,
+        "value": "A"
+      },
+      {
+        "start": 8.17,
+        "end": 8.489,
+        "value": "E"
+      },
+      {
+        "start": 8.489,
+        "end": 8.809,
+        "value": "A"
+      },
+      {
+        "start": 8.809,
+        "end": 9.128,
+        "value": "D"
+      },
+      {
+        "start": 9.128,
+        "end": 9.448,
+        "value": "E"
+      },
+      {
+        "start": 9.598,
+        "end": 9.798,
+        "value": "E"
+      },
+      {
+        "start": 9.798,
+        "end": 10.066,
+        "value": "A"
+      },
+      {
+        "start": 10.066,
+        "end": 10.467,
+        "value": "C"
+      },
+      {
+        "start": 10.467,
+        "end": 11.003,
+        "value": "E"
+      },
+      {
+        "start": 11.153,
+        "end": 11.655,
+        "value": "A"
+      },
+      {
+        "start": 11.655,
+        "end": 12.032,
+        "value": "C"
+      },
+      {
+        "start": 12.032,
+        "end": 12.534,
+        "value": "D"
+      },
+      {
+        "start": 12.684,
+        "end": 12.969,
+        "value": "E"
+      },
+      {
+        "start": 12.969,
+        "end": 13.537,
+        "value": "A"
+      },
+      {
+        "start": 13.537,
+        "end": 14.012,
+        "value": "A"
+      },
+      {
+        "start": 14.012,
+        "end": 14.675,
+        "value": "A"
+      },
+      {
+        "start": 14.675,
+        "end": 14.96,
+        "value": "D"
+      },
+      {
+        "start": 14.96,
+        "end": 15.529,
+        "value": "E"
+      },
+      {
+        "start": 15.679,
+        "end": 16.152,
+        "value": "E"
+      },
+      {
+        "start": 16.152,
+        "end": 16.287,
+        "value": "D"
+      },
+      {
+        "start": 16.287,
+        "end": 16.828,
+        "value": "E"
+      },
+      {
+        "start": 16.828,
+        "end": 16.964,
+        "value": "E"
+      },
+      {
+        "start": 16.964,
+        "end": 17.707,
+        "value": "A"
+      },
+      {
+        "start": 17.707,
+        "end": 17.843,
+        "value": "D"
+      },
+      {
+        "start": 17.843,
+        "end": 18.384,
+        "value": "B"
+      },
+      {
+        "start": 18.534,
+        "end": 18.964,
+        "value": "A"
+      },
+      {
+        "start": 18.964,
+        "end": 19.108,
+        "value": "E"
+      },
+      {
+        "start": 19.108,
+        "end": 19.538,
+        "value": "A"
+      },
+      {
+        "start": 19.538,
+        "end": 19.969,
+        "value": "C"
+      },
+      {
+        "start": 19.969,
+        "end": 20.328,
+        "value": "D"
+      },
+      {
+        "start": 20.328,
+        "end": 20.902,
+        "value": "E"
+      },
+      {
+        "start": 21.052,
+        "end": 21.172,
+        "value": "A"
+      },
+      {
+        "start": 21.172,
+        "end": 21.653,
+        "value": "E"
+      },
+      {
+        "start": 21.653,
+        "end": 22.074,
+        "value": "E"
+      },
+      {
+        "start": 22.074,
+        "end": 22.194,
+        "value": "D"
+      },
+      {
+        "start": 22.194,
+        "end": 22.434,
+        "value": "B"
+      },
+      {
+        "start": 22.434,
+        "end": 22.734,
+        "value": "D"
+      },
+      {
+        "start": 22.734,
+        "end": 23.095,
+        "value": "E"
+      },
+      {
+        "start": 23.095,
+        "end": 23.455,
+        "value": "A"
+      }
+    ],
+    "gapsSec": [
+      0.638,
+      0.659,
+      0.689,
+      0.687,
+      0.655,
+      0.496,
+      0.675,
+      0.495,
+      0.468
+    ],
+    "ambience": "quintal sintetizado (vento + tom de sala + passaros distantes), RMS -42 dBFS, continuo sob o video inteiro"
+  },
+  "cuts": [
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 1,
+      "durationSec": 1.3,
+      "end": 1.3,
+      "expression": "neutro",
+      "gesture": "segura",
+      "lineId": 1,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 318,
+      "panYStart": 315,
+      "prop": "semente",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 0.0,
+      "zoomEnd": 1.34,
+      "zoomStart": 1.3
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 2,
+      "durationSec": 1.29,
+      "end": 2.59,
+      "expression": "neutro",
+      "gesture": "segura",
+      "lineId": 1,
+      "mood": "noite",
+      "panXEnd": 10,
+      "panXStart": -10,
+      "panYEnd": 385,
+      "panYStart": 360,
+      "prop": "semente",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 1.3,
+      "zoomEnd": 1.48,
+      "zoomStart": 1.42
+    },
+    {
+      "cast": [
+        "vizinho",
+        "guto"
+      ],
+      "cutIndex": 3,
+      "durationSec": 1.41,
+      "end": 4.0,
+      "expression": "neutro",
+      "gesture": "aponta-esq",
+      "lineId": 2,
+      "mood": "warm",
+      "panXEnd": -48,
+      "panXStart": -60,
+      "panYEnd": 318,
+      "panYStart": 315,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 2.59,
+      "zoomEnd": 1.18,
+      "zoomStart": 1.15
+    },
+    {
+      "cast": [
+        "vizinho"
+      ],
+      "cutIndex": 4,
+      "durationSec": 1.43,
+      "end": 5.43,
+      "expression": "neutro",
+      "gesture": "aponta-esq",
+      "lineId": 2,
+      "mood": "warm",
+      "panXEnd": 8,
+      "panXStart": -8,
+      "panYEnd": 1203,
+      "panYStart": 1144,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 4.0,
+      "zoomEnd": 8.28,
+      "zoomStart": 7.98,
+      "shot": "rosto"
+    },
+    {
+      "cast": [
+        "mae"
+      ],
+      "cutIndex": 5,
+      "durationSec": 2.02,
+      "end": 7.45,
+      "expression": "neutro",
+      "gesture": "plantar",
+      "lineId": 3,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 385,
+      "panYStart": 380,
+      "pose": "kneel",
+      "prop": "erva",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 5.43,
+      "zoomEnd": 1.52,
+      "zoomStart": 1.48
+    },
+    {
+      "cast": [
+        "mae"
+      ],
+      "cutIndex": 6,
+      "durationSec": 1.1,
+      "end": 8.55,
+      "expression": "neutro",
+      "gesture": "aponta",
+      "lineId": 4,
+      "mood": "warm",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 380,
+      "panYStart": 355,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "cozinha",
+      "speaker": "guto",
+      "stageLeft": 40,
+      "starState": "apagada",
+      "start": 7.45,
+      "zoomEnd": 1.34,
+      "zoomStart": 1.3
+    },
+    {
+      "cast": [
+        "mae"
+      ],
+      "cutIndex": 7,
+      "durationSec": 1.05,
+      "end": 9.6,
+      "expression": "neutro",
+      "gesture": "aponta",
+      "lineId": 4,
+      "mood": "warm",
+      "panXEnd": 10,
+      "panXStart": -10,
+      "panYEnd": 485,
+      "panYStart": 455,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "cozinha",
+      "speaker": "guto",
+      "stageLeft": 40,
+      "starState": "apagada",
+      "start": 8.55,
+      "zoomEnd": 1.5,
+      "zoomStart": 1.45
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 8,
+      "durationSec": 1.55,
+      "end": 11.15,
+      "expression": "culpa",
+      "gesture": "segura",
+      "lineId": 5,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 318,
+      "panYStart": 315,
+      "prop": "bolinha",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 9.6,
+      "zoomEnd": 1.34,
+      "zoomStart": 1.3
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 9,
+      "durationSec": 1.53,
+      "end": 12.68,
+      "expression": "culpa",
+      "gesture": "plantar",
+      "lineId": 6,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 385,
+      "panYStart": 380,
+      "pose": "kneel",
+      "prop": "bolinha",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 11.15,
+      "zoomEnd": 1.52,
+      "zoomStart": 1.48
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 10,
+      "durationSec": 1.47,
+      "end": 14.15,
+      "expression": "triste",
+      "gesture": "recolhido",
+      "lineId": 7,
+      "mood": "warm",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 318,
+      "panYStart": 315,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 12.68,
+      "zoomEnd": 1.34,
+      "zoomStart": 1.3
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 11,
+      "durationSec": 1.53,
+      "end": 15.68,
+      "expression": "triste",
+      "gesture": "recolhido",
+      "lineId": 7,
+      "mood": "warm",
+      "panXEnd": 8,
+      "panXStart": -8,
+      "panYEnd": 1286,
+      "panYStart": 1220,
+      "prop": "none",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 14.15,
+      "zoomEnd": 7.79,
+      "zoomStart": 7.49,
+      "shot": "rosto"
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 12,
+      "durationSec": 2.85,
+      "end": 18.53,
+      "expression": "neutro",
+      "gesture": "segura",
+      "lineId": 8,
+      "mood": "warm",
+      "panXEnd": 0,
+      "panXStart": 0,
+      "panYEnd": 305,
+      "panYStart": 300,
+      "pose": "walk",
+      "prop": "regador",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 15.68,
+      "zoomEnd": 1.28,
+      "zoomStart": 1.25
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 13,
+      "durationSec": 1.27,
+      "end": 19.8,
+      "expression": "surpresa",
+      "gesture": "segura",
+      "lineId": 9,
+      "mood": "warm",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 370,
+      "panYStart": 350,
+      "prop": "bola",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 18.53,
+      "zoomEnd": 1.46,
+      "zoomStart": 1.42
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 14,
+      "durationSec": 1.25,
+      "end": 21.05,
+      "expression": "surpresa",
+      "gesture": "segura",
+      "lineId": 9,
+      "mood": "warm",
+      "panXEnd": 10,
+      "panXStart": -10,
+      "panYEnd": 465,
+      "panYStart": 435,
+      "prop": "bola",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 19.8,
+      "zoomEnd": 1.6,
+      "zoomStart": 1.55
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 15,
+      "durationSec": 1.2,
+      "end": 22.25,
+      "expression": "carinho",
+      "gesture": "segura",
+      "lineId": 10,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 322,
+      "panYStart": 318,
+      "prop": "bola",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 21.05,
+      "zoomEnd": 1.38,
+      "zoomStart": 1.34
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 16,
+      "durationSec": 1.21,
+      "end": 23.46,
+      "expression": "carinho",
+      "gesture": "segura",
+      "lineId": 10,
+      "mood": "noite",
+      "panXEnd": 18,
+      "panXStart": -18,
+      "panYEnd": 318,
+      "panYStart": 315,
+      "prop": "bola",
+      "rain": false,
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 22.25,
+      "zoomEnd": 1.34,
+      "zoomStart": 1.3
+    }
+  ],
+  "sfx": {
+    "events": [
+      {
+        "lineId": 3,
+        "sound": "pa"
+      },
+      {
+        "lineId": 6,
+        "sound": "pa"
+      },
+      {
+        "lineId": 7,
+        "sound": "passaros"
+      },
+      {
+        "lineId": 8,
+        "sound": "agua"
+      },
+      {
+        "lineId": 9,
+        "sound": "pop"
+      }
+    ],
+    "rainLines": []
+  },
+  "stats": {
+    "lines": 10,
+    "cuts": 16,
+    "avgCutSec": 1.466,
+    "durationSec": 23.46
+  }
+}

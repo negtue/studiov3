@@ -8,8 +8,11 @@ import {
   useVideoConfig,
 } from "remotion";
 import { CHARACTER_RIGS } from "../rigs";
+import type { Expression, Viseme, CharacterRigProps } from "../schema/episode";
 import { Camera25D } from "../engine/Camera25D";
 import {
+  DriftingClouds,
+  PracaClouds,
   SCENE_EXTENSIONS,
   renderFgFraming,
   renderMidProp,
@@ -17,12 +20,34 @@ import {
 } from "./index";
 
 export interface WalkStripProps {
-  /** Cenário da caminhada (só cidade e bairro têm extensões). */
+  /** Cenário da caminhada (só cidade, bairro e praça têm extensões). */
   sceneId: WalkableSceneId;
   /** Trechos a percorrer, na ordem. Padrão: base + todas as extensões. */
   segments?: string[];
   /** Duração total da caminhada em frames. Padrão: a da composição. */
   durationInFrames?: number;
+  /**
+   * Enquadramento do corte (quando o WalkStrip é um CORTE de episódio, não
+   * uma composição própria): zoom e panY valem a mesma regra de legenda
+   * fora das pernas dos cortes normais (pés acima de y≈1488 — ex.: zoom
+   * 1,32–1,36 com panY 295–319). O panX é do próprio WalkStrip (a faixa
+   * rola); o personagem é contra-transladado e fica no centro.
+   */
+  zoom?: number;
+  panY?: number;
+  /** Quem caminha (padrão: Guto neutro, sem fala — o uso de showcase). */
+  expression?: Expression;
+  viseme?: Viseme;
+  gesture?: CharacterRigProps["gesture"];
+  /** Relógio da história (torre da praça): false = parado às 3h. */
+  clockRunning?: boolean;
+  /** Escala do gesto (envelope A6b do corte); sem ela vale 1. */
+  gestureScale?: number;
+  // A estrela da camisa: "apagada" (cinza) ou "acesa" (amarela). A
+  // estrela é a IDENTIDADE do Guto — ela acende/apaga com a história.
+  // Sem passar "apagada", a estrela acende no meio da caminhada e a
+  // história perde o sentido (foi o bug do primeiro render do relógio).
+  starState?: "normal" | "acesa" | "apagada" | "tremendo" | "gigante";
 }
 
 /** Largura de um trecho de fundo (um far.png). */
@@ -51,18 +76,39 @@ export const WALK_CHAR_BOTTOM = 260;
  *
  * Como o far move a 0.6x, o panX vai até (n-1)*1080/0.6 para a faixa andar
  * (n-1)*1080 px. O personagem está no mid (1.0x) e é contra-transladado em
- * +panX para ficar parado no quadro. Os props do mid (ex.: hidrante,
- * caixa de correio) rolam a 1.0x — mais rápido que o fundo, que é o
- * parallax correto (estão mais perto da câmera que os prédios).
+ * +panX/zoom para ficar parado no quadro: a Camera25D aplica
+ * translate(-panX) scale(zoom) sobre o centro do palco, então o centro do
+ * personagem na tela é 540 + c*zoom - panX para uma contra-translação c —
+ * só c = panX/zoom deixa o centro em 540. Com +panX puro (o bug antigo)
+ * sobrava panX*(zoom-1) de deriva: com zoom 1,32–1,36 e panXMax ≈ 1797
+ * (praça, n=2) ele andava ~600 px para a direita e saía do quadro antes
+ * do fim do corte. Com zoom=1 (showcase) as duas fórmulas coincidem —
+ * por isso o showcase parecia certo e os cortes de episódio, não.
+ * Os props do mid (ex.: hidrante, caixa de correio) rolam a 1.0x — mais
+ * rápido que o fundo, que é o parallax correto (estão mais perto da
+ * câmera que os prédios).
  *
  * A moldura do fg NÃO passa pelo pan da câmera: ela é um overlay fixo,
  * senão voaria para fora do quadro numa caminhada longa (mesmo padrão da
  * vinheta, que é overlay fixo fora do Camera25D).
+ *
+ * Uso como CORTE de episódio (PilotoV3, pose "walk"): renderizar dentro de
+ * um <Sequence from={cutStart} durationInFrames={cutFrames}> e passar
+ * durationInFrames={cutFrames} + zoom/panY do corte + expression/viseme/
+ * gesture/starState do personagem. O frame local da Sequence é o frame da caminhada.
  */
 export const WalkStrip: React.FC<WalkStripProps> = ({
   sceneId,
   segments,
   durationInFrames,
+  zoom = 1,
+  panY = 0,
+  expression = "neutro",
+  viseme = "X",
+  gesture,
+  clockRunning = false,
+  starState = "normal",
+  gestureScale,
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames: compDuration } = useVideoConfig();
@@ -89,13 +135,15 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
   // Deslocamento de 1.0s para o quadro 0 abrir com os olhos abertos.
   const blinkNow = ((frame / 30 + 1.0) % 3.5) < 0.14;
 
+  const stripWidth =
+    n * WALK_SEGMENT_WIDTH - (n - 1) * WALK_SEGMENT_OVERLAP_PX;
+
   const farLayer = (
     <div
       style={{
+        position: "relative",
         display: "flex",
-        width:
-          n * WALK_SEGMENT_WIDTH -
-          (n - 1) * WALK_SEGMENT_OVERLAP_PX,
+        width: stripWidth,
         height: 1920,
       }}
     >
@@ -112,12 +160,25 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
           }}
         />
       ))}
+      {/* Nuvens em código na praça: andam com o far (0,6×) — nuvem não corre. */}
+      {sceneId === "praca" && <PracaClouds frame={frame} width={stripWidth} />}
+      {/* Céu vivo nos outros cenários com faixa (lote vida, A5): as nuvens
+          derivam com o far — a faixa rolando não é o único movimento. */}
+      {sceneId === "bairro" && (
+        <DriftingClouds frame={frame} y1={180} y2={400} seed={2} width={stripWidth} />
+      )}
+      {sceneId === "cidade" && (
+        <DriftingClouds frame={frame} y1={180} y2={420} seed={3} width={stripWidth} />
+      )}
     </div>
   );
 
   const midLayer = (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      {renderMidProp(sceneId, frame)}
+      {renderMidProp(sceneId, frame, {
+        running: clockRunning,
+        localFrame: frame,
+      })}
       <div
         style={{
           position: "absolute",
@@ -125,17 +186,20 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
           bottom: WALK_CHAR_BOTTOM,
           width: WALK_CHAR_WIDTH,
           height: WALK_CHAR_HEIGHT,
-          transform: `translateX(${panX.toFixed(2)}px)`,
+          transform: `translateX(${(panX / zoom).toFixed(2)}px)`,
         }}
       >
         <Guto
           view="frontal"
-          expression="neutro"
-          viseme="X"
+          expression={expression}
+          viseme={viseme}
           pose="walk"
+          gesture={gesture}
+          propState={starState}
           lookAt={{ x: 0, y: 0 }}
           blink={blinkNow}
           frame={frame}
+          acting={gestureScale !== undefined ? { gestureScale } : undefined}
         />
       </div>
     </div>
@@ -145,8 +209,8 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
     <AbsoluteFill>
       <Camera25D
         panX={panX}
-        panY={0}
-        zoom={1}
+        panY={panY}
+        zoom={zoom}
         farLayer={farLayer}
         midLayer={midLayer}
       />

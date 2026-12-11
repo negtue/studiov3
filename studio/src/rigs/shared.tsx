@@ -57,6 +57,15 @@ export const Eyes: React.FC<{
     eyelidClose !== undefined ? Math.max(0, Math.min(1, eyelidClose)) : undefined;
   const ps = Math.max(0.5, Math.min(1.6, pupilScale));
   const isClosed = blink || (ec !== undefined && ec >= 0.85);
+  // Olhos fechados de alegria (feliz/carinho): o Vitinho fecha os olhos
+  // em arco (∩) quando o personagem está feliz — é a leitura imediata de
+  // alegria, e diferencia o feliz do neutro sem precisar da boca. Só vale
+  // quando nenhum eyelidClose explícito manda (o acting tem precedência) e
+  // não durante o piscar (o piscar usa o desenho de olho fechado abaixo).
+  const happyClosed =
+    !blink &&
+    ec === undefined &&
+    (expression === "feliz" || expression === "carinho");
   const eyeScaleY =
     ec !== undefined
       ? isClosed
@@ -90,7 +99,15 @@ export const Eyes: React.FC<{
           key={idx}
           transform={`translate(${eye.cx} 0) scale(${eye.s} ${(eye.s * eyeScaleY).toFixed(3)})`}
         >
-          {ec !== undefined && isClosed ? (
+          {happyClosed ? (
+            <path
+              d="M -27 8 Q 0 -14 27 8"
+              fill="none"
+              stroke={INK}
+              strokeWidth={5.6}
+              strokeLinecap="round"
+            />
+          ) : ec !== undefined && isClosed ? (
             <g>
               <ellipse
                 cx={0}
@@ -238,6 +255,61 @@ export const MouthViseme: React.FC<{
   const renderMouth = () => {
     switch (viseme) {
       case "X":
+        // Boca aberta de espanto (surpresa/medo): no repouso entre palavras
+        // a boca fica em "O" — antes era uma linha reta, e a cara de
+        // surpresa só existia nas sobrancelhas. O "O" grande é surpresa; o
+        // pequeno é medo. Dentes cerrados (tensao): a boca vira uma faixa
+        // de dentes — tensão não é boca fechada neutra.
+        if (expression === "surpresa") {
+          return (
+            <g>
+              <ellipse
+                cx={0}
+                cy={8}
+                rx={17}
+                ry={21}
+                fill="#59221F"
+                stroke={INK}
+                strokeWidth={4.5}
+              />
+              <ellipse cx={0} cy={16} rx={8} ry={5} fill="#E07A7A" />
+            </g>
+          );
+        }
+        if (expression === "medo") {
+          return (
+            <ellipse
+              cx={0}
+              cy={8}
+              rx={13}
+              ry={16}
+              fill="#59221F"
+              stroke={INK}
+              strokeWidth={4.5}
+            />
+          );
+        }
+        if (expression === "tensao") {
+          return (
+            <g>
+              <rect
+                x={-26}
+                y={-2}
+                width={52}
+                height={16}
+                rx={6}
+                fill="#FFFDF8"
+                stroke={INK}
+                strokeWidth={4.5}
+              />
+              <g stroke={INK} strokeWidth={3} strokeLinecap="round">
+                <line x1={-13} y1={0} x2={-13} y2={12} />
+                <line x1={0} y1={-1} x2={0} y2={13} />
+                <line x1={13} y1={0} x2={13} y2={12} />
+              </g>
+            </g>
+          );
+        }
         if (neg) {
           return (
             <path
@@ -456,8 +528,7 @@ export const MouthViseme: React.FC<{
   );
 };
 
-/** Mão cartoon com 4 dedos + polegar no padrão visual unificado da Bíblia. */
-export const CartoonHand: React.FC<{
+/** Mão cartoon com 4 dedos + polegar no padrão visual unificado da Bíblia. */export const CartoonHand: React.FC<{
   skin: string;
   flip?: boolean;
 }> = ({ skin, flip = false }) => (
@@ -487,3 +558,48 @@ export const CartoonHand: React.FC<{
     />
   </g>
 );
+
+/**
+ * Gotas de suor (tensao/medo): duas gotas nas têmporas, em coordenadas
+ * LOCAIS da cabeça (o rig as desenha dentro do grupo da cabeça, depois do
+ * cabelo, para ficarem por cima). A gota desce e volta devagar com o frame
+ * — suor parado é mancha; suor que escorre é tensão. Os rigs que a usam
+ * (Guto, Mãe, Vó Dalva) só a desenham quando a expressão é tensao/medo:
+ * a expressão da LINHA manda, não o visema. Coordenadas padrão para as
+ * cabeças de face ±112–118 (Guto/Mãe/Vó); rigs de rosto menor passam
+ * leftX/rightX próprios.
+ */
+export const SweatDrops: React.FC<{
+  frame?: number;
+  leftX?: number;
+  leftY?: number;
+  rightX?: number;
+  rightY?: number;
+}> = ({ frame = 0, leftX = -112, leftY = -18, rightX = 112, rightY = -30 }) => {
+  const d1 = Math.sin(frame * 0.18) * 3;
+  const d2 = Math.sin(frame * 0.18 + 1.4) * 3;
+  return (
+    <g>
+      <g transform={`translate(${leftX} ${leftY}) translate(0 ${d1.toFixed(1)})`}>
+        <path
+          d="M 0 -12 C 7 -2 9 4 9 8 A 9 9 0 1 1 -9 8 C -9 4 -7 -2 0 -12 Z"
+          fill="#7FB3D5"
+          stroke={INK}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+        <circle cx={-3} cy={6} r={2.5} fill="#FFFDF8" opacity={0.9} />
+      </g>
+      <g transform={`translate(${rightX} ${rightY}) translate(0 ${d2.toFixed(1)})`}>
+        <path
+          d="M 0 -10 C 6 -2 8 3 8 7 A 8 8 0 1 1 -8 7 C -8 3 -6 -2 0 -10 Z"
+          fill="#7FB3D5"
+          stroke={INK}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+        <circle cx={-2.5} cy={5} r={2} fill="#FFFDF8" opacity={0.9} />
+      </g>
+    </g>
+  );
+};

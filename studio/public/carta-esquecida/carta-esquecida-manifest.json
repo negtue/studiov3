@@ -1,0 +1,852 @@
+{
+  "episodeId": "carta-esquecida",
+  "title": "A carta esquecida",
+  "audio": {
+    "text": "Na nossa rua, a caixa de correio estava fechada há anos. Hoje eu abri. Lá dentro, uma carta só, para a vó Dalva. Levei até a casa dela, sem correr, sem parar. Ela leu devagar, com as mãos tremendo um pouquinho. Essa carta... eu esperei por ela a vida inteira. Na nossa rua, carta esquecida, quando é entregue, acende uma estrela.",
+    "voice": "placeholder (sem voz — teste visual na VM)",
+    "audioFile": "master.wav",
+    "durationSec": 26.45,
+    "sampleRate": 48000,
+    "channels": 1,
+    "words": [
+      {
+        "text": "Na",
+        "start": 0.0,
+        "end": 0.37
+      },
+      {
+        "text": "nossa",
+        "start": 0.4,
+        "end": 0.77
+      },
+      {
+        "text": "rua,",
+        "start": 0.8,
+        "end": 1.17
+      },
+      {
+        "text": "a",
+        "start": 1.2,
+        "end": 1.57
+      },
+      {
+        "text": "caixa",
+        "start": 1.6,
+        "end": 1.97
+      },
+      {
+        "text": "de",
+        "start": 2.0,
+        "end": 2.37
+      },
+      {
+        "text": "correio",
+        "start": 2.4,
+        "end": 2.77
+      },
+      {
+        "text": "estava",
+        "start": 2.8,
+        "end": 3.17
+      },
+      {
+        "text": "fechada",
+        "start": 3.2,
+        "end": 3.57
+      },
+      {
+        "text": "há",
+        "start": 3.6,
+        "end": 3.97
+      },
+      {
+        "text": "anos.",
+        "start": 4.0,
+        "end": 4.37
+      },
+      {
+        "text": "Hoje",
+        "start": 4.75,
+        "end": 5.12
+      },
+      {
+        "text": "eu",
+        "start": 5.15,
+        "end": 5.52
+      },
+      {
+        "text": "abri.",
+        "start": 5.55,
+        "end": 5.92
+      },
+      {
+        "text": "Lá",
+        "start": 5.95,
+        "end": 6.32
+      },
+      {
+        "text": "dentro,",
+        "start": 6.35,
+        "end": 6.72
+      },
+      {
+        "text": "uma",
+        "start": 6.75,
+        "end": 7.12
+      },
+      {
+        "text": "carta",
+        "start": 7.15,
+        "end": 7.52
+      },
+      {
+        "text": "só,",
+        "start": 7.55,
+        "end": 7.92
+      },
+      {
+        "text": "para",
+        "start": 7.95,
+        "end": 8.32
+      },
+      {
+        "text": "a",
+        "start": 8.35,
+        "end": 8.72
+      },
+      {
+        "text": "vó",
+        "start": 8.75,
+        "end": 9.12
+      },
+      {
+        "text": "Dalva.",
+        "start": 9.15,
+        "end": 9.52
+      },
+      {
+        "text": "Levei",
+        "start": 9.9,
+        "end": 10.27
+      },
+      {
+        "text": "até",
+        "start": 10.3,
+        "end": 10.67
+      },
+      {
+        "text": "a",
+        "start": 10.7,
+        "end": 11.07
+      },
+      {
+        "text": "casa",
+        "start": 11.1,
+        "end": 11.47
+      },
+      {
+        "text": "dela,",
+        "start": 11.5,
+        "end": 11.87
+      },
+      {
+        "text": "sem",
+        "start": 11.9,
+        "end": 12.27
+      },
+      {
+        "text": "correr,",
+        "start": 12.3,
+        "end": 12.67
+      },
+      {
+        "text": "sem",
+        "start": 12.7,
+        "end": 13.07
+      },
+      {
+        "text": "parar.",
+        "start": 13.1,
+        "end": 13.47
+      },
+      {
+        "text": "Ela",
+        "start": 13.85,
+        "end": 14.22
+      },
+      {
+        "text": "leu",
+        "start": 14.25,
+        "end": 14.62
+      },
+      {
+        "text": "devagar,",
+        "start": 14.65,
+        "end": 15.02
+      },
+      {
+        "text": "com",
+        "start": 15.05,
+        "end": 15.42
+      },
+      {
+        "text": "as",
+        "start": 15.45,
+        "end": 15.82
+      },
+      {
+        "text": "mãos",
+        "start": 15.85,
+        "end": 16.22
+      },
+      {
+        "text": "tremendo",
+        "start": 16.25,
+        "end": 16.62
+      },
+      {
+        "text": "um",
+        "start": 16.65,
+        "end": 17.02
+      },
+      {
+        "text": "pouquinho.",
+        "start": 17.05,
+        "end": 17.42
+      },
+      {
+        "text": "Essa",
+        "start": 17.8,
+        "end": 18.17
+      },
+      {
+        "text": "carta...",
+        "start": 18.2,
+        "end": 18.57
+      },
+      {
+        "text": "eu",
+        "start": 18.6,
+        "end": 18.97
+      },
+      {
+        "text": "esperei",
+        "start": 19.0,
+        "end": 19.37
+      },
+      {
+        "text": "por",
+        "start": 19.4,
+        "end": 19.77
+      },
+      {
+        "text": "ela",
+        "start": 19.8,
+        "end": 20.17
+      },
+      {
+        "text": "a",
+        "start": 20.2,
+        "end": 20.57
+      },
+      {
+        "text": "vida",
+        "start": 20.6,
+        "end": 20.97
+      },
+      {
+        "text": "inteira.",
+        "start": 21.0,
+        "end": 21.37
+      },
+      {
+        "text": "Na",
+        "start": 21.75,
+        "end": 22.12
+      },
+      {
+        "text": "nossa",
+        "start": 22.15,
+        "end": 22.52
+      },
+      {
+        "text": "rua,",
+        "start": 22.55,
+        "end": 22.92
+      },
+      {
+        "text": "carta",
+        "start": 22.95,
+        "end": 23.32
+      },
+      {
+        "text": "esquecida,",
+        "start": 23.35,
+        "end": 23.72
+      },
+      {
+        "text": "quando",
+        "start": 23.75,
+        "end": 24.12
+      },
+      {
+        "text": "é",
+        "start": 24.15,
+        "end": 24.52
+      },
+      {
+        "text": "entregue,",
+        "start": 24.55,
+        "end": 24.92
+      },
+      {
+        "text": "acende",
+        "start": 24.95,
+        "end": 25.32
+      },
+      {
+        "text": "uma",
+        "start": 25.35,
+        "end": 25.72
+      },
+      {
+        "text": "estrela.",
+        "start": 25.75,
+        "end": 26.12
+      }
+    ],
+    "visemes": [
+      {
+        "start": 0.0,
+        "end": 0.37,
+        "value": "A"
+      },
+      {
+        "start": 0.4,
+        "end": 0.77,
+        "value": "D"
+      },
+      {
+        "start": 0.8,
+        "end": 1.17,
+        "value": "B"
+      },
+      {
+        "start": 1.2,
+        "end": 1.57,
+        "value": "A"
+      },
+      {
+        "start": 1.6,
+        "end": 1.97,
+        "value": "A"
+      },
+      {
+        "start": 2.0,
+        "end": 2.37,
+        "value": "E"
+      },
+      {
+        "start": 2.4,
+        "end": 2.77,
+        "value": "D"
+      },
+      {
+        "start": 2.8,
+        "end": 3.17,
+        "value": "E"
+      },
+      {
+        "start": 3.2,
+        "end": 3.57,
+        "value": "E"
+      },
+      {
+        "start": 3.6,
+        "end": 3.97,
+        "value": "A"
+      },
+      {
+        "start": 4.0,
+        "end": 4.37,
+        "value": "A"
+      },
+      {
+        "start": 4.75,
+        "end": 5.12,
+        "value": "D"
+      },
+      {
+        "start": 5.15,
+        "end": 5.52,
+        "value": "E"
+      },
+      {
+        "start": 5.55,
+        "end": 5.92,
+        "value": "A"
+      },
+      {
+        "start": 5.95,
+        "end": 6.32,
+        "value": "A"
+      },
+      {
+        "start": 6.35,
+        "end": 6.72,
+        "value": "E"
+      },
+      {
+        "start": 6.75,
+        "end": 7.12,
+        "value": "B"
+      },
+      {
+        "start": 7.15,
+        "end": 7.52,
+        "value": "A"
+      },
+      {
+        "start": 7.55,
+        "end": 7.92,
+        "value": "D"
+      },
+      {
+        "start": 7.95,
+        "end": 8.32,
+        "value": "A"
+      },
+      {
+        "start": 8.35,
+        "end": 8.72,
+        "value": "A"
+      },
+      {
+        "start": 8.75,
+        "end": 9.12,
+        "value": "D"
+      },
+      {
+        "start": 9.15,
+        "end": 9.52,
+        "value": "A"
+      },
+      {
+        "start": 9.9,
+        "end": 10.27,
+        "value": "E"
+      },
+      {
+        "start": 10.3,
+        "end": 10.67,
+        "value": "A"
+      },
+      {
+        "start": 10.7,
+        "end": 11.07,
+        "value": "A"
+      },
+      {
+        "start": 11.1,
+        "end": 11.47,
+        "value": "A"
+      },
+      {
+        "start": 11.5,
+        "end": 11.87,
+        "value": "E"
+      },
+      {
+        "start": 11.9,
+        "end": 12.27,
+        "value": "E"
+      },
+      {
+        "start": 12.3,
+        "end": 12.67,
+        "value": "D"
+      },
+      {
+        "start": 12.7,
+        "end": 13.07,
+        "value": "E"
+      },
+      {
+        "start": 13.1,
+        "end": 13.47,
+        "value": "A"
+      },
+      {
+        "start": 13.85,
+        "end": 14.22,
+        "value": "E"
+      },
+      {
+        "start": 14.25,
+        "end": 14.62,
+        "value": "E"
+      },
+      {
+        "start": 14.65,
+        "end": 15.02,
+        "value": "E"
+      },
+      {
+        "start": 15.05,
+        "end": 15.42,
+        "value": "D"
+      },
+      {
+        "start": 15.45,
+        "end": 15.82,
+        "value": "A"
+      },
+      {
+        "start": 15.85,
+        "end": 16.22,
+        "value": "A"
+      },
+      {
+        "start": 16.25,
+        "end": 16.62,
+        "value": "E"
+      },
+      {
+        "start": 16.65,
+        "end": 17.02,
+        "value": "B"
+      },
+      {
+        "start": 17.05,
+        "end": 17.42,
+        "value": "D"
+      },
+      {
+        "start": 17.8,
+        "end": 18.17,
+        "value": "E"
+      },
+      {
+        "start": 18.2,
+        "end": 18.57,
+        "value": "A"
+      },
+      {
+        "start": 18.6,
+        "end": 18.97,
+        "value": "E"
+      },
+      {
+        "start": 19.0,
+        "end": 19.37,
+        "value": "E"
+      },
+      {
+        "start": 19.4,
+        "end": 19.77,
+        "value": "D"
+      },
+      {
+        "start": 19.8,
+        "end": 20.17,
+        "value": "E"
+      },
+      {
+        "start": 20.2,
+        "end": 20.57,
+        "value": "A"
+      },
+      {
+        "start": 20.6,
+        "end": 20.97,
+        "value": "C"
+      },
+      {
+        "start": 21.0,
+        "end": 21.37,
+        "value": "C"
+      },
+      {
+        "start": 21.75,
+        "end": 22.12,
+        "value": "A"
+      },
+      {
+        "start": 22.15,
+        "end": 22.52,
+        "value": "D"
+      },
+      {
+        "start": 22.55,
+        "end": 22.92,
+        "value": "B"
+      },
+      {
+        "start": 22.95,
+        "end": 23.32,
+        "value": "A"
+      },
+      {
+        "start": 23.35,
+        "end": 23.72,
+        "value": "E"
+      },
+      {
+        "start": 23.75,
+        "end": 24.12,
+        "value": "B"
+      },
+      {
+        "start": 24.15,
+        "end": 24.52,
+        "value": "E"
+      },
+      {
+        "start": 24.55,
+        "end": 24.92,
+        "value": "E"
+      },
+      {
+        "start": 24.95,
+        "end": 25.32,
+        "value": "A"
+      },
+      {
+        "start": 25.35,
+        "end": 25.72,
+        "value": "B"
+      },
+      {
+        "start": 25.75,
+        "end": 26.12,
+        "value": "E"
+      }
+    ]
+  },
+  "cuts": [
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 1,
+      "durationSec": 2.2,
+      "end": 2.2,
+      "expression": "neutro",
+      "lineId": 1,
+      "mood": "warm",
+      "prop": "caixa-correio",
+      "rain": false,
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 0.0,
+      "zoomEnd": 1.36,
+      "zoomStart": 1.32,
+      "panXStart": 120,
+      "panXEnd": 130,
+      "panYStart": 295,
+      "panYEnd": 319,
+      "gesture": "aponta"
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 2,
+      "durationSec": 2.55,
+      "end": 4.75,
+      "expression": "neutro",
+      "lineId": 1,
+      "mood": "warm",
+      "prop": "caixa-correio",
+      "rain": false,
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 2.2,
+      "zoomEnd": 1.38,
+      "zoomStart": 1.36,
+      "panXStart": 130,
+      "panXEnd": 140,
+      "panYStart": 319,
+      "panYEnd": 331,
+      "gesture": "aponta"
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 3,
+      "durationSec": 2.45,
+      "end": 7.2,
+      "expression": "surpresa",
+      "lineId": 2,
+      "mood": "warm",
+      "prop": "carta",
+      "rain": false,
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 4.75,
+      "zoomEnd": 1.36,
+      "zoomStart": 1.32,
+      "panXStart": 120,
+      "panXEnd": 130,
+      "panYStart": 295,
+      "panYEnd": 319,
+      "gesture": "aponta",
+      "propAnim": "emerge"
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 4,
+      "durationSec": 2.7,
+      "end": 9.9,
+      "expression": "surpresa",
+      "lineId": 2,
+      "mood": "warm",
+      "prop": "carta",
+      "rain": false,
+      "sceneId": "bairro",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 7.2,
+      "zoomEnd": 1.38,
+      "zoomStart": 1.36,
+      "panXStart": 130,
+      "panXEnd": 140,
+      "panYStart": 319,
+      "panYEnd": 331
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 5,
+      "durationSec": 3.95,
+      "end": 13.85,
+      "expression": "neutro",
+      "lineId": 3,
+      "mood": "warm",
+      "prop": "carta",
+      "rain": false,
+      "sceneId": "rua",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 9.9,
+      "zoomEnd": 1.36,
+      "zoomStart": 1.32,
+      "panXStart": 0,
+      "panXEnd": 0,
+      "panYStart": 295,
+      "panYEnd": 319,
+      "pose": "walk"
+    },
+    {
+      "cast": [
+        "vo_dalva"
+      ],
+      "cutIndex": 6,
+      "durationSec": 3.95,
+      "end": 17.8,
+      "expression": "neutro",
+      "lineId": 4,
+      "mood": "warm",
+      "prop": "carta-aberta",
+      "rain": false,
+      "sceneId": "sala",
+      "speaker": "guto",
+      "starState": "apagada",
+      "start": 13.85,
+      "zoomEnd": 1.36,
+      "zoomStart": 1.32,
+      "panXStart": 0,
+      "panXEnd": 0,
+      "panYStart": 295,
+      "panYEnd": 319,
+      "gesture": "segura"
+    },
+    {
+      "cast": [
+        "vo_dalva"
+      ],
+      "cutIndex": 7,
+      "durationSec": 3.95,
+      "end": 21.75,
+      "expression": "surpresa",
+      "lineId": 5,
+      "mood": "warm",
+      "prop": "carta-aberta",
+      "rain": false,
+      "sceneId": "sala",
+      "speaker": "vo_dalva",
+      "starState": "apagada",
+      "start": 17.8,
+      "zoomEnd": 1.38,
+      "zoomStart": 1.36,
+      "panXStart": 0,
+      "panXEnd": 0,
+      "panYStart": 319,
+      "panYEnd": 331,
+      "gesture": "maos-peito"
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 8,
+      "durationSec": 2.35,
+      "end": 24.1,
+      "expression": "carinho",
+      "lineId": 6,
+      "mood": "warm",
+      "prop": "none",
+      "rain": false,
+      "sceneId": "sala",
+      "speaker": "guto",
+      "starState": "acesa",
+      "start": 21.75,
+      "zoomEnd": 1.5,
+      "zoomStart": 1.35,
+      "panXStart": 0,
+      "panXEnd": 0,
+      "panYStart": -70,
+      "panYEnd": -10
+    },
+    {
+      "cast": [
+        "guto"
+      ],
+      "cutIndex": 9,
+      "durationSec": 2.35,
+      "end": 26.45,
+      "expression": "carinho",
+      "lineId": 6,
+      "mood": "warm",
+      "prop": "none",
+      "rain": false,
+      "sceneId": "sala",
+      "speaker": "guto",
+      "starState": "acesa",
+      "start": 24.1,
+      "zoomEnd": 1.65,
+      "zoomStart": 1.5,
+      "panXStart": 0,
+      "panXEnd": 0,
+      "panYStart": -10,
+      "panYEnd": 50
+    }
+  ],
+  "sfx": {
+    "events": [],
+    "rainLines": []
+  },
+  "stats": {
+    "lines": 6,
+    "cuts": 9,
+    "avgCutSec": 2.939,
+    "durationSec": 26.45
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "episodeId": "semente-da-saudade",
+  "title": "A semente plantada à noite",
+  "story": {
+    "emotion": "saudade",
+    "moral": "A semente cresce o que você sente falta.",
+    "narrator": "guto",
+    "object": "semente",
+    "perguntaFinal": "E você, o que plantaria hoje à noite?",
+    "premissa": "Guto planta sua bolinha favorita no quintal à noite e de manhã encontra a bola perdida.",
+    "protagonist": "guto",
+    "rule": "Toda semente plantada à noite nasce de manhã.",
+    "virada": "A semente não cresce planta — cresce o que você sente falta."
+  },
+  "voice": "piper pt_BR-faber-medium (local, VM)",
+  "lines": [
+    {
+      "acao": "Guto segura o pacotinho de sementes no quintal à noite",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 1,
+      "mood": "noite",
+      "prop": "semente",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Toda semente plantada à noite nasce de manhã.",
+      "wordCount": 8,
+      "estimatedDurationSec": 3.2,
+      "estimatedStartSec": 0.0,
+      "estimatedEndSec": 3.2
+    },
+    {
+      "acao": "Vizinho e Guto apontam juntos para o vaso com a flor nascida no quintal",
+      "cast": [
+        "vizinho",
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 2,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "O vizinho plantou flor e acordou com flor.",
+      "wordCount": 8,
+      "estimatedDurationSec": 3.2,
+      "estimatedStartSec": 3.55,
+      "estimatedEndSec": 6.75
+    },
+    {
+      "acao": "Mãe ajoelhada planta a mudinha de erva no monte de terra no quintal",
+      "cast": [
+        "mae"
+      ],
+      "expression": "neutro",
+      "lineId": 3,
+      "mood": "noite",
+      "prop": "erva",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "A mãe plantou erva no quintal.",
+      "wordCount": 6,
+      "estimatedDurationSec": 2.4,
+      "estimatedStartSec": 7.1,
+      "estimatedEndSec": 9.5
+    },
+    {
+      "acao": "Mãe aponta para o vapor subindo da panela na cozinha",
+      "cast": [
+        "mae"
+      ],
+      "expression": "neutro",
+      "lineId": 4,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "cozinha",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "De manhã, fez chá com ela.",
+      "wordCount": 6,
+      "estimatedDurationSec": 2.4,
+      "estimatedStartSec": 9.85,
+      "estimatedEndSec": 12.25
+    },
+    {
+      "acao": "Guto segura a bolinha de gude com cara de culpa",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "lineId": 5,
+      "mood": "noite",
+      "prop": "bolinha",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Eu não tinha semente.",
+      "wordCount": 4,
+      "estimatedDurationSec": 1.6,
+      "estimatedStartSec": 12.6,
+      "estimatedEndSec": 14.2
+    },
+    {
+      "acao": "Guto ajoelhado planta a bolinha no monte de terra no quintal",
+      "cast": [
+        "guto"
+      ],
+      "expression": "culpa",
+      "lineId": 6,
+      "mood": "noite",
+      "prop": "bolinha",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Plantei minha bolinha.",
+      "wordCount": 3,
+      "estimatedDurationSec": 1.2,
+      "estimatedStartSec": 14.55,
+      "estimatedEndSec": 15.75
+    },
+    {
+      "acao": "Guto esperou com os ombros caídos diante da terra vazia",
+      "cast": [
+        "guto"
+      ],
+      "expression": "triste",
+      "lineId": 7,
+      "mood": "warm",
+      "prop": "none",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "De manhã, nada nasceu. Só terra.",
+      "wordCount": 6,
+      "estimatedDurationSec": 2.4,
+      "estimatedStartSec": 16.1,
+      "estimatedEndSec": 18.5
+    },
+    {
+      "acao": "Guto passa pelo quintal com o regador na mão",
+      "cast": [
+        "guto"
+      ],
+      "expression": "neutro",
+      "lineId": 8,
+      "mood": "warm",
+      "prop": "regador",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Peguei o regador e atravessei o quintal.",
+      "wordCount": 7,
+      "estimatedDurationSec": 2.8,
+      "estimatedStartSec": 18.85,
+      "estimatedEndSec": 21.65
+    },
+    {
+      "acao": "Guto segura a bola perdida que achou cavando na terra",
+      "cast": [
+        "guto"
+      ],
+      "expression": "surpresa",
+      "lineId": 9,
+      "mood": "warm",
+      "prop": "bola",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "Cavei e achei minha bola perdida.",
+      "wordCount": 6,
+      "estimatedDurationSec": 2.4,
+      "estimatedStartSec": 22.0,
+      "estimatedEndSec": 24.4
+    },
+    {
+      "acao": "Guto segura a bola contra o peito, sorrindo",
+      "cast": [
+        "guto"
+      ],
+      "expression": "carinho",
+      "lineId": 10,
+      "mood": "noite",
+      "prop": "bola",
+      "sceneId": "quintal",
+      "speaker": "guto",
+      "starState": "apagada",
+      "text": "A semente cresce o que você sente falta.",
+      "wordCount": 8,
+      "estimatedDurationSec": 3.2,
+      "estimatedStartSec": 24.75,
+      "estimatedEndSec": 27.95
+    }
+  ],
+  "cuts": [],
+  "sfx": {
+    "events": [
+      {
+        "lineId": 3,
+        "sound": "pa"
+      },
+      {
+        "lineId": 6,
+        "sound": "pa"
+      },
+      {
+        "lineId": 7,
+        "sound": "passaros"
+      },
+      {
+        "lineId": 8,
+        "sound": "agua"
+      },
+      {
+        "lineId": 9,
+        "sound": "pop"
+      }
+    ],
+    "rainLines": []
+  },
+  "status": "base — cortes pendentes (Antigravity)",
+  "stats": {
+    "lines": 10,
+    "words": 62,
+    "estimatedDurationSec": 27.95
+  }
+}

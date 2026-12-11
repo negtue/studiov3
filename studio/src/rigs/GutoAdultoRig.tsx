@@ -31,8 +31,9 @@ export const GutoAdultoRig: React.FC<CharacterRigProps> = ({
   lookAt = { x: 0, y: 0 },
   blink,
   frame,
+  acting,
 }) => {
-  const m = computeRigMotion({ frame, pose, gesture, view, expression });
+  const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
   const groundY = 710 + m.crouchY;
 
   return (
