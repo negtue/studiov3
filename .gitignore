@@ -27,3 +27,5 @@ estudo-tiktok/tmp_finais/
 studio/node_modules/
 studio/out/
 studio/tools/rhubarb/
+.cache/
+studio/.cache/

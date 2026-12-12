@@ -477,13 +477,17 @@ function RainStreaks({
   y,
   w,
   h,
+  id,
 }: {
   frame: number;
   x: number;
   y: number;
   w: number;
   h: number;
+  id?: string;
 }): React.ReactNode {
+  const autoId = React.useId();
+  const clipId = id ?? autoId;
   const drops = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
     const dx = x + ((i * 47 + 20) % w);
     const dy = y + ((frame * 3.2 + i * 83) % h);
@@ -507,11 +511,11 @@ function RainStreaks({
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
       <defs>
-        <clipPath id="quarto-rain-clip">
+        <clipPath id={clipId}>
           <rect x={x} y={y} width={w} height={h} />
         </clipPath>
       </defs>
-      <g clipPath="url(#quarto-rain-clip)">{drops}</g>
+      <g clipPath={`url(#${clipId})`}>{drops}</g>
     </svg>
   );
 }

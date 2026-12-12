@@ -116,10 +116,24 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
   const total = durationInFrames ?? compDuration;
 
   const list = SCENE_EXTENSIONS[sceneId];
+  if (segments) {
+    const validIds = new Set(list.map((s) => s.id));
+    const unknown = segments.filter((id) => !validIds.has(id));
+    if (unknown.length > 0) {
+      console.warn(
+        `[WalkStrip] segmentos desconhecidos para "${sceneId}": ${unknown.join(", ")}`,
+      );
+    }
+  }
   const chosen = segments
     ? list.filter((s) => segments.includes(s.id))
     : list;
-  const n = Math.max(1, chosen.length);
+  if (chosen.length === 0) {
+    throw new Error(
+      `[WalkStrip] nenhum segmento válido para "${sceneId}" (recebido: ${(segments ?? []).join(", ")})`,
+    );
+  }
+  const n = chosen.length;
 
   const panXMax =
     ((n - 1) * (WALK_SEGMENT_WIDTH - WALK_SEGMENT_OVERLAP_PX)) / 0.6;

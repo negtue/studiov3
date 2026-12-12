@@ -20,7 +20,7 @@ import {
 import { FloatText, GameHud, Glow, Halo } from "../engine/Effects";
 import { Subtitles } from "../engine/Subtitles";
 import { CHARACTER_RIGS, type CharacterId } from "../rigs";
-import { INK } from "../rigs/shared";
+import { INK, STAR_GIANT_SCALE, starPoints } from "../rigs/shared";
 import {
   SCENE_EXTENSIONS,
   buildSceneLayers,
@@ -314,16 +314,6 @@ export type PilotoV3Props = {
   usePilotoRefinedC42C46?: boolean;
 };
 
-function starPoints(cx: number, cy: number, re: number, ri: number): string {
-  const pts: string[] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const r = i % 2 === 0 ? re : ri;
-    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
-  }
-  return pts.join(" ");
-}
-
 /**
  * Quadro determinístico da estrela no peito teal do Guto.
  * Usado tanto na abertura (frame 0) quanto no botão final (último frame) para loop literal perfeito.
@@ -335,7 +325,7 @@ const StarCloseUp: React.FC<{
   const isGiant = starState === "gigante";
   const fill = isOff ? "#8F8A82" : "#F4C95D";
   const haloOpacity = isOff ? 0 : isGiant ? 0.36 : 0.22;
-  const starScale = isGiant ? 1.18 : 1.0;
+  const starScale = isGiant ? STAR_GIANT_SCALE : 1.0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#226874" }}>
@@ -1146,7 +1136,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
         frame={frame}
         easeU={easeU}
         propAnim={cut.propAnim ?? "none"}
-        stageLeft={cut.stageLeft}
+        stageLeft={nChars === 1 ? cut.stageLeft : undefined}
         sceneId={cut.sceneId}
         characterId={cut.cast[0] as CharacterId}
       />

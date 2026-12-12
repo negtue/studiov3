@@ -191,15 +191,3 @@ export function activeVisemeAt(timeSec: number, cues: VisemeCue[]): Viseme {
   }
   return "X";
 }
-
-export function activeWordIndexAt(
-  timeSec: number,
-  words: WordTiming[],
-): number {
-  for (let i = 0; i < words.length; i++) {
-    if (timeSec >= words[i].start && timeSec <= words[i].end) {
-      return i;
-    }
-  }
-  return -1;
-}

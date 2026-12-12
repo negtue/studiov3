@@ -770,6 +770,17 @@ export const EpisodeCutSchema = z.object({
       ctx.addIssue({ code: "custom", message: issue });
     }
   }
+  // B6: só Guto, Irma e Mãe possuem desenho dedicado de sentar frontal.
+  if (cut.pose === "sit") {
+    for (const charId of cut.cast) {
+      if (charId !== "guto" && charId !== "irma" && charId !== "mae") {
+        ctx.addIssue({
+          code: "custom",
+          message: `pose "sit" não suportada em "${charId}" (só guto/irma/mae têm sentar frontal)`,
+        });
+      }
+    }
+  }
 });
 export type EpisodeCut = z.infer<typeof EpisodeCutSchema>;
 

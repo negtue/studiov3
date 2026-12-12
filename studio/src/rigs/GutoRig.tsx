@@ -8,6 +8,7 @@ import {
   Eyes,
   INK,
   MouthViseme,
+  STAR_GIANT_SCALE,
   SweatDrops,
 } from "./shared";
 
@@ -299,9 +300,9 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
             : 0.1;
   const starScale =
     glow !== undefined
-      ? lerp(1.0, 1.18, glow)
+      ? lerp(1.0, STAR_GIANT_SCALE, glow)
       : propState === "gigante"
-        ? 1.5
+        ? STAR_GIANT_SCALE
         : propState === "acesa"
           ? 1.1
           : 1.0;

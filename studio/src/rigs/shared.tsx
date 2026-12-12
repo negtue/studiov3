@@ -603,3 +603,17 @@ export const SweatDrops: React.FC<{
     </g>
   );
 };
+
+/** Escala unificada da estrela no estado "gigante" (rig e macro, B2). */
+export const STAR_GIANT_SCALE = 1.18;
+
+/** Polígono de estrela de 5 pontas compartilhado pelos macros da estrela (B2). */
+export function starPoints(cx: number, cy: number, re: number, ri: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? re : ri;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return pts.join(" ");
+}

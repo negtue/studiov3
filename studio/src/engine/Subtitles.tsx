@@ -71,12 +71,19 @@ function buildSmartChunks(
     const currCut = cutIndexForTime(w.start, cutBoundaries);
     const startsUpper = /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(w.text);
     const prevEndsPunct = /[.!?…]$/.test(prev.text);
+    // B7: orçamento de caracteres para manter o cartão em 1 linha dentro dos 936 px úteis.
+    const MAX_CHUNK_CHARS = 22;
+    const projectedChars =
+      current.reduce((acc, item) => acc + item.text.length, 0) +
+      current.length +
+      w.text.length;
 
     const shouldBreak =
       prevCut !== currCut ||
       gap >= 0.2 ||
       (startsUpper && (gap >= 0.12 || prevEndsPunct)) ||
-      current.length >= 3;
+      current.length >= 3 ||
+      projectedChars > MAX_CHUNK_CHARS;
 
     if (shouldBreak) {
       groups.push(current);
@@ -155,6 +162,15 @@ export const Subtitles: React.FC<SubtitlesProps> = ({
 
   if (!activeChunk) return null;
 
+  // B7: ajusta a fonte para cartões longos não quebrarem em 2 linhas acima de y≈1488.
+  const totalChars =
+    activeChunk.words.reduce((acc, w) => acc + w.text.length, 0) +
+    Math.max(0, activeChunk.words.length - 1) * 1.6;
+  const fittedFontSize = Math.max(
+    58,
+    Math.min(82, Math.floor(936 / Math.max(1, totalChars * 0.62))),
+  );
+
   return (
     <div
       data-testid="subtitles-safe-box"
@@ -176,7 +192,7 @@ export const Subtitles: React.FC<SubtitlesProps> = ({
         pointerEvents: "none",
         fontFamily,
         fontWeight: 700,
-        fontSize: 82,
+        fontSize: fittedFontSize,
         lineHeight: 1.04,
         textAlign: "center",
       }}

@@ -643,8 +643,7 @@ def _check_cut(cut, where, line_by_id):
     if cut.get("pose") == "sit":
         for _ch in cut["cast"]:
             if _ch not in ("guto", "irma", "mae"):
-                print(f"AVISO {where}: pose='sit' não tem sentar dedicado para '{_ch}'",
-                      file=sys.stderr)
+                _fail(f"{where}: pose='sit' não tem sentar dedicado para '{_ch}' (só guto/irma/mae)")
     for _ch in cut["cast"]:
         _g = cut.get("gestures", {}).get(_ch, cut.get("gesture"))
         if _g and _g != "none" and _g not in RIG_SUPPORTED_GESTURES.get(_ch, set()):
@@ -759,6 +758,11 @@ def finalize(base, audio, cut_plan):
                   f"{_c['lineId']}) tem {_c['durationSec']}s parado — "
                   f"dividir em 2 planos ou garantir movimento contínuo "
                   f"dentro dele", file=sys.stderr)
+    for _w in audio.get("words", []):
+        _txt = str(_w.get("text", ""))
+        if len(_txt) > 18:
+            print(f"AVISO legenda (B7): palavra longa '{_txt}' ({len(_txt)} chars) "
+                  f"pode exigir redução de fonte", file=sys.stderr)
     _check_sfx(base.get("sfx", {"events": [], "rainLines": []}), set(line_by_id))
     duration = audio["durationSec"]
     return {

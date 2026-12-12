@@ -24,7 +24,7 @@ import {
 import { Subtitles } from "../engine/Subtitles";
 import { GutoRig } from "../rigs/GutoRig";
 import { IrmaRig } from "../rigs/IrmaRig";
-import { INK } from "../rigs/shared";
+import { INK, starPoints } from "../rigs/shared";
 import { buildQuartoRefinadoLayers } from "../scenes/QuartoRefinadoScene";
 import type {
   AudioManifest,
@@ -52,16 +52,6 @@ export type RefinamentoCenaTesteProps = {
 
 function segU(t: number, start: number, end: number): number {
   return clamp((t - start) / Math.max(0.01, end - start), 0, 1);
-}
-
-function starPoints(cx: number, cy: number, re: number, ri: number): string {
-  const pts: string[] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const r = i % 2 === 0 ? re : ri;
-    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
-  }
-  return pts.join(" ");
 }
 
 const SPARKS = [
