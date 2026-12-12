@@ -113,6 +113,7 @@ SFX_SOUNDS = ["chuva", "trovao", "porta", "estrela", "whoosh",
               # nunca reutilizar a tabela do piloto.
               "pa", "agua", "passaros", "pop"]
 EFFECT_TYPES = ["glow", "halo", "hud", "floatText"]
+FRAMINGS = ["padrao", "porta-moldura", "empilhado"]
 
 _ALL_RIG_GESTURES = set(GESTURES) - {"none"}
 _MAE_GESTURES = {
@@ -442,6 +443,21 @@ def validate_form(form):
           "fechamento (1 a 120 caracteres)")
     _check_enum(story.get("protagonist"), CHARACTERS, "story.protagonist")
     _check_enum(story.get("narrator"), CHARACTERS, "story.narrator")
+    if "saidaPlantada" in story:
+        _need(isinstance(story["saidaPlantada"], str) and 1 <= len(story["saidaPlantada"]) <= 140,
+              "story.saidaPlantada: solução da virada (1 a 140 caracteres)")
+    else:
+        print("AVISO roteiro (Vitinho): story.saidaPlantada ausente — plantar a saída da virada no 1º terço",
+              file=sys.stderr)
+    if "custoVisivel" in story:
+        _cv = story["custoVisivel"]
+        _need(isinstance(_cv, dict)
+              and isinstance(_cv.get("objeto"), str) and 1 <= len(_cv["objeto"]) <= 100
+              and isinstance(_cv.get("rosto"), str) and 1 <= len(_cv["rosto"]) <= 100,
+              "story.custoVisivel: requer objeto e rosto (1 a 100 caracteres cada)")
+    else:
+        print("AVISO roteiro (Vitinho): story.custoVisivel ausente — definir custo em objeto + rosto",
+              file=sys.stderr)
     _need(isinstance(form.get("voice"), str) and len(form["voice"]) <= 120,
           "voice: texto (pode ficar vazio — é parâmetro do Voice Studio, item 7)")
     lines = form.get("lines")
@@ -602,6 +618,11 @@ def _check_cut(cut, where, line_by_id):
         elif _ef["type"] == "floatText":
             _need(isinstance(_ef.get("text"), str) and len(_ef["text"].strip()) > 0,
                   f"{where}.effect (floatText): requer text não vazio")
+    if "framing" in cut:
+        _check_enum(cut["framing"], FRAMINGS, f"{where}.framing")
+        if cut["framing"] in ("porta-moldura", "empilhado") and cut.get("shot") == "rosto":
+            print(f"AVISO {where}: framing='{cut['framing']}' ignorado em close shot='rosto'",
+                  file=sys.stderr)
     if "propAnim" in cut:
         _check_enum(cut["propAnim"], ["none", "emerge"], f"{where}.propAnim")
     # Relógio da história (torre da praça / parede da sala, em código):

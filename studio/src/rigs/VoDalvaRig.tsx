@@ -1,4 +1,5 @@
 import React from "react";
+import { computeFacialStagger } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import { computeRigMotion } from "./rigMotion";
 import {
@@ -35,6 +36,11 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
   acting,
 }) => {
   const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
+  const face = computeFacialStagger({
+    cutLocalFrame: acting?.cutLocalFrame,
+    expression,
+    prevExpression: acting?.prevExpression,
+  });
   const groundY = 710 + m.crouchY;
 
   return (
@@ -156,7 +162,7 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
             <g transform={`translate(${m.faceShiftX} 0)`}>
               <Eyes
                 blink={blink}
-                expression={expression}
+                expression={face.eyeExpression}
                 lookAt={lookAt}
                 leftX={-48}
                 rightX={48}
@@ -175,7 +181,7 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
 
               {/* Eyebrows rendered AFTER hair */}
               <Eyebrows
-                expression={expression}
+                expression={face.browExpression}
                 leftX={-48}
                 rightX={48}
                 baseY={-60}
@@ -202,7 +208,7 @@ export const VoDalvaRig: React.FC<CharacterRigProps> = ({
               <line x1="-6" y1="-14" x2="6" y2="-14" stroke={GLASSES} strokeWidth={5.5} />
 
               <ellipse cx="0" cy="30" rx="10" ry="6.5" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
-              <MouthViseme viseme={viseme} expression={expression} x={0} y={68} />
+              <MouthViseme viseme={viseme} expression={face.mouthExpression} x={0} y={68} />
               {/* Suor (tensao/medo): o "O" da surpresa e os dentes da
                   tensao já chegam pela MouthViseme compartilhada; o squint
                   e a mandíbula não chegam aqui porque o rigMotion não tem

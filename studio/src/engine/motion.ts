@@ -1,4 +1,102 @@
-import type { Viseme, VisemeCue, WordTiming } from "../schema/episode";
+import type { Expression, Viseme, VisemeCue, WordTiming } from "../schema/episode";
+
+/**
+ * Tokens centralizados de movimento da série (Pesquisa #5 / #6):
+ * - entrada / saída: saída sempre mais curta que a entrada
+ * - antecipação: 3 frames (~6% contramovimento antes da ação)
+ * - escala segura: nunca animar de 0% (mínimo 0,95 → 1,00)
+ * - stagger facial: sobrancelha (0f) → olhos (2f) → boca (4f)
+ */
+export const MOTION_TOKENS = {
+  enterFrames: 10,
+  exitFrames: 7,
+  anticipationFrames: 3,
+  anticipationBackPct: 0.06,
+  minScaleFrom: 0.95,
+  maxStaticSec: 1.0,
+  staggerFrames: {
+    brow: 0,
+    eyes: 2,
+    mouth: 4,
+    zoneDuration: 4,
+  },
+  driftMin: {
+    zoom: 0.05,
+    panX: 24,
+    panY: 10,
+  },
+  cutEntrance: {
+    durationSec: 0.25,
+    blurPx: 15,
+    scaleFrom: 1.12,
+  },
+} as const;
+
+export function enterProgress(
+  localFrame: number,
+  enterFrames: number = MOTION_TOKENS.enterFrames,
+): number {
+  return clamp(localFrame / Math.max(1, enterFrames), 0, 1);
+}
+
+export function exitProgress(
+  localFrame: number,
+  totalFrames: number,
+  exitFrames: number = MOTION_TOKENS.exitFrames,
+): number {
+  const startExit = Math.max(0, totalFrames - exitFrames);
+  return clamp((localFrame - startExit) / Math.max(1, exitFrames), 0, 1);
+}
+
+export function scaleInSafe(progress: number): number {
+  return lerp(MOTION_TOKENS.minScaleFrom, 1, easeOutCubic(progress));
+}
+
+export interface FacialStaggerState {
+  browExpression: Expression;
+  eyeExpression: Expression;
+  mouthExpression: Expression;
+  browU: number;
+  eyeU: number;
+  mouthU: number;
+}
+
+/**
+ * Stagger de expressão facial (Pesquisa #4): ao trocar a emoção entre cortes,
+ * sobrancelhas chegam no frame 0, olhos no frame 2 e boca no frame 4 —
+ * evita troca rígida de carimbo no mesmo frame.
+ */
+export function computeFacialStagger(params: {
+  cutLocalFrame?: number;
+  expression: Expression;
+  prevExpression?: Expression;
+}): FacialStaggerState {
+  const { cutLocalFrame, expression, prevExpression } = params;
+  if (
+    cutLocalFrame === undefined ||
+    !prevExpression ||
+    prevExpression === expression
+  ) {
+    return {
+      browExpression: expression,
+      eyeExpression: expression,
+      mouthExpression: expression,
+      browU: 1,
+      eyeU: 1,
+      mouthU: 1,
+    };
+  }
+  const { brow, eyes, mouth, zoneDuration } = MOTION_TOKENS.staggerFrames;
+  const f = Math.max(0, cutLocalFrame);
+  return {
+    browExpression: f >= brow ? expression : prevExpression,
+    eyeExpression: f >= eyes ? expression : prevExpression,
+    mouthExpression: f >= mouth ? expression : prevExpression,
+    browU: easeOutCubic(clamp((f - brow) / zoneDuration, 0, 1)),
+    eyeU: easeOutCubic(clamp((f - eyes) / zoneDuration, 0, 1)),
+    mouthU: easeOutCubic(clamp((f - mouth) / zoneDuration, 0, 1)),
+  };
+}
 
 /**
  * Quantiza o frame para cadência de animação desenhada ("on 2s" -> 15 fps em 30 fps).

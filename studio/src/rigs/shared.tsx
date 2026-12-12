@@ -206,12 +206,13 @@ export const Eyebrows: React.FC<{
     expression === "triste" ||
     expression === "choro"
   ) {
-    leftD = `M ${leftX - 28} ${baseY + 10} Q ${leftX} ${baseY - 2} ${leftX + 26} ${baseY - 8}`;
-    rightD = `M ${rightX - 26} ${baseY - 8} Q ${rightX} ${baseY - 2} ${rightX + 28} ${baseY + 10}`;
+    leftD = `M ${leftX - 28} ${baseY + 10} Q ${leftX} ${baseY - 2} ${leftX + 26} ${baseY - 9}`;
+    rightD = `M ${rightX - 26} ${baseY - 6} Q ${rightX} ${baseY - 1} ${rightX + 28} ${baseY + 11}`;
   } else if (expression === "feliz" || expression === "surpresa" || expression === "medo") {
-    const lift = expression === "surpresa" || expression === "medo" ? 12 : 6;
-    leftD = `M ${leftX - 28} ${baseY - lift} Q ${leftX} ${baseY - 16 - lift} ${leftX + 28} ${baseY - lift}`;
-    rightD = `M ${rightX - 28} ${baseY - lift} Q ${rightX} ${baseY - 16 - lift} ${rightX + 28} ${baseY - lift}`;
+    const liftL = expression === "surpresa" ? 13 : expression === "medo" ? 12 : 6;
+    const liftR = expression === "surpresa" ? 10 : expression === "medo" ? 12 : 6;
+    leftD = `M ${leftX - 28} ${baseY - liftL} Q ${leftX} ${baseY - 16 - liftL} ${leftX + 28} ${baseY - liftL}`;
+    rightD = `M ${rightX - 28} ${baseY - liftR} Q ${rightX} ${baseY - 16 - liftR} ${rightX + 28} ${baseY - liftR}`;
   } else if (expression === "carinho") {
     leftD = `M ${leftX - 26} ${baseY - 2} Q ${leftX} ${baseY - 10} ${leftX + 26} ${baseY - 4}`;
     rightD = `M ${rightX - 26} ${baseY - 4} Q ${rightX} ${baseY - 10} ${rightX + 26} ${baseY - 2}`;
@@ -350,13 +351,13 @@ export const MouthViseme: React.FC<{
           return (
             <g>
               <path
-                d="M -26 2 Q 0 -4 26 2 Q 0 24 -26 2 Z"
+                d="M -26 10 Q 0 -8 26 10 Q 0 22 -26 10 Z"
                 fill="#59221F"
                 stroke={INK}
                 strokeWidth={4.5}
                 strokeLinejoin="round"
               />
-              <path d="M -13 10 Q 0 5 13 10 Q 0 16 -13 10 Z" fill="#E07A7A" />
+              <path d="M -13 13 Q 0 8 13 13 Q 0 18 -13 13 Z" fill="#E07A7A" />
             </g>
           );
         }
@@ -454,12 +455,23 @@ export const MouthViseme: React.FC<{
         );
 
       case "E":
+        if (neg) {
+          return (
+            <path
+              d="M -16 12 Q 0 -4 16 12 Q 0 20 -16 12 Z"
+              fill="#59221F"
+              stroke={INK}
+              strokeWidth={4.5}
+              strokeLinejoin="round"
+            />
+          );
+        }
         return (
           <ellipse
             cx={0}
-            cy={neg || calmNeutral ? 8 : 6}
-            rx={neg || calmNeutral ? 15 : 17}
-            ry={neg || calmNeutral ? 16 : 18}
+            cy={calmNeutral ? 8 : 6}
+            rx={calmNeutral ? 15 : 17}
+            ry={calmNeutral ? 16 : 18}
             fill="#59221F"
             stroke={INK}
             strokeWidth={4.5}
@@ -467,12 +479,23 @@ export const MouthViseme: React.FC<{
         );
 
       case "F":
+        if (neg) {
+          return (
+            <path
+              d="M -12 10 Q 0 0 12 10 Q 0 16 -12 10 Z"
+              fill="#59221F"
+              stroke={INK}
+              strokeWidth={4.5}
+              strokeLinejoin="round"
+            />
+          );
+        }
         return (
           <ellipse
             cx={0}
-            cy={neg || calmNeutral ? 8 : 6}
-            rx={neg || calmNeutral ? 10 : 11}
-            ry={neg || calmNeutral ? 12 : 13}
+            cy={calmNeutral ? 8 : 6}
+            rx={calmNeutral ? 10 : 11}
+            ry={calmNeutral ? 12 : 13}
             fill="#59221F"
             stroke={INK}
             strokeWidth={4.5}
@@ -503,6 +526,23 @@ export const MouthViseme: React.FC<{
         );
 
       case "H":
+        if (neg) {
+          return (
+            <g>
+              <path
+                d="M -26 8 Q 0 -6 26 8 Q 0 22 -26 8 Z"
+                fill="#59221F"
+                stroke={INK}
+                strokeWidth={4.5}
+                strokeLinejoin="round"
+              />
+              <path
+                d="M -11 11 Q 0 5 11 11 Z"
+                fill="#E07A7A"
+              />
+            </g>
+          );
+        }
         return (
           <g>
             <path

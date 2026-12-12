@@ -419,6 +419,35 @@ try {
   record("schema-enums-parity", false, String(err));
 }
 
+// 8. No CSS @keyframes or transition: inside src/ (breaks deterministic Remotion headless renders)
+try {
+  const srcRoot = path.join(STUDIO_ROOT, "src");
+  const cssHits = [];
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        walk(full);
+      } else if (/\.(ts|tsx|css)$/i.test(ent.name)) {
+        const text = fs.readFileSync(full, "utf8");
+        if (/@keyframes|\btransition\s*:/i.test(text)) {
+          cssHits.push(path.relative(STUDIO_ROOT, full));
+        }
+      }
+    }
+  };
+  walk(srcRoot);
+  record(
+    "no-css-animations",
+    cssHits.length === 0,
+    cssHits.length === 0
+      ? "0 CSS @keyframes / transition: usages in src/"
+      : `Disallowed CSS animation/transition in: ${cssHits.join(", ")}`,
+  );
+} catch (err) {
+  record("no-css-animations", false, String(err));
+}
+
 const passed = results.filter((r) => r.ok).length;
 const total = results.length;
 console.log(`\nQA Summary: ${passed}/${total} checks passed.`);

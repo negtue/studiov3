@@ -1,4 +1,5 @@
 import React from "react";
+import { computeFacialStagger } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import {
   CartoonHand,
@@ -44,6 +45,11 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
 }) => {
   const breatheY = Math.sin(frame * 0.1 + 1.2) * 2.6;
   const is3q = view === "3q";
+  const face = computeFacialStagger({
+    cutLocalFrame: acting?.cutLocalFrame,
+    expression,
+    prevExpression: acting?.prevExpression,
+  });
 
   let armL = 9;
   let elbowL = -6;
@@ -517,7 +523,7 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
 
             <Eyes
               blink={blink}
-              expression={expression}
+              expression={face.eyeExpression}
               lookAt={lookAt}
               leftX={is3q ? -40 : -46}
               rightX={is3q ? 38 : 46}
@@ -526,7 +532,7 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               // olhos (squint) — o acting explícito tem precedência.
               eyelidClose={
                 acting?.eyelidClose ??
-                (expression === "tensao" ? 0.55 : undefined)
+                (face.eyeExpression === "tensao" ? 0.55 : undefined)
               }
             />
 
@@ -541,11 +547,11 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
             />
             <MouthViseme
               viseme={viseme}
-              expression={expression}
+              expression={face.mouthExpression}
               x={is3q ? -4 : 0}
               y={65}
               // Surpresa abre a mandíbula junto com o "O" da boca.
-              jawDropPx={acting?.jawDropPx ?? (expression === "surpresa" ? 8 : 0)}
+              jawDropPx={acting?.jawDropPx ?? (face.mouthExpression === "surpresa" ? 8 : 0)}
             />
 
             <path
@@ -556,7 +562,7 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
               strokeLinejoin="round"
             />
             <Eyebrows
-              expression={expression}
+              expression={face.browExpression}
               leftX={is3q ? -40 : -46}
               rightX={is3q ? 36 : 46}
               baseY={-56}

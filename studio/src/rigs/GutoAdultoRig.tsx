@@ -1,4 +1,5 @@
 import React from "react";
+import { computeFacialStagger } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import { computeRigMotion } from "./rigMotion";
 import {
@@ -34,6 +35,11 @@ export const GutoAdultoRig: React.FC<CharacterRigProps> = ({
   acting,
 }) => {
   const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
+  const face = computeFacialStagger({
+    cutLocalFrame: acting?.cutLocalFrame,
+    expression,
+    prevExpression: acting?.prevExpression,
+  });
   const groundY = 710 + m.crouchY;
 
   return (
@@ -187,7 +193,7 @@ export const GutoAdultoRig: React.FC<CharacterRigProps> = ({
 
               <Eyes
                 blink={blink}
-                expression={expression}
+                expression={face.eyeExpression}
                 lookAt={lookAt}
                 leftX={-48}
                 rightX={48}
@@ -203,14 +209,14 @@ export const GutoAdultoRig: React.FC<CharacterRigProps> = ({
                 strokeLinejoin="round"
               />
               <Eyebrows
-                expression={expression}
+                expression={face.browExpression}
                 leftX={-48}
                 rightX={48}
                 baseY={-60}
                 strokeWidth={8}
               />
               <ellipse cx="0" cy="28" rx="10" ry="6.5" fill={SKIN_SHADOW} stroke={INK} strokeWidth={3} />
-              <MouthViseme viseme={viseme} expression={expression} x={0} y={68} />
+              <MouthViseme viseme={viseme} expression={face.mouthExpression} x={0} y={68} />
             </g>
           </g>
         </g>

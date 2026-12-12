@@ -274,6 +274,20 @@ export const STAGING_MAP: Record<string, StagingEntry> = {
     limite:
       "Só 1 personagem por close; prop 'none' (um prop na mão ficaria gigante/fora do quadro); a âncora do rosto é aproximada para irma/pai/gutos adultos (usa a do Guto).",
   },
+  "porta-moldura": {
+    verbos: ["porta", "soleira", "espiar", "entrar"],
+    encenacao:
+      "Dispositivo K1 'porta-moldura' (framing='porta-moldura'): moldura de porta entreaberta no primeiro plano (fg) enquadrando a cena externa lá fora.",
+    fonte: "Vitinho ('Nesta cidade'): a rua vista através da porta aberta — interior na frente, rua lá fora.",
+    status: "supported",
+  },
+  empilhado: {
+    verbos: ["morro", "subida", "ladeira", "casas"],
+    encenacao:
+      "Dispositivo K1 'empilhado' (framing='empilhado'): casas coloridas em patamares no morro ligadas por escadaria sinuosa no plano médio (mid).",
+    fonte: "Vitinho ('Nesta cidade'): plano aberto empilhado — casas no morro, cada uma de uma cor e numa altura.",
+    status: "supported",
+  },
 };
 
 /**

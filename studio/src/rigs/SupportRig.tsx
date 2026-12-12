@@ -1,4 +1,5 @@
 import React from "react";
+import { computeFacialStagger } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import { computeRigMotion } from "./rigMotion";
 import {
@@ -195,6 +196,11 @@ export function makeSupportRig(
     // Frontal apenas: 3q cai em frontal (coadjuvante não tem 3/4).
     void view;
     const m = computeRigMotion({ frame, pose, gesture, view: "frontal", expression, gestureScale: acting?.gestureScale });
+    const face = computeFacialStagger({
+      cutLocalFrame: acting?.cutLocalFrame,
+      expression,
+      prevExpression: acting?.prevExpression,
+    });
     const isSitting = pose === "sit";
     const bodyDy = isSitting ? SIT_DY : 0;
     const sitFront = isSitting;
@@ -353,7 +359,7 @@ export function makeSupportRig(
               <g transform="scale(0.85)">
                 <Eyes
                   blink={blink}
-                  expression={expression}
+                  expression={face.eyeExpression}
                   lookAt={lookAt}
                   leftX={-48}
                   rightX={48}
@@ -363,10 +369,10 @@ export function makeSupportRig(
                   skinColor={skin}
                 />
               </g>
-              <Eyebrows expression={expression} leftX={-48} rightX={48} />
+              <Eyebrows expression={face.browExpression} leftX={-48} rightX={48} />
               <MouthViseme
                 viseme={viseme}
-                expression={expression}
+                expression={face.mouthExpression}
                 jawDropPx={acting?.jawDropPx}
               />
             </g>

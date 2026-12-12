@@ -101,6 +101,8 @@ export interface SceneLayerOptions {
   clockFrame?: number;
   /** Chuva na janela do quarto (M3): só renderiza RainStreaks quando true (padrão true). */
   rain?: boolean;
+  /** Dispositivo K1 de enquadramento ("porta-moldura" / "empilhado"). */
+  framing?: "padrao" | "porta-moldura" | "empilhado";
 }
 
 /** Opções do relógio em código (mesmo par de SceneLayerOptions). */
@@ -818,6 +820,125 @@ export interface SceneLayers {
 }
 
 /**
+ * Primitiva K1 "porta-moldura" (Vitinho): moldura escura de parede interior
+ * + folha da porta entreaberta à esquerda — o exterior é visto através da
+ * abertura, criando profundidade imediata no fg (1,15×) sem tampar o centro.
+ */
+export function DoorwayFrameFg({ frame = 0 }: { frame?: number }): React.ReactNode {
+  const leafSway = Math.sin(frame * 0.03) * 0.8;
+  return (
+    <svg
+      viewBox="0 0 1080 1920"
+      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+    >
+      {/* Paredes do interior nas bordas do quadro */}
+      <rect x="0" y="0" width="135" height="1920" fill="#241C19" stroke={INK} strokeWidth={6} />
+      <rect x="945" y="0" width="135" height="1920" fill="#241C19" stroke={INK} strokeWidth={6} />
+      <rect x="0" y="0" width="1080" height="215" fill="#241C19" stroke={INK} strokeWidth={6} />
+      {/* Batente de madeira da porta */}
+      <path
+        d="M 118 215 L 962 215 L 962 1920 L 928 1920 L 928 248 L 152 248 L 152 1920 L 118 1920 Z"
+        fill="#5C4033"
+        stroke={INK}
+        strokeWidth={6}
+        strokeLinejoin="round"
+      />
+      {/* Folha de porta entreaberta na esquerda com maçaneta amarela */}
+      <g transform={`translate(152 248) skewY(${(-6 + leafSway).toFixed(2)})`}>
+        <rect x="0" y="0" width="104" height="1672" fill="#7A5643" stroke={INK} strokeWidth={6} />
+        <rect x="18" y="90" width="68" height="460" rx="8" fill="#684838" stroke={INK} strokeWidth={4} />
+        <rect x="18" y="620" width="68" height="620" rx="8" fill="#684838" stroke={INK} strokeWidth={4} />
+        <circle cx="84" cy="790" r="13" fill="#F4C95D" stroke={INK} strokeWidth={4} />
+      </g>
+      {/* Sombra sutil de soleira */}
+      <rect x="152" y="1855" width="776" height="65" fill="rgba(20, 15, 12, 0.22)" />
+    </svg>
+  );
+}
+
+/**
+ * Primitiva K1 "empilhado" (Vitinho): plano aberto de casas coloridas
+ * empilhadas no morro em 3 patamares ligados por escadaria sinuosa de pedra,
+ * com figuras nas portas/janelas.
+ */
+export function StackedHillMid({
+  frame = 0,
+  night = false,
+}: {
+  frame?: number;
+  night?: boolean;
+}): React.ReactNode {
+  const winColor = night ? "#FFD84D" : "#BFE3F2";
+  const sway = Math.sin(frame * 0.04) * 2;
+  const houses = [
+    { x: 110, y: 540, w: 170, h: 150, wall: "#D9825B", roof: "#7A3E2D" },
+    { x: 340, y: 490, w: 190, h: 170, wall: "#E6B86A", roof: "#8C4A33" },
+    { x: 610, y: 510, w: 180, h: 160, wall: "#7FA69B", roof: "#3F5E55" },
+    { x: 820, y: 560, w: 165, h: 145, wall: "#C97B84", roof: "#6E353F" },
+    { x: 70, y: 740, w: 185, h: 165, wall: "#8CA3C4", roof: "#3E4F6B" },
+    { x: 520, y: 720, w: 205, h: 175, wall: "#E29578", roof: "#844332" },
+    { x: 785, y: 745, w: 190, h: 160, wall: "#E6C77A", roof: "#7D5D28" },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 1080 1920"
+      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+    >
+      {/* Colinas em patamares */}
+      <path d="M 0 650 Q 280 580 560 630 Q 840 680 1080 610 L 1080 1080 L 0 1080 Z" fill="#5B8C5A" stroke={INK} strokeWidth={5} />
+      <path d="M 0 850 Q 320 790 640 845 Q 890 885 1080 825 L 1080 1160 L 0 1160 Z" fill="#6D9E69" stroke={INK} strokeWidth={5} />
+
+      {/* Casas empilhadas no morro */}
+      {houses.map((h, idx) => (
+        <g key={idx}>
+          <rect x={h.x} y={h.y} width={h.w} height={h.h} rx="8" fill={h.wall} stroke={INK} strokeWidth={5} />
+          <polygon
+            points={`${h.x - 16},${h.y + 4} ${h.x + h.w / 2},${h.y - 54} ${h.x + h.w + 16},${h.y + 4}`}
+            fill={h.roof}
+            stroke={INK}
+            strokeWidth={5}
+            strokeLinejoin="round"
+          />
+          <rect x={h.x + 26} y={h.y + 34} width="42" height="44" rx="6" fill={winColor} stroke={INK} strokeWidth={4} />
+          <rect x={h.x + h.w - 68} y={h.y + 34} width="42" height="44" rx="6" fill={winColor} stroke={INK} strokeWidth={4} />
+          {/* Figura na janela em casas alternadas */}
+          {idx % 2 === 0 && (
+            <circle
+              cx={h.x + 47}
+              cy={h.y + 56 + (idx === 2 ? sway * 0.4 : 0)}
+              r="11"
+              fill="#3A251B"
+            />
+          )}
+          <rect x={h.x + h.w / 2 - 20} y={h.y + h.h - 62} width="40" height="62" rx="6" fill="#5C4033" stroke={INK} strokeWidth={4} />
+        </g>
+      ))}
+
+      {/* Escadaria sinuosa ligando os patamares */}
+      <path
+        d="M 410 660 Q 470 760 400 880 Q 345 975 450 1070 L 535 1070 Q 430 975 485 880 Q 555 760 495 660 Z"
+        fill="#DCC9A3"
+        stroke={INK}
+        strokeWidth={5}
+        strokeLinejoin="round"
+      />
+      {[695, 735, 775, 815, 855, 905, 955, 1005].map((sy, i) => (
+        <line
+          key={sy}
+          x1={420 + (i % 2) * 14}
+          y1={sy}
+          x2={500 + (i % 2) * 14}
+          y2={sy}
+          stroke="#B5A078"
+          strokeWidth={4}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/**
  * Builds the 3-layer S2 stack for any of the 10 channel scenes.
  * Keeps `far.png` decoupled in `public/scenes/<id>/far.png` so illustrations
  * can be upgraded seamlessly without altering composition timing.
@@ -1003,12 +1124,23 @@ export function buildSceneLayers(
     );
   const midLayer = (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      {opts.framing === "empilhado" && (
+        <StackedHillMid
+          frame={frame}
+          night={mood === "night" || mood === "noite"}
+        />
+      )}
       {midProp}
       {charsNode}
     </div>
   );
 
-  const fgLayer = renderFgFraming(sceneId, frame);
+  const fgLayer =
+    opts.framing === "porta-moldura" ? (
+      <DoorwayFrameFg frame={frame} />
+    ) : (
+      renderFgFraming(sceneId, frame)
+    );
 
   return { farLayer, midLayer, fgLayer };
 }

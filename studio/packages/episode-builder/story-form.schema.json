@@ -273,6 +273,33 @@
           "maxLength": 120,
           "minLength": 1,
           "type": "string"
+        },
+        "saidaPlantada": {
+          "description": "Antídoto / solução da virada mostrada ou falada no 1º terço da história (Vitinho — evita final mágico do nada).",
+          "maxLength": 140,
+          "minLength": 1,
+          "type": "string"
+        },
+        "custoVisivel": {
+          "additionalProperties": false,
+          "description": "Custo duplo e visível da regra em duas imagens distintas (Vitinho): o que o objeto/mundo mostra e o que o rosto mostra.",
+          "properties": {
+            "objeto": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rosto": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "objeto",
+            "rosto"
+          ],
+          "type": "object"
         }
       },
       "required": [

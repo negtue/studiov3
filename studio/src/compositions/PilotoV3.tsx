@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { Camera25D } from "../engine/Camera25D";
 import {
+  MOTION_TOKENS,
   activeVisemeAt,
   gestureEnvelope,
   lerp,
@@ -99,20 +100,22 @@ function enforceCameraDrift(cut: PilotoCut): {
   let zoomEnd = cut.zoomEnd;
   const dz = zoomEnd - zoomStart;
   if (Math.abs(dz) < 0.02) {
-    zoomEnd = zoomStart + dirOr(dz, 1) * 0.05;
+    zoomEnd = zoomStart + dirOr(dz, 1) * MOTION_TOKENS.driftMin.zoom;
   }
   const panXStart = cut.panXStart ?? -18;
   let panXEnd = cut.panXEnd ?? 18;
   const dx = panXEnd - panXStart;
-  if (Math.abs(dx) < 24) {
-    panXEnd = panXStart + dirOr(dx, cut.cutIndex % 2 === 0 ? -1 : 1) * 24;
+  if (Math.abs(dx) < MOTION_TOKENS.driftMin.panX) {
+    panXEnd =
+      panXStart +
+      dirOr(dx, cut.cutIndex % 2 === 0 ? -1 : 1) * MOTION_TOKENS.driftMin.panX;
   }
   const panYStart0 = cut.panYStart ?? 8;
   let panYStart = panYStart0;
   let panYEnd = cut.panYEnd ?? -10;
   const dy = panYEnd - panYStart;
-  if (Math.abs(dy) < 10) {
-    panYEnd = panYStart + dirOr(dy, 1) * 10;
+  if (Math.abs(dy) < MOTION_TOKENS.driftMin.panY) {
+    panYEnd = panYStart + dirOr(dy, 1) * MOTION_TOKENS.driftMin.panY;
   }
   if (cut.panYStart !== undefined && cut.panYEnd !== undefined) {
     // Trava de legenda nos dois extremos do corte (pés acima de 1488).
@@ -871,18 +874,23 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
       Math.abs(zoomDrift.panYStart - prevCam.panYEnd) <= 50
     );
   })();
-  const cutInU = Math.max(0, Math.min(1, (timeSec - cut.start) / 0.25));
+  const cutInU = Math.max(
+    0,
+    Math.min(1, (timeSec - cut.start) / MOTION_TOKENS.cutEntrance.durationSec),
+  );
   const cutInEase = interpolate(cutInU, [0, 1], [0, 1], {
     easing: Easing.out(Easing.cubic),
   });
   const entranceBlur = skipEntrance
     ? 0
-    : interpolate(cutInEase, [0, 1], [15, 0]);
+    : interpolate(cutInEase, [0, 1], [MOTION_TOKENS.cutEntrance.blurPx, 0]);
   const entranceScale = skipEntrance
     ? 1
-    : interpolate(cutInEase, [0, 1], [1.12, 1]);
+    : interpolate(cutInEase, [0, 1], [MOTION_TOKENS.cutEntrance.scaleFrom, 1]);
   const visemeNow = activeVisemeAt(timeSec, audio.visemes);
   const blinkNow = ((qTimeSec + cut.cutIndex * 0.6) % 3.5) < 0.14;
+  const cutStartFrame = Math.round(cut.start * fps);
+  const cutLocalFrame = Math.max(0, frame - cutStartFrame);
   const cutFrames = Math.max(1, Math.round(cut.durationSec * fps));
   const effectOverlay = (() => {
     const ef = cut.effect;
@@ -1117,7 +1125,11 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
               propState={cut.starState}
               blink={blinkNow}
               frame={rigFrame}
-              acting={{ gestureScale }}
+              acting={{
+                gestureScale,
+                cutLocalFrame,
+                prevExpression: prevCut?.expression,
+              }}
             />
           </div>
         );
@@ -1152,6 +1164,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
     clockRunning: cut.clockRunning ?? false,
     clockFrame: frame - Math.round(cut.start * fps),
     rain: cut.rain,
+    framing: cut.framing,
   });
 
   return (

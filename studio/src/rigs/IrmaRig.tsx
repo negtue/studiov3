@@ -1,4 +1,5 @@
 import React from "react";
+import { computeFacialStagger } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import { computeRigMotion } from "./rigMotion";
 import {
@@ -36,6 +37,11 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
   acting,
 }) => {
   const m = computeRigMotion({ frame, pose, gesture, view, expression, gestureScale: acting?.gestureScale });
+  const face = computeFacialStagger({
+    cutLocalFrame: acting?.cutLocalFrame,
+    expression,
+    prevExpression: acting?.prevExpression,
+  });
   const is3q = view === "3q";
   const sitFront = pose === "sit"; // "side" não existe mais no schema: todo sentar é frontal.
   const bodyDy = acting?.bodyDyPx ?? (sitFront ? -88 : m.crouchY);
@@ -367,7 +373,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
             <g transform={`translate(${(m.faceShiftX + headTurnX).toFixed(2)} 0)`}>
               <Eyes
                 blink={blink}
-                expression={expression}
+                expression={face.eyeExpression}
                 lookAt={lookAt}
                 leftX={is3q ? -40 : -48}
                 rightX={is3q ? 36 : 48}
@@ -387,7 +393,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
               />
               {/* Eyebrows rendered AFTER bangs so always visible */}
               <Eyebrows
-                expression={expression}
+                expression={face.browExpression}
                 leftX={is3q ? -40 : -48}
                 rightX={is3q ? 34 : 48}
                 baseY={-60}
@@ -397,7 +403,7 @@ export const IrmaRig: React.FC<CharacterRigProps> = ({
               <ellipse cx={is3q ? -6 : 0} cy="30" rx="9" ry="6" fill={SKIN_SHADOW} stroke={INK} strokeWidth={2.8} />
               <MouthViseme
                 viseme={viseme}
-                expression={expression}
+                expression={face.mouthExpression}
                 x={is3q ? -5 : 0}
                 y={68}
                 jawDropPx={acting?.jawDropPx}

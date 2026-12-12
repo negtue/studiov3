@@ -72,6 +72,9 @@ export interface CharacterActingOverrides {
    * o corte inteiro, como antes). Rigs que não implementam ignoram.
    */
   gestureScale?: number;
+  /** Frame local do corte e expressão anterior para stagger facial (Pesquisa #4). */
+  cutLocalFrame?: number;
+  prevExpression?: Expression;
 }
 
 export interface CharacterRigProps {
@@ -553,6 +556,15 @@ export const StoryFormSchema = z.object({
      * fechamento, que ativa os comentários — ex.: "E você, tem alguma carta
      * esquecida para entregar?" */
     perguntaFinal: z.string().min(1).max(120),
+    /** SAÍDA PLANTADA (Vitinho): solução da virada mostrada/falada no 1º terço. */
+    saidaPlantada: z.string().min(1).max(140).optional(),
+    /** CUSTO VISÍVEL (Vitinho): consequência dupla em imagem (objeto + rosto). */
+    custoVisivel: z
+      .object({
+        objeto: z.string().min(1).max(100),
+        rosto: z.string().min(1).max(100),
+      })
+      .optional(),
   }),
   voice: z.string().max(120),
   lines: z.array(StoryFormLineSchema).min(1).max(60),
@@ -593,6 +605,10 @@ export const CutGestureSchema = z.enum([
   "olhar-baixo",
 ]);
 export type CutGesture = z.infer<typeof CutGestureSchema>;
+
+/** Dispositivo de enquadramento do corte (K1, Pesquisa #10). */
+export const CutFramingSchema = z.enum(["padrao", "porta-moldura", "empilhado"]);
+export type CutFraming = z.infer<typeof CutFramingSchema>;
 
 /** Efeitos visuais de tela (Effects.tsx) acionáveis por corte (M7). */
 export const CutEffectSchema = z.discriminatedUnion("type", [
@@ -694,6 +710,8 @@ export const EpisodeCutSchema = z.object({
   gestures: z.partialRecord(EpisodeCharacterSchema, CutGestureSchema).optional(),
   /** Efeito visual de tela (Effects.tsx) opcional neste corte. */
   effect: CutEffectSchema.optional(),
+  /** Dispositivo de enquadramento de cenário K1 ("porta-moldura" / "empilhado"). */
+  framing: CutFramingSchema.optional(),
   /** Marca este corte como continuação explícita do plano anterior (M1):
    * documenta take contínuo e silencia o aviso de tremida no finalize. */
   takeContinua: z.boolean().optional(),

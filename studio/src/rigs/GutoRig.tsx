@@ -1,5 +1,5 @@
 import React from "react";
-import { lerp, mixHexColor } from "../engine/motion";
+import { computeFacialStagger, lerp, mixHexColor } from "../engine/motion";
 import type { CharacterRigProps } from "../schema/episode";
 import {
   CartoonHand,
@@ -66,6 +66,11 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
 }) => {
   const breatheY = Math.sin(frame * 0.11) * 2.8;
   const is3q = view === "3q";
+  const face = computeFacialStagger({
+    cutLocalFrame: acting?.cutLocalFrame,
+    expression,
+    prevExpression: acting?.prevExpression,
+  });
   // VIDA PARADA (lote vida, A6a/A6b — amplitudes subidas no passe de
   // movimento, 2026-12-10): peso, cabeça e braços nunca congelam.
   // Tudo move só tronco/cabeça/braços — as pernas ficam fora do grupo do
@@ -679,7 +684,7 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
             <g transform={headTurnX !== 0 ? `translate(${headTurnX.toFixed(2)} 0)` : undefined}>
               <Eyes
                 blink={blink}
-                expression={expression}
+                expression={face.eyeExpression}
                 lookAt={lookAt}
                 leftX={is3q ? -40 : -48}
                 rightX={is3q ? 36 : 48}
@@ -689,7 +694,7 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
                 // acting explícito (cena-teste) continua tendo precedência.
                 eyelidClose={
                   acting?.eyelidClose ??
-                  (expression === "tensao" ? 0.55 : undefined)
+                  (face.eyeExpression === "tensao" ? 0.55 : undefined)
                 }
                 pupilScale={acting?.pupilScale}
                 skinColor="#C79674"
@@ -706,11 +711,11 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
               />
               <MouthViseme
                 viseme={viseme}
-                expression={expression}
+                expression={face.mouthExpression}
                 x={is3q ? -5 : 0}
                 y={68}
                 // Surpresa abre a mandíbula junto com o "O" da boca.
-                jawDropPx={acting?.jawDropPx ?? (expression === "surpresa" ? 8 : 0)}
+                jawDropPx={acting?.jawDropPx ?? (face.mouthExpression === "surpresa" ? 8 : 0)}
                 softMouth={acting?.softMouth}
               />
             </g>
@@ -724,7 +729,7 @@ export const GutoRig: React.FC<CharacterRigProps> = ({
             />
             <g transform={headTurnX !== 0 ? `translate(${headTurnX.toFixed(2)} 0)` : undefined}>
               <Eyebrows
-                expression={expression}
+                expression={face.browExpression}
                 leftX={is3q ? -40 : -48}
                 rightX={is3q ? 34 : 48}
                 baseY={-56}
