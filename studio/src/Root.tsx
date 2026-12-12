@@ -15,20 +15,24 @@ import {
   TesteCompleto,
 } from "./compositions/TesteCompleto";
 import { WalkShowcase } from "./compositions/WalkShowcase";
-import { PilotoV3, type PilotoCut } from "./compositions/PilotoV3";
+import { PilotoV3 } from "./compositions/PilotoV3";
 import { ProvaFase2, type ProvaSegment } from "./compositions/ProvaFase2";
 import {
   CLIP_DURATION_FRAMES,
   RefinamentoCenaTeste,
 } from "./compositions/RefinamentoCenaTeste";
 import { TechSmokeTest } from "./compositions/TechSmokeTest";
-import { AudioManifestSchema, EpisodeManifestSchema } from "./schema/episode";
+import {
+  AudioManifestSchema,
+  EpisodeManifestSchema,
+  PilotoCutsSchema,
+} from "./schema/episode";
 
 const parsedSmoke = AudioManifestSchema.parse(smokeManifest);
 const parsedProvaAudio = AudioManifestSchema.parse(provaManifest.audio);
 const provaSegments = provaManifest.segments as ProvaSegment[];
 const parsedPilotoAudio = AudioManifestSchema.parse(pilotoManifest.audio);
-const pilotoCuts = pilotoManifest.cuts as PilotoCut[];
+const pilotoCuts = PilotoCutsSchema.parse(pilotoManifest.cuts);
 // Item 6 — demo "A carta esquecida": o manifesto FINAL passa pelo schema
 // completo (áudio + cortes), não só pelo áudio como o piloto.
 // TESTE APENAS (Adeni 2026-12-10): a carta repetiu o clímax de estrela do

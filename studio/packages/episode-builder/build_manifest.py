@@ -116,22 +116,23 @@ SFX_SOUNDS = ["chuva", "trovao", "porta", "estrela", "whoosh",
 EPISODE_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # --- Regra da legenda fora das pernas (espelho de src/schema/episode.ts) ---
-# péNaTela(zoom, panY) = 960 + (1645 - 960 - panY) * zoom. Calibrado na demo
-# corrigida (pés em y≈1460 com panY≈315, zoom≈1,35); glifos da legenda
+# Fórmula verdadeira do CSS (Camera25D, transform translate(-pan) scale(zoom)):
+#   péNaTela(zoom, panY) = 960 + (FEET_STAGE_Y - 960) * zoom - panY.
+# FEET_STAGE_Y = 1565 medido nos quadros da semente; glifos da legenda
 # começam em y≈1488. Close = pés fora do quadro (>1920) nos dois extremos.
-FEET_STAGE_Y = 1645
+FEET_STAGE_Y = 1565
 CAMERA_CENTER_Y = 960
 CAPTION_GLYPH_TOP_Y = 1488
 STAGE_H = 1920
 
 
 def _feet_screen_y(zoom, pan_y):
-    return CAMERA_CENTER_Y + (FEET_STAGE_Y - CAMERA_CENTER_Y - pan_y) * zoom
+    return CAMERA_CENTER_Y + (FEET_STAGE_Y - CAMERA_CENTER_Y) * zoom - pan_y
 
 
 def _min_pan_y(zoom):
-    return FEET_STAGE_Y - CAMERA_CENTER_Y - (
-        CAPTION_GLYPH_TOP_Y - CAMERA_CENTER_Y) / zoom
+    return CAMERA_CENTER_Y + (
+        FEET_STAGE_Y - CAMERA_CENTER_Y) * zoom - CAPTION_GLYPH_TOP_Y
 
 
 def check_cut_caption_safety(cut):
@@ -541,13 +542,14 @@ def _check_cut(cut, where, line_by_id):
           and cut["zoomStart"] > 0 and cut["zoomEnd"] > 0,
           f"{where}: zoomStart/zoomEnd têm que ser > 0")
     # Regra da legenda fora das pernas (espelho de EpisodeCutSchema):
-    # zoom < 1.0 recusa; pés dentro da banda da legenda recusa; sem panY
-    # explícito só avisa (o piloto, sem reenquadramento, fica fora da regra).
-    cap_errors, cap_warnings = check_cut_caption_safety(cut)
-    for _e in cap_errors:
-        _fail(f"{where}: {_e}")
-    for _w in cap_warnings:
-        print(f"AVISO {where}: {_w}", file=sys.stderr)
+    # zoom < 1.0 recusa; pés dentro da banda da legenda recusa (em "rosto",
+    # vale check_face_shot_caption_safety); sem panY explícito só avisa.
+    if cut.get("shot") != "rosto":
+        cap_errors, cap_warnings = check_cut_caption_safety(cut)
+        for _e in cap_errors:
+            _fail(f"{where}: {_e}")
+        for _w in cap_warnings:
+            print(f"AVISO {where}: {_w}", file=sys.stderr)
     # Campos opcionais por corte (espelho de EpisodeCutSchema): pose e
     # enquadramento. Sem eles valem "stand" e o drift padrão da câmera.
     # Regra: zoom < 1.0 não pode — a camada far deixaria de cobrir o quadro.

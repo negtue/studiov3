@@ -1,7 +1,12 @@
+import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STUDIO_ROOT = path.resolve(__dirname, "../..");
@@ -186,6 +191,129 @@ if (!fs.existsSync(provaPath)) {
       `I = ${lufs.toFixed(1)} LUFS (target -18..-14), True Peak = ${peak.toFixed(1)} dBTP (<= -1.0)`,
     );
   }
+}
+
+// 5. Zod schema validation across all episode manifests (including piloto cuts)
+const ITEM6_EPISODES = [
+  "carta-esquecida",
+  "relogio-parado",
+  "semente-da-saudade",
+];
+try {
+  const esbuild = require(path.join(STUDIO_ROOT, "node_modules", "esbuild"));
+  const zodMod = require(path.join(STUDIO_ROOT, "node_modules", "zod"));
+  const schemaSrc = fs.readFileSync(
+    path.join(STUDIO_ROOT, "src", "schema", "episode.ts"),
+    "utf8",
+  );
+  const transformed = esbuild.transformSync(schemaSrc, {
+    loader: "ts",
+    format: "cjs",
+  }).code;
+  const schemaMod = { exports: {} };
+  new Function("require", "module", "exports", transformed)(
+    (id) => {
+      if (id === "zod") return zodMod;
+      throw new Error(`Unexpected schema import: ${id}`);
+    },
+    schemaMod,
+    schemaMod.exports,
+  );
+  const { AudioManifestSchema, EpisodeManifestSchema, PilotoCutsSchema } =
+    schemaMod.exports;
+
+  const schemaIssues = [];
+  const counts = [];
+  const pilotoJson = JSON.parse(
+    fs.readFileSync(
+      path.join(STUDIO_ROOT, "public", "piloto", "piloto-manifest.json"),
+      "utf8",
+    ),
+  );
+  const pilotoAudioRes = AudioManifestSchema.safeParse(pilotoJson.audio);
+  if (!pilotoAudioRes.success) {
+    schemaIssues.push(`piloto audio: ${pilotoAudioRes.error.issues[0]?.message}`);
+  }
+  const pilotoCutsRes = PilotoCutsSchema.safeParse(pilotoJson.cuts);
+  if (!pilotoCutsRes.success) {
+    schemaIssues.push(`piloto cuts: ${pilotoCutsRes.error.issues[0]?.message}`);
+  } else {
+    counts.push(`piloto (${pilotoCutsRes.data.length} cuts)`);
+  }
+
+  for (const epId of ITEM6_EPISODES) {
+    const epPath = path.join(STUDIO_ROOT, "public", epId, `${epId}-manifest.json`);
+    const epJson = JSON.parse(fs.readFileSync(epPath, "utf8"));
+    const epRes = EpisodeManifestSchema.safeParse(epJson);
+    if (!epRes.success) {
+      schemaIssues.push(`${epId}: ${epRes.error.issues[0]?.message}`);
+    } else {
+      counts.push(`${epId} (${epRes.data.cuts.length})`);
+    }
+  }
+
+  record(
+    "manifests-schema",
+    schemaIssues.length === 0,
+    schemaIssues.length === 0
+      ? `${1 + ITEM6_EPISODES.length}/${1 + ITEM6_EPISODES.length} manifests valid: ${counts.join(", ")}`
+      : schemaIssues.join("; "),
+  );
+} catch (err) {
+  record("manifests-schema", false, String(err));
+}
+
+// 6. Parity between cut-plan and committed manifest via build_manifest.py finalize
+const tmpParityDir = fs.mkdtempSync(path.join(os.tmpdir(), "studiov3-qa-"));
+try {
+  const pythonBin = process.platform === "win32" ? "python" : "python3";
+  const builderScript = path.join(
+    STUDIO_ROOT,
+    "packages",
+    "episode-builder",
+    "build_manifest.py",
+  );
+  const parityIssues = [];
+  for (const epId of ITEM6_EPISODES) {
+    const basePath = path.join(STUDIO_ROOT, "public", epId, `${epId}-base-manifest.json`);
+    const audioPath = path.join(STUDIO_ROOT, "public", epId, "audio-manifest.json");
+    const cutPlanPath = path.join(
+      STUDIO_ROOT,
+      "packages",
+      "episode-builder",
+      `${epId}.cut-plan.json`,
+    );
+    const committedPath = path.join(STUDIO_ROOT, "public", epId, `${epId}-manifest.json`);
+    const outPath = path.join(tmpParityDir, `${epId}-manifest.json`);
+
+    const run = spawnSync(
+      pythonBin,
+      [builderScript, "finalize", basePath, "--audio", audioPath, "--cut-plan", cutPlanPath, "--out", outPath],
+      { cwd: STUDIO_ROOT, encoding: "utf8" },
+    );
+    if (run.status !== 0) {
+      parityIssues.push(`${epId}: finalize exited ${run.status} (${(run.stderr || run.stdout || "").trim()})`);
+      continue;
+    }
+    const committed = JSON.parse(fs.readFileSync(committedPath, "utf8"));
+    const generated = JSON.parse(fs.readFileSync(outPath, "utf8"));
+    try {
+      assert.deepStrictEqual(committed, generated);
+    } catch (cmpErr) {
+      parityIssues.push(`${epId}: manifest diverges from finalize(cut-plan): ${cmpErr.message}`);
+    }
+  }
+  record(
+    "manifests-parity",
+    parityIssues.length === 0,
+    parityIssues.length === 0
+      ? `${ITEM6_EPISODES.length}/${ITEM6_EPISODES.length} item-6 manifests match finalize(cut-plan)`
+      : parityIssues.join("; "),
+  );
+} catch (err) {
+  record("manifests-parity", false, String(err));
+} finally {
+  fs.rmSync(tmpParityDir, { recursive: true, force: true });
 }
 
 const passed = results.filter((r) => r.ok).length;

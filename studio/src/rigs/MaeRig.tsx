@@ -114,14 +114,18 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
   const idleLean = Math.sin(frame * 0.045) * 1.8;
 
   const walkPhase = pose === "walk" ? Math.sin(frame * 0.35) : 0;
-  const legL = pose === "sit" ? 76 : pose === "walk" ? walkPhase * 18 : 0;
-  const kneeL = pose === "sit" ? -86 : pose === "walk" ? Math.max(0, -walkPhase) * -22 : 0;
-  const legR = pose === "sit" ? 70 : pose === "walk" ? -walkPhase * 18 : 0;
-  const kneeR = pose === "sit" ? -82 : pose === "walk" ? Math.max(0, walkPhase) * -22 : 0;
+  const legL = pose === "walk" ? walkPhase * 18 : 0;
+  const kneeL = pose === "walk" ? Math.max(0, -walkPhase) * -22 : 0;
+  const legR = pose === "walk" ? -walkPhase * 18 : 0;
+  const kneeR = pose === "walk" ? Math.max(0, walkPhase) * -22 : 0;
+  // Sentar frontal ("sit"): coxas encurtadas a ±30° com canela vertical
+  // (mesmo padrão do GutoRig/IrmaRig — os 76°/-86° antigos eram sagitais e
+  // cruzariam as coxas no plano frontal).
+  const sitFront = pose === "sit";
   // Ajoelhar ("kneel", com o gesto "plantar"): mesmo desenho do GutoRig —
   // quadril desce ~95 px, joelho de trás no chão, pé da frente plantado.
   const kneelFront = pose === "kneel";
-  const bodyDy = pose === "sit" ? -44 : kneelFront ? 95 : 0;
+  const bodyDy = sitFront ? -44 : kneelFront ? 95 : 0;
   // Plantar: o tronco desce para a terra (ombros para baixo) e as mãos
   // "amassam" a terra num vai-e-vem lento (K2: movimento contínuo).
   const plantDropPx = gesture === "plantar" ? 30 : 0;
@@ -187,6 +191,93 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
                   strokeWidth={3.8}
                   strokeLinejoin="round"
                 />
+              </g>
+            </g>
+          </>
+        ) : sitFront ? (
+          <>
+            {/* Pernas sentadas frontais ("sit"): coxas encurtadas (±30°) +
+                canelas verticais com dobra de joelho e sapatos da Mãe. */}
+            <g transform="translate(-28 -8) rotate(30)">
+              <path
+                d="M -18 0 L 18 0 L 16 58 L -17 58 Z"
+                fill="#2B3A4A"
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform="translate(0 54) rotate(-30)">
+                <path
+                  d="M -16 -6 L -15 104 L 14 104 L 15 -6 Z"
+                  fill="#2B3A4A"
+                  stroke={INK}
+                  strokeWidth={5.2}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -15 2 Q 0 12 15 2"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                />
+                <g transform="translate(-3 108) rotate(13)">
+                  <path
+                    d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z"
+                    fill="#E07A5F"
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.8}
+                    strokeLinejoin="round"
+                  />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(28 -8) rotate(-30)">
+              <path
+                d="M -18 0 L 18 0 L 17 58 L -16 58 Z"
+                fill="#2B3A4A"
+                stroke={INK}
+                strokeWidth={5.2}
+                strokeLinejoin="round"
+              />
+              <g transform="translate(0 54) rotate(30)">
+                <path
+                  d="M -15 -6 L -14 104 L 15 104 L 16 -6 Z"
+                  fill="#2B3A4A"
+                  stroke={INK}
+                  strokeWidth={5.2}
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M -15 2 Q 0 12 15 2"
+                  fill="none"
+                  stroke={INK}
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                />
+                <g transform="translate(3 108) rotate(-13)">
+                  <path
+                    d="M -26 8 C -28 -8 -14 -16 4 -14 C 20 -12 30 -2 30 10 C 30 16 24 18 16 18 L -20 18 C -25 18 -26 14 -26 8 Z"
+                    fill="#E07A5F"
+                    stroke={INK}
+                    strokeWidth={4.8}
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M -25 11 Q 2 15 29 11 L 28 18 Q 2 21 -23 18 Z"
+                    fill="#FFFDF8"
+                    stroke={INK}
+                    strokeWidth={3.8}
+                    strokeLinejoin="round"
+                  />
+                </g>
               </g>
             </g>
           </>

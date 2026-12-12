@@ -259,11 +259,13 @@ export const HAND_PROP_MAX_H = 120;
 
 // ---------------------------------------------------------------------------
 // Regra da legenda fora das pernas (generalização do lote fix da demo).
-// Geometria da câmera (Camera25D, camada mid 1.0x, origem no centro 540,960):
-//   péNaTela(zoom, panY) = 960 + (PÉ_NO_PALCO − 960 − panY) × zoom
-// PÉ_NO_PALCO = 1645: calibrado na demo corrigida (pés medidos em y≈1460
-// com panY≈315 e zoom≈1,35). A banda da legenda começa em y≈1488 (topo
-// dos glifos medido nos 26 quadros da demo; a caixa vai até y≈1562).
+// Geometria real do CSS (Camera25D, camada mid 1.0x, origem no centro 540,960):
+//   transform: translate(-panX, -panY) scale(zoom)
+//   telaY(yPalco, zoom, panY) = 960 + (yPalco − 960) × zoom − panY
+// PÉ_NO_PALCO = 1565: medido nos quadros da semente (C1 zoom 1,314 / panY 316
+// → pés em y≈1446; C14 zoom 1,574 / panY 449 → pés em y≈1456–1460).
+// A banda da legenda começa em y≈1488 (topo dos glifos medido nos 26 quadros
+// da demo; a caixa vai até y≈1562).
 // Um corte de corpo inteiro é SEGURO quando o pé fica acima de 1488 nos
 // dois extremos do corte; um close é quando os pés saem do quadro
 // (péNaTela > 1920) — aí a legenda cai na barriga, fora das pernas.
@@ -274,20 +276,25 @@ export const HAND_PROP_MAX_H = 120;
 /** Altura do palco (px) e centro vertical da câmera. */
 export const STAGE_H = 1920;
 export const CAMERA_CENTER_Y = 960;
-/** Posição vertical dos pés do personagem no palco (px, calibrada na demo). */
-export const FEET_STAGE_Y = 1645;
+/** Posição vertical real dos pés do personagem no palco (px, medido nos quadros). */
+export const FEET_STAGE_Y = 1565;
 /** Topo da banda da legenda (px na tela; glifos medidos na demo). */
 export const CAPTION_GLYPH_TOP_Y = 1488;
 
-/** Y na tela dos pés do personagem, para um zoom/panY dados. */
+/** Y na tela dos pés do personagem, para um zoom/panY dados (fórmula exata do CSS). */
 export function feetScreenY(zoom: number, panY: number): number {
-  return CAMERA_CENTER_Y + (FEET_STAGE_Y - CAMERA_CENTER_Y - panY) * zoom;
+  return CAMERA_CENTER_Y + (FEET_STAGE_Y - CAMERA_CENTER_Y) * zoom - panY;
 }
 
 /** panY mínimo para a legenda não bater nas pernas, dado o zoom.
- *  panY ≥ 685 − 528/zoom. Ex.: zoom 1,35 → panY ≥ 294 (a demo usa 295–331). */
+ *  Inversa exata de feetScreenY(zoom, panY) ≤ 1488:
+ *  panY ≥ 960 + 605 × zoom − 1488. Ex.: zoom 1,35 → panY ≥ 289. */
 export function minPanYForCaptionSafety(zoom: number): number {
-  return FEET_STAGE_Y - CAMERA_CENTER_Y - (CAPTION_GLYPH_TOP_Y - CAMERA_CENTER_Y) / zoom;
+  return (
+    CAMERA_CENTER_Y +
+    (FEET_STAGE_Y - CAMERA_CENTER_Y) * zoom -
+    CAPTION_GLYPH_TOP_Y
+  );
 }
 
 /** Um corte é close quando os pés saem do quadro nos dois extremos. */
@@ -344,19 +351,8 @@ export function faceAnchorFor(characterId: string): FaceAnchor {
 }
 
 /** Y na tela do queixo, para um zoom/panY dados.
- * ATENÇÃO — a conta aqui é a VERDADEIRA do CSS (Camera25D): o transform
- * é `translate(-pan) scale(zoom)`, e em CSS o translate vem DEPOIS do
- * scale — o pan NÃO é multiplicado pelo zoom: tela = 960 + (y-960)*zoom
- * - panY. A fórmula dos pés (feetScreenY) usa outra conta (pan
- * multiplicado + PÉ_NO_PALCO 1645): é uma aproximação CALIBRADA que
- * concorda com a verdadeira dentro de ~40 px nos zooms normais
- * (1,15–1,6, panY ~300 — medida nos quadros: pés a 1409 com zoom 1,32/
- * panY 320, olhos a 1603 com zoom 7,45/panY 134), mas EXPLODE em zoom
- * alto — com panY 134 a zoom 7,45 o erro é 134×6,45 ≈ 860 px, e o
- * primeiro close de rosto saiu com o queixo fora do quadro e a legenda
- * sobre a testa. O close de rosto usa a conta verdadeira; os pés ficam
- * com a aproximação calibrada (todos os cortes existentes foram
- * verificados visualmente com ela). */
+ * Usa a conta verdadeira do CSS (Camera25D), a mesma de feetScreenY:
+ *   transform = `translate(-pan) scale(zoom)` → tela = 960 + (y - 960) * zoom - panY. */
 export function chinScreenY(zoom: number, panY: number, characterId: string): number {
   return CAMERA_CENTER_Y + (faceAnchorFor(characterId).chinY - CAMERA_CENTER_Y) * zoom - panY;
 }
@@ -700,13 +696,16 @@ export const EpisodeCutSchema = z.object({
 }).superRefine((cut, ctx) => {
   // Regra da legenda fora das pernas (lote fix da demo, generalizada):
   // zoom < 1.0 recusa sempre; com panY explícito, os pés não podem cair
-  // dentro da banda da legenda. Sem panY, é só aviso (o piloto, sem
-  // reenquadramento por corte, fica fora desta regra — passo pendente).
-  for (const issue of checkCutCaptionSafety(cut)) {
-    if (issue.startsWith("sem panY")) {
-      continue; // aviso, não recusa — ver build_manifest.py (finalize avisa)
+  // dentro da banda da legenda (em "rosto", vale checkFaceShotCaptionSafety).
+  // Sem panY, é só aviso (o piloto, sem reenquadramento por corte, fica
+  // fora desta regra — passo pendente).
+  if (cut.shot !== "rosto") {
+    for (const issue of checkCutCaptionSafety(cut)) {
+      if (issue.startsWith("sem panY")) {
+        continue; // aviso, não recusa — ver build_manifest.py (finalize avisa)
+      }
+      ctx.addIssue({ code: "custom", message: issue });
     }
-    ctx.addIssue({ code: "custom", message: issue });
   }
   // Close de rosto: é outro plano, com outra regra de legenda — o queixo
   // tem que ficar acima dos glifos (não há barriga em quadro), o rosto
@@ -725,6 +724,9 @@ export const EpisodeCutSchema = z.object({
   }
 });
 export type EpisodeCut = z.infer<typeof EpisodeCutSchema>;
+
+/** Lista validada de cortes (ex.: usada por PilotoV3 no Root.tsx). */
+export const PilotoCutsSchema = z.array(EpisodeCutSchema).min(1);
 
 /** Linha anotada + duração estimada (palavras ÷ 2,5/s, ritmo do piloto). */
 export const BaseManifestLineSchema = StoryFormLineSchema.extend({

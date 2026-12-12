@@ -676,19 +676,18 @@
       "gesture": "aponta",
       "lineId": 1,
       "mood": "warm",
-      "panXEnd": 0,
-      "panXStart": 0,
-      "panYEnd": 280,
-      "panYStart": 280,
+      "panXEnd": 200,
+      "panXStart": 190,
+      "panYEnd": 329,
+      "panYStart": 310,
       "prop": "none",
       "rain": false,
       "sceneId": "praca",
       "speaker": "guto",
       "starState": "apagada",
       "start": 0.0,
-      "zoomEnd": 1.3,
-      "zoomStart": 1.3,
-      "stageLeft": 20
+      "zoomEnd": 1.36,
+      "zoomStart": 1.32
     },
     {
       "cast": [
@@ -702,19 +701,18 @@
       "gesture": "aponta",
       "lineId": 1,
       "mood": "warm",
-      "panXEnd": 0,
-      "panXStart": 0,
-      "panYEnd": 280,
-      "panYStart": 280,
+      "panXEnd": 210,
+      "panXStart": 200,
+      "panYEnd": 341,
+      "panYStart": 329,
       "prop": "none",
       "rain": false,
       "sceneId": "praca",
       "speaker": "guto",
       "starState": "apagada",
       "start": 2.4,
-      "zoomEnd": 1.3,
-      "zoomStart": 1.3,
-      "stageLeft": 20
+      "zoomEnd": 1.38,
+      "zoomStart": 1.36
     },
     {
       "cast": [

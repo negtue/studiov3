@@ -812,8 +812,8 @@
       "zoomStart": 1.35,
       "panXStart": 0,
       "panXEnd": 0,
-      "panYStart": -70,
-      "panYEnd": -10
+      "panYStart": -150,
+      "panYEnd": -55
     },
     {
       "cast": [
@@ -835,8 +835,8 @@
       "zoomStart": 1.5,
       "panXStart": 0,
       "panXEnd": 0,
-      "panYStart": -10,
-      "panYEnd": 50
+      "panYStart": -55,
+      "panYEnd": 35
     }
   ],
   "sfx": {
