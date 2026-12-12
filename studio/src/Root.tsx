@@ -165,6 +165,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           audio: parsedPilotoAudio,
           cuts: pilotoCuts,
+          usePilotoRefinedC42C46: true,
         }}
       />
       <Composition

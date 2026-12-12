@@ -301,6 +301,16 @@ export type PilotoV3Props = {
    * quadro volta ao primeiro pelo enquadramento, não pela estrela.
    */
   starLoop?: boolean;
+  /**
+   * Ativa a delegação dos frames C42–C46 (3406–3790) para a cena refinada
+   * exclusiva do piloto (RefinamentoCenaTeste).
+   *
+   * Padrão: false (opt-in explícito). Apenas a composição `PilotoV3` em
+   * Root.tsx deve passar `usePilotoRefinedC42C46={true}`, garantindo que
+   * episódios futuros > 113,5 s nunca recebam a cena do quarto do piloto
+   * por engano (correção do achado crítico C1).
+   */
+  usePilotoRefinedC42C46?: boolean;
 };
 
 function starPoints(cx: number, cy: number, re: number, ri: number): string {
@@ -734,11 +744,28 @@ const DiegeticProp: React.FC<{
   );
 };
 
+export function shouldDelegateToPilotoRefinedClip(params: {
+  usePilotoRefinedC42C46: boolean;
+  audioDir: string;
+  durationInFrames: number;
+  frame: number;
+}): boolean {
+  const { usePilotoRefinedC42C46, audioDir, durationInFrames, frame } = params;
+  return (
+    usePilotoRefinedC42C46 &&
+    audioDir === "piloto" &&
+    durationInFrames > CLIP_START_FRAME &&
+    frame >= CLIP_START_FRAME &&
+    frame < CLIP_START_FRAME + CLIP_DURATION_FRAMES
+  );
+}
+
 export const PilotoV3: React.FC<PilotoV3Props> = ({
   audio,
   cuts,
   audioDir = "piloto",
   starLoop = true,
+  usePilotoRefinedC42C46 = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -757,12 +784,17 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
   // C42–C46 usam a encenação refinada (sentar na beira da cama, closes,
   // estrela com relampejo progressivo). A Sequence desloca o frame para o
   // intervalo local 0–384 que a cena-teste espera; o áudio toca aqui, não lá.
-  // O guarda de duração impede que um episódio curto (ex.: a demo de ~26 s)
-  // caia nesse trecho do piloto por engano.
+  // Guarda duplo (opt-in `usePilotoRefinedC42C46` + `audioDir === "piloto"`):
+  // nenhum outro episódio (> 113,5 s) entra neste ramo. A janela
+  // [3406, 3791) @ 30 fps é exata para C42 (113,52 s) até C46 (126,3485 s),
+  // pois frame 3405 = 113,500 s ainda pertence a C41.
   if (
-    durationInFrames > CLIP_START_FRAME &&
-    frame >= CLIP_START_FRAME &&
-    frame < CLIP_START_FRAME + CLIP_DURATION_FRAMES
+    shouldDelegateToPilotoRefinedClip({
+      usePilotoRefinedC42C46,
+      audioDir,
+      durationInFrames,
+      frame,
+    })
   ) {
     return (
       <AbsoluteFill>
