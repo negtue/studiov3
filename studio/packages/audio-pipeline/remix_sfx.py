@@ -8,8 +8,9 @@ IMPORTANTE — SFX é por história, não é global:
   Uma história sem chuva NÃO tem chuva; o trovão só toca quando a história
   fala de trovão; a porta só toca quando alguém sai/entrar; o sino só toca
   quando a estrela acende. Nada é aplicado no episódio inteiro.
-- Para uma história nova, crie uma NOVA tabela com só os SFX daquela
-  história. Não reutilize a tabela do piloto.
+- Para uma história nova, use o mixer genérico `mix_sfx.py` (lê `manifest["sfx"]`
+  direto, com `atSec` e todos os sons da biblioteca). Este script é específico
+  do piloto.
 
 Uso:
     python remix_sfx.py [master_in] [master_out]

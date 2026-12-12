@@ -17,6 +17,7 @@ import {
   quantizeOn2s,
   smoothstep,
 } from "../engine/motion";
+import { FloatText, GameHud, Glow, Halo } from "../engine/Effects";
 import { Subtitles } from "../engine/Subtitles";
 import { CHARACTER_RIGS, type CharacterId } from "../rigs";
 import { INK } from "../rigs/shared";
@@ -57,11 +58,11 @@ export type PilotoCut = EpisodeCut;
  * não há fundo para rolar, então o personagem ATRAVESSA o quadro da
  * esquerda para a direita — o approach clássico 2D — e a câmera acompanha
  * com uma varredura no panX para o fundo se mover em parallax junto.
- * A travessia é LINEAR em localU (velocidade constante): o ciclo de
- * caminhada do rig também é constante (sin(frame*0,35)), então os pés não
- * deslizam. A margem é em px de TELA: a caixa do personagem (560 px) vai
- * de encostada na borda esquerda a encostada na direita, sempre inteira
- * em quadro até o fim do corte.
+ * A travessia usa smoothstep (travelU), e o frame passado ao rig avança
+ * proporcionalmente a travelU para manter o ciclo de passada acoplado ao
+ * deslocamento horizontal (sem patinação nas pontas). A margem é em px de
+ * TELA: a caixa do personagem (560 px) vai de encostada na borda esquerda
+ * a encostada na direita, sempre inteira em quadro até o fim do corte.
  */
 const WALK_TRAVEL_PAN_SWEEP_PX = 60;
 const WALK_TRAVEL_MARGIN_PX = 24;
@@ -892,6 +893,57 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
     : interpolate(cutInEase, [0, 1], [1.12, 1]);
   const visemeNow = activeVisemeAt(timeSec, audio.visemes);
   const blinkNow = ((qTimeSec + cut.cutIndex * 0.6) % 3.5) < 0.14;
+  const cutFrames = Math.max(1, Math.round(cut.durationSec * fps));
+  const effectOverlay = (() => {
+    const ef = cut.effect;
+    if (!ef) return null;
+    switch (ef.type) {
+      case "glow":
+        return (
+          <Glow
+            x={ef.x ?? 540}
+            y={ef.y ?? 960}
+            radius={ef.radius ?? 260}
+            color={ef.color}
+            opacity={ef.opacity}
+          />
+        );
+      case "halo":
+        return (
+          <Halo
+            x={ef.x ?? 540}
+            y={ef.y ?? 680}
+            rx={ef.rx}
+            ry={ef.ry}
+            color={ef.color}
+            strokeWidth={ef.strokeWidth}
+            opacity={ef.opacity}
+            bob={ef.bob}
+          />
+        );
+      case "hud":
+        return (
+          <GameHud
+            hearts={ef.hearts}
+            maxHearts={ef.maxHearts}
+            score={ef.score}
+            x={ef.x}
+            y={ef.y}
+          />
+        );
+      case "floatText":
+        return (
+          <FloatText
+            text={ef.text}
+            x={ef.x ?? 540}
+            y={ef.y ?? 760}
+            progress={localU}
+            color={ef.color}
+            fontSize={ef.fontSize}
+          />
+        );
+    }
+  })();
 
   // Corte de caminhada (pose "walk" num cenário com extensões): o fundo
   // ROLA atrás do personagem (WalkStrip) — nunca andar no lugar com o
@@ -909,9 +961,8 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
     cut.cast[0] === "guto";
   if (isWalkCut) {
     const cutStartFrame = Math.round(cut.start * fps);
-    const cutFrames = Math.max(1, Math.round(cut.durationSec * fps));
     const walkGesture =
-      cut.gesture ?? (cut.speaker === cut.cast[0] ? "abre" : "none");
+      cut.gestures?.guto ?? cut.gesture ?? (cut.speaker === cut.cast[0] ? "abre" : "none");
     return (
       <AbsoluteFill>
         <Audio src={staticFile(`${audioDir}/${audio.audioFile}`)} />
@@ -937,6 +988,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
             />
           </Sequence>
         </AbsoluteFill>
+        {effectOverlay}
         {transition.black > 0.001 && (
           <AbsoluteFill
             style={{
@@ -1032,11 +1084,10 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
         const boxWidth = isFaceShot ? 560 : nChars === 1 ? 560 : nChars === 2 ? 520 : 340;
         const boxHeight = isFaceShot ? 860 : nChars === 1 ? 860 : nChars === 2 ? 800 : 523;
         const isSpeakingOnCamera = cut.speaker === charId;
-        // O gesto pode vir do corte (sobrescreve o derivado) — ex.:
-        // "aponta" para a caixa de correio, "segura" lendo a carta,
-        // "maos-peito" no susto. Sem ele vale o derivado (fala "abre",
-        // ouvinte de narração fora de cena "ouvinte").
+        // O gesto pode vir do corte (cut.gestures[charId] > cut.gesture >
+        // derivado: fala "abre", ouvinte de narração fora de cena "ouvinte").
         const gesture =
+          cut.gestures?.[charId] ??
           cut.gesture ??
           (isSpeakingOnCamera ? "abre" : speakerOffScreen ? "ouvinte" : "none");
         // Olhar para baixo (ler) e plantar: as pupilas descem junto com a
@@ -1049,6 +1100,11 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
             : gesture === "aponta-esq"
               ? { x: -9, y: 0 }
               : { x: 0, y: 0 };
+        // Em travessias sem extensão (M6), o passo acompanha travelU para
+        // os pés não patinarem durante a aceleração/desaceleração.
+        const rigFrame = isTravelWalkCut
+          ? Math.round(travelU * cutFrames)
+          : qFrame + idx * 9;
 
         return (
           <div
@@ -1070,7 +1126,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
               lookAt={lookAt}
               propState={cut.starState}
               blink={blinkNow}
-              frame={qFrame + idx * 9}
+              frame={rigFrame}
               acting={{ gestureScale }}
             />
           </div>
@@ -1079,6 +1135,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
       <DiegeticProp
         prop={cut.prop}
         gesture={
+          cut.gestures?.[cut.cast[0] as CharacterId] ??
           cut.gesture ??
           (cut.speaker === cut.cast[0]
             ? "abre"
@@ -1104,6 +1161,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
     // que liga o relógio (clockRunning), não do início do vídeo.
     clockRunning: cut.clockRunning ?? false,
     clockFrame: frame - Math.round(cut.start * fps),
+    rain: cut.rain,
   });
 
   return (
@@ -1129,6 +1187,7 @@ export const PilotoV3: React.FC<PilotoV3Props> = ({
               fgLayer={sceneLayers.fgLayer}
             />
           </AbsoluteFill>
+          {effectOverlay}
           {transition.black > 0.001 && (
             <AbsoluteFill
               style={{

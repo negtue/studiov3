@@ -112,6 +112,25 @@ SFX_SOUNDS = ["chuva", "trovao", "porta", "estrela", "whoosh",
               # Sons por história (a partir de "A semente plantada à noite"):
               # nunca reutilizar a tabela do piloto.
               "pa", "agua", "passaros", "pop"]
+EFFECT_TYPES = ["glow", "halo", "hud", "floatText"]
+
+_ALL_RIG_GESTURES = set(GESTURES) - {"none"}
+_MAE_GESTURES = {
+    "aponta", "aponta-esq", "abre", "segura", "plantar", "tocar",
+    "olhar-baixo", "ouvinte", "acolhe", "mao-estrela", "recolhido",
+}
+_IRMA_GESTURES = _ALL_RIG_GESTURES - {"mao-estrela", "acolhe"}
+RIG_SUPPORTED_GESTURES = {
+    "guto": _ALL_RIG_GESTURES,
+    "guto_adolescente": _ALL_RIG_GESTURES,
+    "guto_adulto": _ALL_RIG_GESTURES,
+    "irma": _IRMA_GESTURES,
+    "mae": _MAE_GESTURES,
+    "pai": _ALL_RIG_GESTURES,
+    "vo_dalva": _ALL_RIG_GESTURES,
+    "vizinho": _ALL_RIG_GESTURES,
+    "colega": _ALL_RIG_GESTURES,
+}
 
 EPISODE_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -559,6 +578,30 @@ def _check_cut(cut, where, line_by_id):
         _check_enum(cut["view"], VIEWS, f"{where}.view")
     if "gesture" in cut:
         _check_enum(cut["gesture"], GESTURES, f"{where}.gesture")
+    if "gestures" in cut:
+        _need(isinstance(cut["gestures"], dict),
+              f"{where}.gestures: tem que ser um objeto {{personagem: gesto}}")
+        for _ch, _g in cut["gestures"].items():
+            _check_enum(_ch, CHARACTERS, f"{where}.gestures chave")
+            _check_enum(_g, GESTURES, f"{where}.gestures[{_ch}]")
+    if "takeContinua" in cut:
+        _need(isinstance(cut["takeContinua"], bool),
+              f"{where}.takeContinua: true ou false")
+    if "stageLeft" in cut:
+        _need(_is_num(cut["stageLeft"]) and -300 <= cut["stageLeft"] <= 820,
+              f"{where}.stageLeft: tem que ser número entre -300 e 820")
+    if "effect" in cut:
+        _ef = cut["effect"]
+        _need(isinstance(_ef, dict) and "type" in _ef,
+              f"{where}.effect: precisa ser objeto com campo 'type'")
+        _check_enum(_ef["type"], EFFECT_TYPES, f"{where}.effect.type")
+        if _ef["type"] == "hud":
+            _need(_is_num(_ef.get("hearts")) and _ef["hearts"] >= 0
+                  and _is_num(_ef.get("score")),
+                  f"{where}.effect (hud): requer hearts >= 0 e score numéricos")
+        elif _ef["type"] == "floatText":
+            _need(isinstance(_ef.get("text"), str) and len(_ef["text"].strip()) > 0,
+                  f"{where}.effect (floatText): requer text não vazio")
     if "propAnim" in cut:
         _check_enum(cut["propAnim"], ["none", "emerge"], f"{where}.propAnim")
     # Relógio da história (torre da praça / parede da sala, em código):
@@ -582,6 +625,31 @@ def _check_cut(cut, where, line_by_id):
     if "crowd" in cut:
         _need(isinstance(cut["crowd"], bool),
               f"{where}.crowd: true ou false")
+    # Checagens de coerência/cobertura (M9): avisos não fatais.
+    if cut["mood"] != line["mood"]:
+        print(f"AVISO {where}: mood '{cut['mood']}' difere da linha {cut['lineId']} ('{line['mood']}')",
+              file=sys.stderr)
+    if cut.get("crowd") is True and (cut.get("shot") == "rosto" or cut.get("pose") == "walk"):
+        print(f"AVISO {where}: crowd=true é ignorado em shot='rosto' ou pose='walk'",
+              file=sys.stderr)
+    if cut.get("clockRunning") is True and cut["sceneId"] not in ("praca", "sala"):
+        print(f"AVISO {where}: clockRunning=true é ignorado em '{cut['sceneId']}' (só vale em praca/sala)",
+              file=sys.stderr)
+    if cut.get("pose") == "kneel":
+        for _ch in cut["cast"]:
+            if _ch not in ("guto", "mae"):
+                print(f"AVISO {where}: pose='kneel' não tem pernas ajoelhadas dedicadas para '{_ch}'",
+                      file=sys.stderr)
+    if cut.get("pose") == "sit":
+        for _ch in cut["cast"]:
+            if _ch not in ("guto", "irma", "mae"):
+                print(f"AVISO {where}: pose='sit' não tem sentar dedicado para '{_ch}'",
+                      file=sys.stderr)
+    for _ch in cut["cast"]:
+        _g = cut.get("gestures", {}).get(_ch, cut.get("gesture"))
+        if _g and _g != "none" and _g not in RIG_SUPPORTED_GESTURES.get(_ch, set()):
+            print(f"AVISO {where}: gesto '{_g}' cai no neutro em '{_ch}'",
+                  file=sys.stderr)
     for _f in ("panXStart", "panXEnd", "panYStart", "panYEnd"):
         if _f in cut:
             _need(_is_num(cut[_f]),
@@ -645,9 +713,25 @@ def finalize(base, audio, cut_plan):
         _pan_y_jump = abs(
             _prev.get("panYEnd", _prev.get("panYStart", 0))
             - _cur.get("panYStart", 0))
+        _pan_x_jump = abs(
+            _prev.get("panXEnd", _prev.get("panXStart", 0))
+            - _cur.get("panXStart", 0))
+        _zoom_jump = abs(_cur["zoomStart"] - _prev["zoomEnd"])
+        # Mesma regra de continuidade do skipEntrance em PilotoV3.tsx (M1):
+        # quando não há salto na fronteira (Δzoom ≤ 0,1 e Δpan ≤ 50 px) ou há
+        # takeContinua=true, o renderer trata como tomada contínua (sem blur).
+        _is_continuous_take = (
+            _cur.get("takeContinua") is True
+            or (
+                _zoom_jump <= 0.1
+                and _pan_x_jump <= 50
+                and _pan_y_jump <= 50
+            )
+        )
         if (_prev["sceneId"] == _cur["sceneId"]
                 and _prev["cast"] == _cur["cast"]
                 and _pan_y_jump < 50
+                and not _is_continuous_take
                 and _same_framing(_prev, _cur)):
             print(f"AVISO tremida (K1): cortes {_prev['cutIndex']} e "
                   f"{_cur['cutIndex']} — mesma cena '{_cur['sceneId']}' + "

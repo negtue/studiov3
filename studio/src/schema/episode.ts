@@ -594,6 +594,46 @@ export const CutGestureSchema = z.enum([
 ]);
 export type CutGesture = z.infer<typeof CutGestureSchema>;
 
+/** Efeitos visuais de tela (Effects.tsx) acionáveis por corte (M7). */
+export const CutEffectSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("glow"),
+    x: z.number().optional(),
+    y: z.number().optional(),
+    radius: z.number().positive().optional(),
+    color: z.string().optional(),
+    opacity: z.number().min(0).max(1).optional(),
+  }),
+  z.object({
+    type: z.literal("halo"),
+    x: z.number().optional(),
+    y: z.number().optional(),
+    rx: z.number().positive().optional(),
+    ry: z.number().positive().optional(),
+    color: z.string().optional(),
+    strokeWidth: z.number().positive().optional(),
+    opacity: z.number().min(0).max(1).optional(),
+    bob: z.boolean().optional(),
+  }),
+  z.object({
+    type: z.literal("hud"),
+    hearts: z.number().min(0),
+    maxHearts: z.number().int().positive().optional(),
+    score: z.number(),
+    x: z.number().optional(),
+    y: z.number().optional(),
+  }),
+  z.object({
+    type: z.literal("floatText"),
+    text: z.string().min(1),
+    x: z.number().optional(),
+    y: z.number().optional(),
+    color: z.string().optional(),
+    fontSize: z.number().positive().optional(),
+  }),
+]);
+export type CutEffect = z.infer<typeof CutEffectSchema>;
+
 /**
  * Um corte do manifesto final. É o MESMO formato do piloto (PilotoCut):
  * o manifesto final de qualquer episódio tem que passar por aqui — antes
@@ -645,10 +685,18 @@ export const EpisodeCutSchema = z.object({
    * a torre à direita — em vez dos três empilhados no centro. Nunca
    * tira os pés do chão: só desloca em x.
    */
-  stageLeft: z.number().optional(),
+  stageLeft: z.number().min(-300).max(820).optional(),
   /** Gesto do personagem em cena (opcional; sem ele vale o derivado:
    * quem fala usa "abre", quem ouve narração usa "ouvinte"). */
   gesture: CutGestureSchema.optional(),
+  /** Gesto por personagem em cena (opcional; sobrescreve `gesture` para
+   * o personagem especificado — útil em planos de dois/três). */
+  gestures: z.partialRecord(EpisodeCharacterSchema, CutGestureSchema).optional(),
+  /** Efeito visual de tela (Effects.tsx) opcional neste corte. */
+  effect: CutEffectSchema.optional(),
+  /** Marca este corte como continuação explícita do plano anterior (M1):
+   * documenta take contínuo e silencia o aviso de tremida no finalize. */
+  takeContinua: z.boolean().optional(),
   /** Ângulo da câmera neste corte (opcional; padrão "frontal"). "3q" é
    * o 3/4 usado nos cortes de dois personagens. Um plano novo do mesmo
    * lugar, com a mesma câmera (zoom/pan), é o que o ritmo de corte pede

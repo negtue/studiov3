@@ -99,6 +99,8 @@ export interface SceneLayerOptions {
   clockRunning?: boolean;
   /** Frame local do corte (0 no início do corte que liga o relógio). */
   clockFrame?: number;
+  /** Chuva na janela do quarto (M3): só renderiza RainStreaks quando true (padrão true). */
+  rain?: boolean;
 }
 
 /** Opções do relógio em código (mesmo par de SceneLayerOptions). */
@@ -656,7 +658,7 @@ function FountainDrops({ frame }: { frame: number }): React.ReactNode {
  * continua com renderMidProp + faixa PNG (o corte de caminhada já foi
  * rejeitado pelo Adeni; mexer nele é outro trabalho).
  */
-function PracaCodeMid({
+export function PracaCodeMid({
   frame,
   running,
   localFrame,
@@ -866,7 +868,9 @@ export function buildSceneLayers(
       )}
       {sceneId === "quarto" && (
         <>
-          <RainStreaks frame={frame} x={665} y={335} w={320} h={365} />
+          {(opts.rain ?? true) && (
+            <RainStreaks frame={frame} x={665} y={335} w={320} h={365} />
+          )}
           <MoonDrift frame={frame} cx={880} cy={395} />
         </>
       )}
@@ -1000,7 +1004,7 @@ export function buildSceneLayers(
     </div>
   );
 
-  const fgLayer = renderFgFraming(sceneId);
+  const fgLayer = renderFgFraming(sceneId, frame);
 
   return { farLayer, midLayer, fgLayer };
 }
@@ -1235,12 +1239,19 @@ export function renderMidProp(
   }
 }
 
-export function renderFgFraming(sceneId: SceneId): React.ReactNode {
+export function renderFgFraming(sceneId: SceneId, frame = 0): React.ReactNode {
   const leafFill = sceneId === "quarto" ? "#262348" : "#2D4F38";
   const edgeTint =
     sceneId === "quarto"
       ? "rgba(20, 15, 36, 0.28)"
       : "rgba(20, 15, 12, 0.12)";
+  const sway = Math.sin(frame * 0.04) * 1.5;
+  const isInterior =
+    sceneId === "sala" ||
+    sceneId === "cozinha" ||
+    sceneId === "quarto" ||
+    sceneId === "escola" ||
+    sceneId === "banheiro";
 
   return (
     <svg
@@ -1254,8 +1265,44 @@ export function renderFgFraming(sceneId: SceneId): React.ReactNode {
         sceneId === "bairro" ||
         sceneId === "cidade") && (
         <g opacity="0.88">
-          <ellipse cx="42" cy="1860" rx="110" ry="78" fill={leafFill} stroke={INK} strokeWidth={6} />
-          <ellipse cx="1042" cy="1870" rx="110" ry="74" fill={leafFill} stroke={INK} strokeWidth={6} />
+          <g transform={`rotate(${sway.toFixed(2)} 42 1920)`}>
+            <ellipse cx="42" cy="1860" rx="110" ry="78" fill={leafFill} stroke={INK} strokeWidth={6} />
+          </g>
+          <g transform={`rotate(${(-sway).toFixed(2)} 1042 1920)`}>
+            <ellipse cx="1042" cy="1870" rx="110" ry="74" fill={leafFill} stroke={INK} strokeWidth={6} />
+          </g>
+        </g>
+      )}
+      {/* Primeiro plano sutil para interiores (M10): moldura nos cantos
+          externos inferiores/laterais com leve balanço, sem cobrir elenco
+          nem faixa de legenda. */}
+      {isInterior && (
+        <g opacity="0.78" stroke={INK} strokeWidth={5}>
+          <g transform={`rotate(${(sway * 0.6).toFixed(2)} 0 1760)`}>
+            <ellipse
+              cx="26"
+              cy="1835"
+              rx="74"
+              ry="118"
+              fill={sceneId === "quarto" ? "#262348" : "#3E6B4F"}
+            />
+            <ellipse
+              cx="68"
+              cy="1895"
+              rx="62"
+              ry="52"
+              fill={sceneId === "quarto" ? "#342F5E" : "#5B8C5A"}
+            />
+          </g>
+          <g transform={`rotate(${(-sway * 0.6).toFixed(2)} 1080 1760)`}>
+            <ellipse
+              cx="1054"
+              cy="1845"
+              rx="72"
+              ry="112"
+              fill={sceneId === "quarto" ? "#262348" : "#3E6B4F"}
+            />
+          </g>
         </g>
       )}
       {/* Primeiro plano da praça — folhagem MAIS PERTO que o Guto, na

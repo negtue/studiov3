@@ -74,11 +74,12 @@
             "type": "integer"
           },
           "mood": {
-            "description": "Luz/atmosfera da cena: warm (dia/aquecido), night (noite), tense (tensão). Não confundir com a expressão do rosto.",
+            "description": "Luz/atmosfera da cena: warm (dia/aquecido), night (noite leve do piloto), tense (tensão), noite (noite forte com véu azul + lua + estrelas). Não confundir com a expressão do rosto.",
             "enum": [
               "warm",
               "night",
-              "tense"
+              "tense",
+              "noite"
             ],
             "type": "string"
           },
@@ -92,8 +93,13 @@
               "cobertor",
               "cartaz",
               "carta",
+              "carta-aberta",
               "caixa-correio",
-              "carta-aberta"
+              "semente",
+              "bolinha",
+              "regador",
+              "bola",
+              "erva"
             ],
             "type": "string"
           },
@@ -109,7 +115,8 @@
               "acesa",
               "apagada",
               "tremendo",
-              "gigante"
+              "gigante",
+              "normal"
             ],
             "type": "string"
           },
@@ -175,7 +182,11 @@
                   "trovao",
                   "porta",
                   "estrela",
-                  "whoosh"
+                  "whoosh",
+                  "pa",
+                  "agua",
+                  "passaros",
+                  "pop"
                 ],
                 "type": "string"
               }

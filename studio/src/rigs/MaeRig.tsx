@@ -10,6 +10,22 @@ import {
   SweatDrops,
 } from "./shared";
 
+const HANDLED_MAE_GESTURES = new Set<string>([
+  "none",
+  "aponta",
+  "aponta-esq",
+  "abre",
+  "segura",
+  "plantar",
+  "tocar",
+  "olhar-baixo",
+  "ouvinte",
+  "acolhe",
+  "mao-estrela",
+  "recolhido",
+]);
+const warnedMaeGestures = new Set<string>();
+
 /**
  * Rig R1 da Mãe (38 anos) — Grade proporcional adulta (~3,5 cabeças):
  * - Cabeça ~29%, tronco esguio ~31%, pernas alongadas ~37%, coque e pés sem clipping.
@@ -89,6 +105,34 @@ export const MaeRig: React.FC<CharacterRigProps> = ({
     elbowR = 46;
     headNod = 18;
     headTilt = -2;
+  } else if (gesture === "ouvinte") {
+    armL = 14 + Math.sin(frame * 0.08) * 3;
+    elbowL = -8;
+    armR = -14 - Math.sin(frame * 0.08) * 3;
+    elbowR = 8;
+    headNod = 4;
+    headTilt = 3;
+  } else if (gesture === "acolhe") {
+    armL = 60 + Math.sin(frame * 0.12) * 5;
+    elbowL = -14;
+    armR = -60 - Math.sin(frame * 0.12) * 5;
+    elbowR = 14;
+  } else if (gesture === "mao-estrela") {
+    armL = 12;
+    elbowL = -6;
+    armR = 82 + Math.sin(frame * 0.12) * 3;
+    elbowR = -18;
+  } else if (gesture === "recolhido") {
+    armL = -36 + Math.sin(frame * 0.14) * 3;
+    elbowL = -42;
+    armR = 36 - Math.sin(frame * 0.14) * 3;
+    elbowR = 42;
+    headNod = 6;
+  }
+
+  if (!HANDLED_MAE_GESTURES.has(gesture) && !warnedMaeGestures.has(gesture)) {
+    warnedMaeGestures.add(gesture);
+    console.warn(`[MaeRig] gesto sem desenho dedicado (usa neutro): ${gesture}`);
   }
 
   if (expression === "tensao") {

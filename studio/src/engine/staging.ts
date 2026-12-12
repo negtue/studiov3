@@ -225,10 +225,8 @@ export const STAGING_MAP: Record<string, StagingEntry> = {
     gesture: "acolhe",
     encenacao: "Braços abertos em acolhimento para o outro personagem.",
     fonte:
-      "Vitinho, 'A prova da escola': ajudar a senhora na chuva é o teste de verdade. Gesto 'acolhe' (aviso: nem todo rig o desenha — cai no neutro).",
-    status: "partial",
-    limite:
-      "Só alguns rigs desenham 'acolhe' (e 'mao-estrela'); os demais caem no neutro com aviso no console.",
+      "Vitinho, 'A prova da escola': ajudar a senhora na chuva é o teste de verdade. Gesto 'acolhe' em Guto, Mãe e rigs baseados em rigMotion.",
+    status: "supported",
   },
   agradecer: {
     verbos: ["agradecer", "agradeço", "agradeceu", "obrigado", "obrigada"],

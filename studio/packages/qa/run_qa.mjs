@@ -316,6 +316,109 @@ try {
   fs.rmSync(tmpParityDir, { recursive: true, force: true });
 }
 
+// 7. Enum parity across TS (src/schema/episode.ts), Python (build_manifest.py), and story-form.schema.json
+try {
+  const esbuild = require(path.join(STUDIO_ROOT, "node_modules", "esbuild"));
+  const zodMod = require(path.join(STUDIO_ROOT, "node_modules", "zod"));
+  const schemaSrc = fs.readFileSync(
+    path.join(STUDIO_ROOT, "src", "schema", "episode.ts"),
+    "utf8",
+  );
+  const transformed = esbuild.transformSync(schemaSrc, {
+    loader: "ts",
+    format: "cjs",
+  }).code;
+  const schemaMod = { exports: {} };
+  new Function("require", "module", "exports", transformed)(
+    (id) => {
+      if (id === "zod") return zodMod;
+      throw new Error(`Unexpected schema import: ${id}`);
+    },
+    schemaMod,
+    schemaMod.exports,
+  );
+
+  const formSchema = JSON.parse(
+    fs.readFileSync(
+      path.join(STUDIO_ROOT, "packages", "episode-builder", "story-form.schema.json"),
+      "utf8",
+    ),
+  );
+  const pythonBin = process.platform === "win32" ? "python" : "python3";
+  const pyEnums = JSON.parse(
+    execFileSync(
+      pythonBin,
+      [
+        "-c",
+        [
+          "import importlib.util, json",
+          "spec = importlib.util.spec_from_file_location('bm', 'packages/episode-builder/build_manifest.py')",
+          "bm = importlib.util.module_from_spec(spec); spec.loader.exec_module(bm)",
+          "print(json.dumps({",
+          "  'characterId': bm.CHARACTERS,",
+          "  'sceneId': bm.SCENES,",
+          "  'expression': bm.EXPRESSIONS,",
+          "  'mood': bm.MOODS,",
+          "  'prop': bm.PROPS,",
+          "  'starState': bm.STAR_STATES,",
+          "  'sfx.sound': bm.SFX_SOUNDS,",
+          "  'emotion': bm.EMOTIONS,",
+          "  'view': bm.VIEWS,",
+          "}))",
+        ].join("\n"),
+      ],
+      { cwd: STUDIO_ROOT, encoding: "utf8" },
+    ),
+  );
+
+  const lineProps = formSchema.properties.lines.items.properties;
+  const tsEnums = {
+    characterId: [...schemaMod.exports.EpisodeCharacterSchema.options],
+    sceneId: [...schemaMod.exports.EpisodeSceneSchema.options],
+    expression: [...schemaMod.exports.ExpressionSchema.options],
+    mood: [...schemaMod.exports.SceneMoodSchema.options],
+    prop: [...schemaMod.exports.EpisodePropSchema.options],
+    starState: [...schemaMod.exports.StarStateSchema.options],
+    "sfx.sound": [...schemaMod.exports.SfxSoundSchema.options],
+    emotion: [...schemaMod.exports.StoryEmotionSchema.options],
+    view: [...schemaMod.exports.CharacterViewSchema.options],
+  };
+  const jsonEnums = {
+    characterId: formSchema.$defs.characterId.enum,
+    sceneId: formSchema.$defs.sceneId.enum,
+    expression: lineProps.expression.enum,
+    mood: lineProps.mood.enum,
+    prop: lineProps.prop.enum,
+    starState: lineProps.starState.enum,
+    "sfx.sound": formSchema.properties.sfx.properties.events.items.properties.sound.enum,
+    emotion: formSchema.properties.story.properties.emotion.enum,
+    view: lineProps.view.enum,
+  };
+
+  const enumIssues = [];
+  const enumNames = Object.keys(tsEnums);
+  for (const key of enumNames) {
+    const t = [...tsEnums[key]].sort();
+    const p = [...pyEnums[key]].sort();
+    const j = [...jsonEnums[key]].sort();
+    if (JSON.stringify(t) !== JSON.stringify(p)) {
+      enumIssues.push(`${key}: TS != Python`);
+    }
+    if (JSON.stringify(t) !== JSON.stringify(j)) {
+      enumIssues.push(`${key}: TS != story-form.schema.json`);
+    }
+  }
+  record(
+    "schema-enums-parity",
+    enumIssues.length === 0,
+    enumIssues.length === 0
+      ? `${enumNames.length}/${enumNames.length} enum sets synced across TS, Python, and story-form.schema.json`
+      : enumIssues.join("; "),
+  );
+} catch (err) {
+  record("schema-enums-parity", false, String(err));
+}
+
 const passed = results.filter((r) => r.ok).length;
 const total = results.length;
 console.log(`\nQA Summary: ${passed}/${total} checks passed.`);

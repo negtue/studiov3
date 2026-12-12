@@ -57,7 +57,10 @@ export function computeRigMotion({
   const idleArm = isWalking ? 0 : Math.sin(frame * 0.05 + 0.7) * 3.5;
 
   const shoulderDropY =
-    gesture === "ombros-caidos" || expression === "triste" || expression === "culpa"
+    gesture === "ombros-caidos" ||
+    gesture === "recolhido" ||
+    expression === "triste" ||
+    expression === "culpa"
       ? 6
       : 0;
 
@@ -146,6 +149,22 @@ export function computeRigMotion({
       leftArmDeg = 18 + walkSin * -42;
       rightArmDeg = -18 + walkSin * 42;
       break;
+    case "ouvinte":
+      leftArmDeg = 16 + Math.sin(frame * 0.08) * 3;
+      rightArmDeg = -16 - Math.sin(frame * 0.08) * 3;
+      break;
+    case "acolhe":
+      leftArmDeg = 68 + Math.sin(frame * 0.12) * 5;
+      rightArmDeg = -68 - Math.sin(frame * 0.12) * 5;
+      break;
+    case "mao-estrela":
+      leftArmDeg = 14;
+      rightArmDeg = 88 + Math.sin(frame * 0.12) * 3;
+      break;
+    case "recolhido":
+      leftArmDeg = -46 + Math.sin(frame * 0.14) * 3;
+      rightArmDeg = 46 - Math.sin(frame * 0.14) * 3;
+      break;
     default:
       break;
   }
@@ -163,7 +182,13 @@ export function computeRigMotion({
     // o giro medido no quadro vale ~0,47× o termo (termo 12 → 5,6°;
     // termo 30 → 13,7°) — por isso o termo é 25, para o giro visível
     // ficar em ~12°.
-    (gesture === "olhar-baixo" ? 25 : gesture === "plantar" ? 10 : 0);
+    (gesture === "olhar-baixo"
+      ? 25
+      : gesture === "plantar"
+        ? 10
+        : gesture === "ouvinte"
+          ? 4
+          : 0);
   // A Irma translada a cabeça em px; os demais rigs giram em graus.
   const headNodPx = headNodDeg * 0.8;
 
@@ -172,9 +197,11 @@ export function computeRigMotion({
   const leanDeg =
     (gesture === "corre"
       ? 7
-      : gesture === "ombros-caidos"
-        ? 3
-        : 0) +
+      : gesture === "recolhido"
+        ? 4
+        : gesture === "ombros-caidos"
+          ? 3
+          : 0) +
     idleSway * 1.8 +
     (gestureScale !== undefined && gestureScale < 0.6
       ? -(0.6 - gestureScale) * 2.5

@@ -13,6 +13,7 @@ import { Camera25D } from "../engine/Camera25D";
 import {
   DriftingClouds,
   PracaClouds,
+  PracaCodeMid,
   SCENE_EXTENSIONS,
   renderFgFraming,
   renderMidProp,
@@ -175,10 +176,18 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
 
   const midLayer = (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      {renderMidProp(sceneId, frame, {
-        running: clockRunning,
-        localFrame: frame,
-      })}
+      {sceneId === "praca" ? (
+        <PracaCodeMid
+          frame={frame}
+          running={clockRunning}
+          localFrame={frame}
+        />
+      ) : (
+        renderMidProp(sceneId, frame, {
+          running: clockRunning,
+          localFrame: frame,
+        })
+      )}
       <div
         style={{
           position: "absolute",
@@ -215,7 +224,7 @@ export const WalkStrip: React.FC<WalkStripProps> = ({
         midLayer={midLayer}
       />
       <AbsoluteFill style={{ pointerEvents: "none" }}>
-        {renderFgFraming(sceneId)}
+        {renderFgFraming(sceneId, frame)}
       </AbsoluteFill>
     </AbsoluteFill>
   );
